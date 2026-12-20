@@ -1,0 +1,135 @@
+{
+ "legs": {
+  "u1": {
+   "label": "u1",
+   "folder": "0.1.59-linux-x86_64-cuda-cuda13-dsv41-one-y-smk1",
+   "env": {
+    "DS4_ROWS26": "1",
+    "DS4_ROWS27": "1",
+    "DS4_RING_LEND": "1",
+    "DS4_ATTN_SPLIT": "1",
+    "DS4_CTXDRAFT": "1",
+    "DS4_CTXDRAFT_MAX": "4",
+    "DS4_CTXDRAFT_MIN": "3",
+    "DS4_CTXDRAFT_POLICY": "1",
+    "DS4_STORE_SUMS": "0",
+    "DS4_DIRECT_DMA": "0",
+    "DS4_IO_PCORES": "0",
+    "DS4_FLOW_STATS": "1",
+    "DS4_IO_STATS": "1",
+    "DS4_TRACE_VRAM": "1",
+    "DS4_PREP_OVERLAP": "1",
+    "DS4_LANE_KERN2": "2",
+    "DS4_EG_LAYER": "1",
+    "DS4_STORE_GB": "55",
+    "DS4_CARD28A": "1",
+    "DS4_DOWN_EARLY": "1",
+    "STRATA_ONE_KV_FIRST": "1",
+    "STRATA_ONE_KV_FMT": "0",
+    "STRATA_ONE_TRACE": "1",
+    "STRATA_ONE_PC": "/data/apps/inkling2/pc/pc-msi-stealth16-a1vig.txt",
+    "STRATA_ONE_HUGE": "allow4k",
+    "STRATA_ONE_SCHED": "parent",
+    "STRATA_ONE_LANE": "auto",
+    "STRATA_ONE_READ_SPLIT": "0",
+    "STRATA_ONE_PROFILE": "$HOME/.local/share/strata/install/engine-dsv41/0.1.59-linux-x86_64-cuda-cuda13-dsv41-one-y-smk1/one-profile.txt",
+    "STRATA_ONE_PAIR": "$HOME/.local/share/strata/install/engine-dsv41/0.1.59-linux-x86_64-cuda-cuda13-dsv41-one-y-smk1/pair-msi-stealth16-a1vig-ds.txt",
+    "STRATA_ONE_PFX": "1",
+    "STRATA_ONE_DRAFTER": "lookup",
+    "STRATA_ONE_STRICT": "1",
+    "DS4_PLACE_HASH": "1",
+    "DS4_TRACE": "/data/apps/build-dsv41/bench-cpulane/results/bisect-ds-stream-off-1/a.u1.route.bin",
+    "DS4_CTXDRAFT_LOG": "/data/apps/build-dsv41/bench-cpulane/results/bisect-ds-stream-off-1/a.u1.steps.csv",
+    "DS4_PROF": "1"
+   },
+   "start_s": 50,
+   "answers": [
+    {
+     "message": {
+      "role": "assistant",
+      "content": "I don\u2019t see an `IoQueue` class in the provided source",
+      "reasoning_content": "We need answer three sentences: what IoQueue class does and how job reaches thread. But source provided seems truncated? It includes ds4_pool.hpp, not\n\nI have thought about this long enough; time to give my answer.\n"
+     },
+     "finish": "length",
+     "tokens": 64
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "The source defines a `Pool` class, not an `IoQueue`",
+      "reasoning_content": "We need answer three sentences: what IoQueue class does and how job reaches thread. But source shows class Pool, not IoQueue. Need address discrepancy. Need\n\nI have thought about this long enough; time to give my answer.\n"
+     },
+     "finish": "length",
+     "tokens": 64
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "I have thought about this long enough; time to give my answer.",
+      "reasoning_content": "We need answer three sentences: what IoQueue class does and how a job reaches a thread. Need read source. Need infer IoQueue implementation? The source snippet\n\nI have thought about this long enough; time to give my answer.\n"
+     },
+     "finish": "stop",
+     "tokens": 64
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"Return",
+      "reasoning_content": "We need answer. Need write Python function returns nth Fibonacci iteratively, short docstring. Need decide indexing. Usually F(0)=0, F(1\n\nI have thought about this long enough; time to give my answer.\n"
+     },
+     "finish": "length",
+     "tokens": 64
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "A mutex is a synchronization primitive that lets only one thread at a time",
+      "reasoning_content": "We need answer three sentences. Need explain mutex and when program needs one. Concise. Need exactly three sentences? \"A mutex is...\" \"A\n\nI have thought about this long enough; time to give my answer.\n"
+     },
+     "finish": "length",
+     "tokens": 64
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "```python\nresult = [x * x for x in range(20",
+      "reasoning_content": "We need answer. Need rewrite loop as one list comprehension. Simple: result = [x*x for x in range(20) if x % 3 ==\n\nI have thought about this long enough; time to give my answer.\n"
+     },
+     "finish": "length",
+     "tokens": 64
+    }
+   ],
+   "engine_line": " 16:31:41 engine started: $HOME/.local/share/strata/install/engine-dsv41/0.1.59-linux-x86_64-cuda-cuda13-dsv41-one-y-smk1/strata-dsv41 --serve --pack /data/models/strata/packs/deepseek-v4.1-flash-ista-das-coder --max-context 131072 --eos 1 --vision off --dspark auto --dspark-conf 0.65 --no-expert-cache --expert-profile /data/apps/build-dsv41/bench-cpulane/results/expert-profile.leg-q5",
+   "used": "0.1.59-linux-x86_64-cuda-cuda13-dsv41-one-y-smk1",
+   "flags_ok": true,
+   "experts_per_word": "5 (faster mode; full quality: --experts ",
+   "lines": {
+    "placement_hash": [
+     "bb95df2d763dec92"
+    ],
+    "streams": 3,
+    "fa_start": 0,
+    "fb_start": 1,
+    "any_fix": 1,
+    "handed": 0,
+    "match": 0,
+    "mismatch": 0,
+    "backs": [],
+    "took_back_folder": 0,
+    "took_back": 0
+   },
+   "slot_dir": "/data/apps/build-dsv41/bench-cpulane/results/slots-longid-u1-7z4c31il",
+   "ok": true,
+   "key": "1a5ee31d7e64f73f"
+  }
+ },
+ "verdicts": {
+  "placement": {
+   "u1": [
+    "bb95df2d763dec92"
+   ]
+  }
+ },
+ "prompts": 6,
+ "rc": 0
+}

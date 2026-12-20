@@ -1,0 +1,14 @@
+# ref-keys.tsv: reference keys of the K16 gate kit (data, no code). ASD-STE100. FABLE-RULING-5DEC-ESC.md section (c). TAB-separated. A line that starts with # is a note.
+# Columns: model, dimension, key (16 hex), job, leg, binary, replay. binary = one (the U6 fix, class FIX-R: the reference of the one build) or old (the old binary ink-b121stk-v1, set v16).
+# The gate does not compare an old key with a one key. The scorer k16_summary.py reads the rows with binary = one for the one-build legs and the rows with binary = old for the old-binary legs.
+# dimension 64K has the replay cut8 (ink-long-v1-cut8, 34260 read tokens): the forced-cpu legs of the gate. The 64K leg on the full replay ink-long-v1 (116170 read tokens) has NO reference row: it takes the key of its first leg (step 16 check 2).
+# Sources: box read 5 Dec 2026, /data/apps/inkling2/results/ink-cpurep-8/ink-cpurep-8-20261205-070338/legs/*/leg.log, ink-confirm-set16-2-20261129-141554/ms/ms-n4-r1.log, ink-final-dim-1-20261201-015802/legs/lv-ref-128k-A/leg.log; desk EXIT/inkfold29/box/results/ink-adopt-set16-1 rows.txt; EXIT/dsfold/box/.../dsv41-gate-onecore1-2-20261128-092034/a.json.
+# model	dimension	key	job	leg	binary	replay
+inkling2	8K	6653c752d86e58de	ink-cpurep-8	lv-p8-8k-B1	one	rt8k
+inkling2	64K	328afd1c8624a46a	ink-cpurep-8	lv-fc-64k-B1	one	cut8
+inkling2	8K	97f08fed1e1079f7	ink-adopt-set16-1	8k-b1	old	rt8k
+inkling2	64K	dc5af1380c43427a	ink-adopt-set16-1	64k-b1	old	long
+inkling2	N2	37003f5106f0578a	ink-adopt-set16-1	ms-n2-b1	old	ms
+inkling2	N4	65d1e3ca249c9bf8	ink-confirm-set16-2	ms-n4-r1	old	ms
+inkling2	128K	516c4c3f7d38fa1a	ink-final-dim-1	lv-ref-128k-A	old	ctx128
+deepseek	plain-step	1a5ee31d7e64f73f	dsv41-gate-onecore1-2	ref	one	coder

@@ -1,0 +1,6 @@
+B_PKG=dsv41-one-y-r1f
+B_SET=adopted-set.dsv41.smoke.env
+X1_PKG=dsv41-one-y-r1f-dsp
+X1_SET=adopted-set.dsv41.smoke.env
+X2_PKG=dsv41-one-y-r1f
+X2_SET=adopted-set.dsv41.smoke.notrace.env

@@ -1,0 +1,1 @@
+// WP6F, 29 Nov 2026: the rows moved to the core (core/kernels/cpu/rows_e2m1_f32.hpp, rows_lin_q8.hpp); the views are in cpuk/ink_lane_group.inc. This file is a stub: nothing includes it. DELETE it (a grant: stack_check.py lets only WP0 remove a file).

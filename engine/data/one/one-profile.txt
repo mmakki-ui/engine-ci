@@ -1,0 +1,96 @@
+# one-profile.txt - the profile of the ONE ENGINE core (form one-profile-1). DATA, not code. PROFILE KIT rev C (30 Nov 2026, architect section 96 ruling 1), rev D = U8d (5 Dec 2026, FABLE-PLAN-2040 19.12): every row condition is a fact predicate (family), none names an engine.
+# One file for both engines at /data/apps/inkling2/pc/one-profile.txt (STRATA_ONE_PROFILE of the sets v17, v18, v10, v11); one-alias.txt is beside it.
+# The engine gives the facts; the first row that holds wins; the setting of the user (the set file of the job) wins over a row.
+# Made by profile-kit/mk_profile.py with one_tools.py from-set. Sources (sha16): pin 4f6c4b042f6a8ca5; v17 77145f7af37b10d1; v10 99a9fdf41d010187; lane rows 65257f8c47705c56; plan rows 6218bb68864aea49; fold2 rows 41842320f11880fc.
+# The condition of a set row is a fact predicate (the family, rev D: no row names an engine). It holds no PC key: it is not verified that the PC facts file (form one-pc-1) gives the fact pc.pc_key.
+# Not a row (rev C): the route row "auto" for the flat-moe family of fold2: set v10 has no route row by its decision b; set v11 sets it in the set file.
+FORM|one-profile-1
+# U-B3a-3 (CS3, 7 Dec 2026): file paths of the model are facts, not text: INK_E2_PROFILE = @m.expert_profile, INK_DF2_FILE = @m.drafter.file (rows expert_profile and drafter.file of gen/ink.model-facts.txt, STATE source CARRIED from the old rows of this file). With STRATA_ONE_LANE=auto a row @fact with no fact is a fault (exit 2). Source before this change: one-profile.txt sha16 780fd29a96315c1d.
+FAMILY|loop-moe|m.loop.count>1,m.n_routed_experts>0
+FAMILY|flat-moe|m.n_routed_experts>0
+FAMILY|dense|m.num_hidden_layers>0
+# ---- Inkling2: the 36 INK_ switches of set v17 of the pin (one_tools.py from-set --prefix INK_)
+SET|INK_E2|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_E2_PIN|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_E2_PROFILE|@m.expert_profile|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_F32T|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_HC2|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_HC2D|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_HC2P|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_MXG|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_OT5|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_Q8L|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_SF4PD|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_SKC|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DNTC|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DNTC_VERIFY|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DENSET|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_KVT|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DPSSER|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_RL1|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_PFX|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_Q8OCC|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DF2|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DF2_FILE|@m.drafter.file|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DF2_NO_DSPARK|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_FREEMEM|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_T1STAGE|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DF2MS|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DF2GV|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_CTRL16|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_VSPLIT|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DF2TC|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_DF2BFTC|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_MSF|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_MSFE2|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_MSF2|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_TCATTN|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+SET|INK_KVC1|1|family=loop-moe|inkling2 set v17 (pin 4f6c4b042f6a8ca5)
+# ---- DeepSeek: the 19 DS4_ switches of set v10 of the pin (one_tools.py from-set --prefix DS4_). U-B3a-3 (CS3): the condition holds the DeepSeek fact m.hc_mult>0 (pack file ds4.txt, gen/ds.model-facts.txt), so a model of family flat-moe with no hc_mult (qwen4exp) gets no DS4_ row. DS4_STORE_GB|55 is removed: the store size is the Tier-3 row STRATA_ONE_STORE_GB (auto:avail_minus_floor, alias to DS4_STORE_GB) from pc.mem.avail_gb and owner.min_avail_ram_gb.
+SET|DS4_ROWS26|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_ROWS27|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_RING_LEND|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_ATTN_SPLIT|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_CTXDRAFT|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_CTXDRAFT_MAX|4|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_CTXDRAFT_MIN|3|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_CTXDRAFT_POLICY|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_STORE_SUMS|0|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_DIRECT_DMA|0|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_IO_PCORES|0|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_FLOW_STATS|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_IO_STATS|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_TRACE_VRAM|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_PREP_OVERLAP|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_LANE_KERN2|2|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_EG_LAYER|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_CARD28A|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+SET|DS4_DOWN_EARLY|1|family=flat-moe,m.hc_mult>0|deepseek set v10 (pin 4f6c4b042f6a8ca5)
+# ---- the lane rows (consolidate/wp0/data/one-profile.v17-lane.rows.txt)
+SET|STRATA_ONE_LANE|auto|family=loop-moe|lane ships ON by data (WP6)
+SET|STRATA_ONE_LANE|auto|family=flat-moe|lane ships ON by data (WP6)
+SET|STRATA_ONE_LANE_REF_PICKS|1.51|family=loop-moe|picks of one unique tier-1 expert in a write step [M]: batch34/KT64-SPLIT.md:107
+SET|STRATA_ONE_PAIR_LANE|@pair.lane.row|family=loop-moe|the 7 lane rates of the pair file (WP14 lane_map.py)
+SET|STRATA_ONE_LANE_BYTES|@pair.lane.ref_bytes|family=loop-moe|the body bytes of the reference expert (WP14 lane_map.py: manifest rule or the adapter)
+# DSP (5 Dec 2026): the same 3 lane rows for family=flat-moe (DeepSeek). The 3 rows above hold for family=loop-moe only; with LANE=auto (line 71) a flat-moe model had no PAIR_LANE, LANE_BYTES and LANE_REF_PICKS: NO VERDICT (B-main.engine.log:40 of dsv41-k17-r1f-1).
+# PAIR_LANE and LANE_BYTES are facts of the pair file of the PC (lane_map.py row). REF_PICKS is a property of the model and the draft set, not of the PC: a typed row with its source, as line 72.
+SET|STRATA_ONE_LANE_REF_PICKS|1.0543|family=flat-moe|picks of one unique host expert in a write step [M]: route trace of dsv41-k17-r1f-1, B coder-1 + coder-2 pooled (169505 picks / 160775 experts)
+SET|STRATA_ONE_PAIR_LANE|@pair.lane.row|family=flat-moe|the 7 lane rates of the pair file (WP14 lane_map.py)
+SET|STRATA_ONE_LANE_BYTES|@pair.lane.ref_bytes|family=flat-moe|the body bytes of the reference expert (WP14 lane_map.py: pair.lane.ref_bytes of the pair file)
+# ---- the plan rows (consolidate/wp0/data/one-profile.v17-plan.rows.txt)
+SET|STRATA_ONE_E2_READ_M|@pair.kv.read_m_max|family=loop-moe|a step of more than 16 tokens is a read chunk: no move [v16 ink_e2_plan.hpp:44 kReadM] (U-B3a-4: the data row of the pair file, CARRIED v16)
+SET|STRATA_ONE_E2_RESERVE_TOKENS|@pair.kv.reserve_tokens|family=loop-moe|the need N = highest position + 1 + 256 [v16 ink_e2_plan.hpp:41 kReserveTokens] (U-B3a-4: the data row of the pair file, CARRIED v16)
+SET|STRATA_ONE_E2_ALIGN_TOKENS|@pair.kv.align_tokens|family=loop-moe|the card part moves in steps of 256 positions [v16 ink_e2_plan.hpp:43 kAlignTokens] (U-B3a-4: the data row of the pair file, CARRIED v16)
+# ---- the PROFILE lines of fold2 (consolidate/fold2/rows/set-rows.fold2.txt)
+SET|STRATA_ONE_ROUTE|auto|family=loop-moe|route by the cost rule; the rates come from the pair file (no rate = no verdict = the parent route)
+SET|STRATA_ONE_KV_FIRST|1|family=flat-moe|the KV stays on the card (always true on DeepSeek); makes the STATE group kv
+SET|STRATA_ONE_KV_FMT|0|family=flat-moe|the one KV format of DeepSeek
+# ---- U-B3b-5 (DESIGN-QWEN4.md:404-438, 8 Dec 2026): the draft depth of the new MTP (blk.<n_trunk>) as DATA of the regime. The fact r.parallel = N (open slots) and r.ctx = C (highest context in tokens) are set by strata_dr_resolve_nodes_live (one_drafter.hpp) at load and at each change of (N, C); a row that holds gives max_nodes = 1 + d. A user value (OS env STRATA_ONE_DRAFT_NODES) wins over a row; pair.draft.depth_table (B4 CS2) is read when no row holds; STRATA_ONE_STRICT=1 with none of the three is [one-fault], exit 2.
+# PROVISIONAL row (replaced by the rows that Carbon locks from CS2 / CS6, PLAN-QWEN4.md:256, :318): d = 3 = the ISTA default (--spec-draft-n-max 3, desk/qwen4/plan/rulings/CARBON-PROMPT-NEWMTP.md:5); the bounds N <= 9 (1 + 8 slots) and C <= 131072 (128K) are the regimes of PLAN-QWEN4.md:252. A second row extends C to 409600 (400K, O-12.4). No row holds beyond N = 9 or C = 409600.
+SET|STRATA_ONE_DRAFT_NODES|4|m.drafter.layers>0,m.arch=qwen4exp,r.parallel<=9,r.ctx<=131072|PROVISIONAL: ISTA default d = 3 (CARBON-PROMPT-NEWMTP.md:5), regimes of PLAN-QWEN4.md:252; CS2 replaces it
+SET|STRATA_ONE_DRAFT_NODES|4|m.drafter.layers>0,m.arch=qwen4exp,r.parallel<=9,r.ctx>131072,r.ctx<=409600|PROVISIONAL: extends qwen4exp MTP default d = 3 (CARBON-PROMPT-NEWMTP.md:5) through 400K ctx (q4-ctx400k, O-12.4); CS2 replaces it
+# ---- Q-DATA r2 (E4, 14 Dec 2026; ruling ESC-Q-EXP.md OPEN-3 and section 5 group 2): Qwen4 needs the elastic expert pool of the core (its expert calls and the first fill of the pool run only when the pool exists). Without this row the pool is not made (core/one_place.hpp:1068-1071: the mode PARENT returns before the pool) and the family refuses at slot_open. The row holds for Qwen4 only (m.arch=qwen4exp): DeepSeek is also family flat-moe and gets none. The size of the pool is NOT set here: the rows pair.pool.init_mib and pair.kv.range_mib have no source yet (see the OPEN lines of tests/one/e4/Q-DATA.sh).
+SET|STRATA_ONE_PLACE_POOL|elastic|m.arch=qwen4exp|ruling ESC-Q-EXP.md OPEN-3 and section 5 group 2: the design value of the ruling, no measure
+# ---- Q4-ONE-RUN (14 Dec 2026, the first card run): the MTP block blk.40 of the GSQ-RCO file holds its experts in Q4_K (ggml 12: the tensor list of the IQ3_XXS shard). Their CPU lane row is the universal
+# row of the core (one/fmt/uqk/rows_uqk.hpp, ON only with STRATA_ONE_UQK=1; DESIGN-QWEN4.md:344). Without this row family.open stops at "blk.40.ffn_down_exps.weight ... no lane row" (card run 1).
+SET|STRATA_ONE_UQK|1|m.arch=qwen4exp|the Q4_K experts of blk.40 need the universal lane row of the core (DESIGN-QWEN4.md:344)

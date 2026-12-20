@@ -1,0 +1,44 @@
+{
+ "source": "results/ink-final-dim-1/ink-final-dim-1-20261201-015802/legs/*/leg.log (box read 5 Dec 04:2x; one-engine v7c legs, route auto) and the old 128K leg lv-ref-128k-A of the same job",
+ "points": {
+  "8k": {
+   "key": "97f08fed1e1079f7",
+   "rd": 5069.1,
+   "w_ms": 5.911,
+   "task": 10.9033
+  },
+  "64k": {
+   "key": "dc5af1380c43427a",
+   "rd": 1358.6,
+   "w_ms": 11.634,
+   "task": 105.2712
+  },
+  "128k": {
+   "key": "516c4c3f7d38fa1a",
+   "rd": 821.8,
+   "w_ms": 45.606,
+   "task": 159.6063
+  },
+  "n2": {
+   "key": "37003f5106f0578a",
+   "rd": 3458.3,
+   "w_tps": 142.16,
+   "task": 34.64
+  },
+  "n4": {
+   "key": "65d1e3ca249c9bf8",
+   "key_not_old": true,
+   "rd": 1192.9,
+   "w_tps": 130.2,
+   "task": 39.73
+  }
+ },
+ "old_128k": {
+  "key": "516c4c3f7d38fa1a",
+  "rd": 806.4,
+  "w_ms": 44.648,
+  "task": 162.5923,
+  "source": "lv-ref-128k-A of ink-final-dim-1 (ink-b121stk-v1, set v16, STRATA_ONE_TRACE=0)"
+ },
+ "short": "record ink-final-dim-1 (v7c legs, box read 5 Dec)"
+}

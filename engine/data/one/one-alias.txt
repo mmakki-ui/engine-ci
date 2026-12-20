@@ -1,0 +1,668 @@
+# one-alias.txt - the alias table of the one engine (consolidation plan 2.4). DATA, not code. Owner of the file: WP0. Writer of the rows: WP2.
+# Form: ALIAS|<one name>|<old name>|<value map>|<binary tag>   (core/one_alias.hpp, strata_one_alias_apply)
+# A conflict (the one name and the old name both set, with different values) is a fault: exit 2 (strata_one_fault).
+# WP0 rev 2, 29 Nov 2026: the rows are copied from wp2/one-alias.rows.wp2.txt (rev 2) with these changes:
+#   value maps from WP6 for DS4_PREP_OVERLAP and DS4_LANE_KERN2; rows added (WP6 INK_CPUK, DS4_LANE_WAIT; WP10 INK_ONE_TRACE*).
+#   ALIASMERGE 29 Nov 2026 (E5): the master rows of wp2/one-alias.rows.wp2.txt are copied whole (the 5 _SCHED check rows of WP8d are in; the old rule 'no _SCHED row' is void).
+#   WP7 rev 2 value maps are in the WP2 rows already (INK_KVT, INK_KVC1, INK_PFX, INK_ONE_PFX); INK_KVC1_MIN_CTX is the data row pair.kv_fmt_min_ctx.
+FORM|one-alias-1
+# one-alias.txt of the product tree (U8c, FABLE-PLAN-2040 steps 8 and 10g). Base: /data/apps/inkling2/pc/one-alias.txt (sha16 426e05b2a45a68cc), 381 lines, read on the box 5 Dec 2026.
+# 10g: the 5 tag-ink STRATA_ONE_SCHED rows carry the value wave (INK_DF2MS wave>-; INK_DPSSER, INK_MSF, INK_MSF2, INK_MSFE2 wave>1 as forest); source one-alias.wave.txt (sha256 19571b26...). The section "U8c" at the end holds the rows of the names that left engine/src/one/core.
+# RULINGS: DS4_STAGE_THP -> STRATA_ONE_HUGE (WP4D wins over FOLD-B2 STRATA_ONE_PIN: the live reader is ds4_model.cu:5121 ds4_one_huge::on(), stacked DSO2); INK_KVT = check row (WP7c);
+#   INK_T1STAGE -> STRATA_ONE_STAGE only (ink_e2.h:72 reads a count; the ROUTE row is deleted); INK_DF2_NO_DSPARK -> STRATA_ONE_DRAFTER (ink_one_dr.h:166); SCHED rows = WP8d check rows;
+#   INK_ONE_TRACE_LEVEL/RING/SEED = map * (live reader ink_one_wp10.h:33-35; the CORE4 draft note of the old record rows is out of date).
+# INK_KVOC has a row again (WP7c: the reader ink_e2.h:64 of the stacked OC). The rows of WP6F (FOLD-L1) are folded in (wp6/one-alias.rows.wp6f.txt); the WP6 rows of the data copy stay as they are.
+# one-alias.rows.wp2.txt - the rows of the alias table (plan 2.4), written by WP2 (rev 2, WP13 WARN4). WP0 copies the rows to data/one/one-alias.txt. ASD-STE100.
+# Form: ALIAS|<one name>|<old name>|<value map>|<binary tag>   (core/one_alias.hpp). KIND rows: drafter kinds as data.
+# Each ALIAS row has a line "# src <file:line>" above it: the reader of the old name (OC = engine/src/inkling2, DS = src/dsv41), grep of 29 Nov.
+# Class 1 (a real map): the alias writes and compares. Class 2 (map "-"): a record row, no value is written or compared, because the
+#   value meaning belongs to the owner named in the note, or it is a number or a path that no map can hold.
+# DELETED (no reader in OC or DSO, grep of any form; WP13 WARN4): INK_CPUK (2 rows: ROUTE, LANE), INK_E2_PIN4K (REVIEW.wp4 W6),
+#   INK_E2_SHORT, INK_KVOC. (LEVPORT 29 Nov: INK_E2_ARENA is no longer deleted: it is the ALIAS row STRATA_ONE_PLACE_ARENA|INK_E2_ARENA below (ruling 30 Nov 00:30); INK_KVOC stays with NO row, no core target exists.) DELETED (a data row, not a switch; WP7 rev 2): INK_KVC1_MIN_CTX -> data pair.kv_fmt_min_ctx.
+# KEPT: DS4_DOWN_EARLY has its reader in the DSO2 base (ds4_model.cu:16167); an older note said branch batch1/m1 only (B19 29 Nov).
+FORM|one-alias-1
+# ---- class 1 ----
+# src ink_one_params.h:31 (resolve pair STRATA_ONE_PROFILE / INK_ONE_PROFILE)
+ALIAS|STRATA_ONE_PROFILE|INK_ONE_PROFILE|*|ink
+# src ink_one_params.h:32 (pair STRATA_ONE_PC / INK_ONE_PC)
+ALIAS|STRATA_ONE_PC|INK_ONE_PC|*|ink
+# src ink_e2.h:54 (env_int 0..1)
+ALIAS|STRATA_ONE_PLACE|INK_E2|1>1,0>0|ink
+# src ink_e2.h:58 (env_int 0..1)
+ALIAS|STRATA_ONE_PIN|INK_E2_PIN|1>1,0>0|ink
+# RULING architect 30 Nov 00:30 (FABLE-EXEC-FRAMEWORK rule 11): INK_E2_ARENA has a reader again (E2ARENA2 rev1, porte2); its ONE alias row is STRATA_ONE_PLACE_ARENA. The row STRATA_ONE_HUGE|INK_E2_ARENA (LEVPORT 29 Nov) is replaced.
+# src ink_e2.h arena_on() (porte2/E2ARENA2/rev1/patch_one_E2ARENA2.rev1.py:103-110): STRATA_ONE_PLACE_ARENA=0|1 first; unset = the old name INK_E2_ARENA (env_int 0..1). STRATA_ONE_HUGE writes no INK_E2_ARENA value (FIX-ALIAS 30 Nov)
+ALIAS|STRATA_ONE_PLACE_ARENA|INK_E2_ARENA|1>1,0>0|ink
+# src ink_trace.h:1261 (env_int 0..1)
+ALIAS|STRATA_ONE_LEND|INK_FREEMEM|1>1,0>0|ink
+# src ink_e2.h:55 (env_int 0..1, default 1, off = 0: the inverse map)
+ALIAS|STRATA_ONE_LEND|INK_PROMO|1>0,0>1|ink
+# src ink_trace.h:243 (env_int 0..1)
+ALIAS|STRATA_ONE_ATTN_SPLIT|INK_VSPLIT|1>1,0>0|ink
+# src ink_trace.h:50 (env_int 0..2)
+ALIAS|STRATA_ONE_TRACE|INK_TRACE|*|ink
+# src cuda/ink_cuda.cuh:37 (getenv: "0" = off, else on)
+ALIAS|STRATA_ONE_FAST_EXIT|INK_CKEXIT|*|ink
+# src ink_e2.h:63 (env_int 0..3; WP7 rev 2)
+ALIAS|STRATA_ONE_KV_FMT|INK_KVC1|0>0,1>1,2>2,3>3,auto>-|ink
+# src ink_trace.h:950 (env_int 0..1; WP7 rev 2)
+ALIAS|STRATA_ONE_PFX|INK_PFX|0>0,1>1|ink
+# src ink_one_pfx.h:31 (strata_pfx_value 0 or 1; WP7 rev 2)
+ALIAS|STRATA_ONE_PFX|INK_ONE_PFX|0>0,1>1|ink
+# ---- class 2: Inkling2 old names (record rows) ----
+# src core/placement.hpp:14 (getenv, "1" only; owner WP5)
+ALIAS|STRATA_ONE_PLACE|INK_E2_TIERED|check:1>1,0>0|ink
+# src core/expert_store.hpp:21 (getenv, "1" only; owner WP5)
+ALIAS|STRATA_ONE_PLACE|INK_E2_GGUF|check:1>1,0>0|ink
+# src ink_e2.h:57 (env_int 0..1, needs INK_E2; owner WP5)
+ALIAS|STRATA_ONE_PLACE|INK_E2AUTO|check:1>1,0>0|ink
+# src cuda/ink_hybrid.cuh:1435 (a share; owner WP5) (atof clamped 0..1: 0 = all CPU, 1 = all PCIe; -1 = auto = unset; B19)
+ALIAS|STRATA_ONE_ROUTE|STRATA_INK_DEC_PCIE_SHARE|check:cpu>0,link>1,auto>-,stage>-,off>-|ink
+# src ink_e2.h:59 (env_int 0..1; owner WP5) (1 = the RAM experts are read over the link, ink_runner.cuh:563; B19)
+ALIAS|STRATA_ONE_ROUTE|INK_HOST_TIER|check:link>1,auto>-,cpu>-,stage>-,off>-|ink
+# src cuda/ink_hybrid.cuh:1434 (getenv, "0" = off; owner WP6) ; B19 KEPT as the record row: the one name STRATA_ONE_LANE_THREADS is a count 1..4096 and cannot be listed in a map; STRATA_L3_PF is a 0/1 prefetch flag (ink_hybrid.cuh:1434); the WP2 table 2.4 test needs the THREADS row
+ALIAS|STRATA_ONE_LANE_THREADS|STRATA_L3_PF|-|ink
+# src ink_trace.h:1063 (a ring-state switch, 0..1; no scheduler value implies it; B19)
+ALIAS|STRATA_ONE_SCHED|INK_DF2MS|auto>-,ser>-,forest>-,interleave>-,parent>-,lcp>-,wavefront>-,wave>-,admit>-|ink
+# ---- class 2: DeepSeek old names (record rows; value maps are owed by the owners) ----
+# REMOVED 14 Dec 2026 (DEL-STREAM): the row of the old name DS4_STREAM_SLOTS. The DeepSeek decode stream lane is removed (tag ds-stream-lane-14dec).
+# A set DS4_STREAM_SLOTS gives one "is ignored" line (engine/src/dsv41/ds4_stream_retired.hpp).
+# src ds4_model.cu:14299 (a count read by prompt_flow_min; B19)
+ALIAS|STRATA_ONE_ROUTE|DS4_PICK_MIN|auto>-,link>-,stage>-,cpu>-,off>-|ds4
+# REMOVED 14 Dec 2026 (DEL-STREAM): the row of the old name DS4_LANE_CAL. The DeepSeek decode stream lane is removed (tag ds-stream-lane-14dec).
+# A set DS4_LANE_CAL gives one "is ignored" line (engine/src/dsv41/ds4_stream_retired.hpp).
+# src ds4_model.cu:6082 (inside #if STRATA_METAL only: not in the CUDA build; getenv != nullptr; B19)
+ALIAS|STRATA_ONE_ROUTE|DS4_ZC|auto>-,link>-,stage>-,cpu>-,off>-|ds4
+# src ds4_lane_jobs.hpp:83 (atoi != 0, a sub-switch of the lane; B19)
+ALIAS|STRATA_ONE_LANE|DS4_LANE_LPE|0>-,1>-,auto>-|ds4
+# src ds4_lane_jobs.hpp:27 (a row count, default 16; B19)
+ALIAS|STRATA_ONE_LANE|DS4_LANE_TAIL|0>-,1>-,auto>-|ds4
+# src ds4_model.cu:9496 (atoi != 0, a sub-switch of the lane; B19)
+ALIAS|STRATA_ONE_LANE|DS4_LANE_DEP|0>-,1>-,auto>-|ds4
+# src ds4_main.cpp:462 (also ds4_gg_cpu.cpp:629, atoi != 0, a kernel variant of the lane; B19)
+ALIAS|STRATA_ONE_LANE|DS4_ROWS26|0>-,1>-,auto>-|ds4
+# src ds4_model.cu:7368 (also ds4_gg_cpu.cpp:644, atoi != 0, a kernel variant of the lane; B19)
+ALIAS|STRATA_ONE_LANE|DS4_ROWS27|0>-,1>-,auto>-|ds4
+# src ds4_model.cu:1290
+ALIAS|STRATA_ONE_LANE_OVERLAP|DS4_PREP_OVERLAP|0>0,1>1|ds4
+# src ds4_model.cu:16167 (B19: the reader IS in the DSO2 base: down_early_mode(), env_on = atoi != 0; it is not the quantization overlap, so no overlap value implies it)
+ALIAS|STRATA_ONE_LANE_OVERLAP|DS4_DOWN_EARLY|0>-,1>-|ds4
+# src ds4_model.cu:10229 (kernel|value|host: how the card waits, not how a worker waits; B19)
+ALIAS|STRATA_ONE_LANE_WAIT|DS4_GPU_WAIT|spin>-,umwait>-,flag>-,sync>-|ds4
+# src ds4_gg_cpu.cpp:738
+ALIAS|STRATA_ONE_LANE_KERN|DS4_LANE_KERN2|0>0,1>1,2>2|ds4
+# src ds4_main.cpp:1146 (a count, default 2: no map; the reader stays; WP7 rev 2) (PFX 0 = keep 0 prefixes; PFX 1 = the count, default 2; B19)
+ALIAS|STRATA_ONE_PFX|STRATA_DS4_PREFIX_KEEP|check:0>0,1>-|ds4
+# src ds4_model.cu:6855 (env_tri 0/1/unset; B19)
+ALIAS|STRATA_ONE_PIN|DS4_COPY_PIN|check:1>1,0>0|ds4
+# src ds4_model.cu:6689 (env_tri 0/1/unset; B19)
+ALIAS|STRATA_ONE_PIN|DS4_COPY_HUGETLB|check:1>1,0>0|ds4
+# src ds4_store.hpp:132 (atoi != 0 on, 0 off; B19)
+ALIAS|STRATA_ONE_PIN|DS4_STORE_THP|check:1>1,0>0|ds4
+# src ds4_model.cu:5038 (env_on = atoi != 0, a sub-switch of the stage; B19)
+ALIAS|STRATA_ONE_STAGE|DS4_DIRECT_DMA|auto>-,off>-|ds4
+# src ds4_model.cu:5119 (env_on = atoi != 0, a sub-switch of the stage; B19)
+ALIAS|STRATA_ONE_STAGE|DS4_IO_PCORES|auto>-,off>-|ds4
+# ---- class 2: lane (WP6 rev c, RANGE-REQUEST.wp6.md 2.3; landed by ROWS 29 Nov 2026). The old names have a reader in the base trees (grep of 29 Nov on OC and DSO2) ----
+# NOT a row: --cpu-threads (ink_main.cpp:438; ds4_model.cu:7820, :7853) is an option, not an env name. The core refuses it as an old name ("bad ALIAS row (names, map or tag)", one_wp2_selftest real job form, 29 Nov). lane::resolve_threads handles the option; RANGE-REQUEST.wp6.md 2.3 asked for this row: it cannot be an ALIAS row.
+# ---- data row: mtp-ds4 retired in U-DR-BIND (dead drafter kind) ----
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\wp7\one-alias.rows.wp7c.txt : WP7c: INK_KVT is a check row (replaces the map row), INK_KVOC 2>1,1>0,0>0 (reader ink_e2.h:64 of the stacked OC)
+# src ink_trace.h kvt() (WP10, base line 969): the reader of INK_KVT (check only)
+ALIAS|STRATA_ONE_KV_FIRST|INK_KVT|check:0>0,1>1,2>1|ink
+# src ink_e2.h kvoc() (WP7c, G2): the reader of INK_KVOC; the core value 2 means INK_KVOC=1
+ALIAS|STRATA_ONE_KV_FIRST|INK_KVOC|2>1,1>0,0>0|ink
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\wp9\one-alias.rows.wp9c.txt : WP9C: 4 DS4_CTXDRAFT* record rows and 3 KIND data rows
+# src ds4_main.cpp:362 (getenv: "1" = the context drafter is on) (the kind lookup = 1, as ds4_one_dr.hpp:22 writes it; a kind list is not in the map; B19)
+ALIAS|STRATA_ONE_DRAFTER|DS4_CTXDRAFT|check:list:lookup>1,dflash2>-,dspark>-|ds4
+# src ds4_main.cpp:364 (atoi: the most drafts a round) (a count, no kind implies it; B19)
+ALIAS|STRATA_ONE_DRAFTER|DS4_CTXDRAFT_MAX|list:lookup>-,dflash2>-,dspark>-|ds4
+# src ds4_main.cpp:365 (atoi: the shortest match that is proposed) (a count, no kind implies it; B19)
+ALIAS|STRATA_ONE_DRAFTER|DS4_CTXDRAFT_MIN|list:lookup>-,dflash2>-,dspark>-|ds4
+# src ds4_main.cpp:368 (getenv: "1" = the draft policy picks the window) (atoi != 0, a policy flag; B19)
+ALIAS|STRATA_ONE_DRAFTER|DS4_CTXDRAFT_POLICY|list:lookup>-,dflash2>-,dspark>-|ds4
+KIND|lookup||0|1|
+KIND|dflash2|safetensors,gguf|1|1|
+KIND|dspark|strata,safetensors|0|1|
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\fold2\rows\one-alias.rows.fold2.txt : FOLD-B2: value maps and record rows (DS4_STAGE_THP is left to WP4D, see the ruling there)
+# src DS4_ATTN_SPLIT: ds4_kernels.cu:2197-2201 split_enabled(): getenv + atoi != 0, a flag (0 or 1). Same meaning as INK_VSPLIT (wp2 line 26, map 1>1,0>0).
+ALIAS|STRATA_ONE_ATTN_SPLIT|DS4_ATTN_SPLIT|1>1,0>0|ds4
+# src DS4_RING_LEND: ds4_model.cu:4434 ring_lend_on = getenv != nullptr && atoi != 0, a flag. Same meaning as INK_FREEMEM (wp2 line 22, map 1>1,0>0).
+ALIAS|STRATA_ONE_LEND|DS4_RING_LEND|1>1,0>0|ds4
+# src INK_T1STAGE: ink_e2.h:71 t1stage(): env_int("INK_T1STAGE", 0, 512, 0), a count k of card stage buffers. The core name STRATA_ONE_STAGE is the stage buffers: the same count. REPLACES wp2 line 55.
+ALIAS|STRATA_ONE_STAGE|INK_T1STAGE|*|ink
+# src DS4_FLOW_STATS: ds4_model.cu:14921 getenv != nullptr: the PRESENCE of the name is the flag, a value 0 is also "on". So no old value for the core value 0 ("0>-"): the name stays unset.
+ALIAS|STRATA_ONE_TRACE|DS4_FLOW_STATS|1>1,2>1,0>-|ds4
+# src DS4_IO_STATS: ds4_pool.hpp:252 getenv != nullptr (the presence is the flag), as DS4_FLOW_STATS.
+ALIAS|STRATA_ONE_TRACE|DS4_IO_STATS|1>1,2>1,0>-|ds4
+# src DS4_TRACE_VRAM: ds4_model.cu:11123 getenv != nullptr && atoi != 0, a flag.
+ALIAS|STRATA_ONE_TRACE|DS4_TRACE_VRAM|0>0,1>1,2>1|ds4
+# REMOVED 14 Dec 2026 (DEL-STREAM): the row of the old name DS4_STREAM. The DeepSeek decode stream lane is removed (tag ds-stream-lane-14dec).
+# A set DS4_STREAM gives one "is ignored" line (engine/src/dsv41/ds4_stream_retired.hpp).
+# src DS4_STORE_GB: ds4_model.cu:7325 atof(getenv), the RAM store size in GB (v10: 55). A number in GB: "*" (the same text). The cap rule is core one_place.hpp one_store_cap_gb.
+ALIAS|STRATA_ONE_STORE_GB|DS4_STORE_GB|*|ds4
+# src DS4_STORE_SUMS: ds4_model.cu:7559 sums_on = !(getenv != nullptr && atoi == 0): unset = ON, 0 = off, v10: 0. A flag.
+ALIAS|STRATA_ONE_STORE_SUMS|DS4_STORE_SUMS|1>1,0>0|ds4
+# src INK_DF2_NO_DSPARK: ink_trace.h:1043 (base) env_int("INK_DF2_NO_DSPARK", 0, 1, 0) == 1. (as ink_one_dr.h:161 and :185 write it: dflash2 = 1, dspark = 0; a kind list is not in the map; B19)
+ALIAS|STRATA_ONE_DRAFTER|INK_DF2_NO_DSPARK|check:list:dflash2>1,dspark>0,lookup>-|ink
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\wp4\one-alias.rows.wp4d.txt : WP4D: DS4_STAGE_THP -> STRATA_ONE_HUGE (live reader ds4_model.cu:5121 ds4_one_huge::on() in stage_alloc of the stacked DSO2; STRATA_ONE_PIN has no reader there)
+# src ds4_model.cu:5103 (stage_alloc, DSO2 base): env_on("DS4_STAGE_THP") = getenv set and atoi(value) != 0. Meaning: huge-page pinned staging; a failure falls back to
+ALIAS|STRATA_ONE_HUGE|DS4_STAGE_THP|strict>-,shrink>-,allow4k>1|ds4
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\wp4b\one-alias.rows.wp4e.txt : WP4e: DS4_RING_MB -> STRATA_ONE_STAGE_MB
+# src ds4_model.cu:4419 (std::getenv("DS4_RING_MB"): MiB of the prompt ring, or "link"; the ring plan one_stage::ring_plan_mb takes it)
+ALIAS|STRATA_ONE_STAGE_MB|DS4_RING_MB|*|ds4
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\wp8\one-alias.rows.wp8d.txt : WP8d: the 5 STRATA_ONE_SCHED check rows (replace the 5 record rows)
+# src ink_trace.h:922 (env_int 0..1; WP8 ink_one_sched.h flag("INK_DPSSER"))
+ALIAS|STRATA_ONE_SCHED|INK_DPSSER|check:ser>1,forest>1,interleave>-,parent>-,lcp>-,auto>-,wavefront>-,wave>1,admit>-|ink
+# src ink_trace.h (env_int 0..1; WP8 ink_one_sched.h flag("INK_MSF")): INK_MSF wins over INK_DPSSER (ink_serve.h base 796)
+ALIAS|STRATA_ONE_SCHED|INK_MSF|check:forest>1,ser>-,interleave>-,parent>-,lcp>-,auto>-,wavefront>-,wave>1,admit>-|ink
+# src ink_trace.h (env_int 0..1; flag("INK_MSF2"))
+ALIAS|STRATA_ONE_SCHED|INK_MSF2|check:forest>1,ser>-,interleave>-,parent>-,lcp>-,auto>-,wavefront>-,wave>1,admit>-|ink
+# src ink_trace.h (env_int 0..1; flag("INK_MSFE2"))
+ALIAS|STRATA_ONE_SCHED|INK_MSFE2|check:forest>1,ser>-,interleave>-,parent>-,lcp>-,auto>-,wavefront>-,wave>1,admit>-|ink
+# src ds4_model.cu:1392 (ilv_on; WP8 ds4_one_sched.hpp reads atoi(DS4_INTERLEAVE) != 0)
+ALIAS|STRATA_ONE_SCHED|DS4_INTERLEAVE|check:interleave>1,ser>-,forest>-,parent>-,lcp>-,auto>-,wavefront>-|ds4
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\wp6\one-alias.rows.wp6f.txt : WP6F (FOLD-L1): INK_CPUK -> STRATA_ONE_LANE (the ONE row), the core names TAIL, LPE, SPIN_US, WAIT, DOWN_EARLY
+# src cpuk/one_lane_sw.h:10 ink_trace::cpuk() = strata::one::lane::on(); core/one_lane.hpp read_switch() reads STRATA_ONE_LANE
+ALIAS|STRATA_ONE_LANE|INK_CPUK|1>1,0>0,auto>-|ink
+# src core/one_lane_pool.hpp:60 lane_spin_us() (the moved text of ds4_pool.hpp:61); a number of microseconds
+ALIAS|STRATA_ONE_LANE_SPIN_US|DS4_LANE_SPIN_US|*|ds4
+# src core/one_lane_pool.hpp:49 lane_umwait_on() (the moved text of ds4_pool.hpp:50); both engines use the pool
+ALIAS|STRATA_ONE_LANE_WAIT|DS4_LANE_WAIT|spin>spin,umwait>-,flag>-,sync>-|ds4
+# ---- merged 29 Nov 2026 (ALIASMERGE) from consolidate\gap\laneparts\one-alias.rows.lanes.txt : GAP-LP B10 (LANE-ROWS): the 9 DeepSeek lane names with no row, each under its own STRATA_ONE_LANE_* name
+# src ds4_model.cu:11176 hires = !(DS4_LANE_NAP == "sleep"): "sleep" naps with sleep, any other value or unset naps high-res
+ALIAS|STRATA_ONE_LANE_NAP|DS4_LANE_NAP|sleep>sleep,hires>-|ds4
+# src ds4_model.cu:11169 spin_ms = atol(DS4_LANE_SPIN_MS), default 250 (ms of spin before the nap; a number: the text passes)
+ALIAS|STRATA_ONE_LANE_SPIN_MS|DS4_LANE_SPIN_MS|*|ds4
+# src ds4_gg_cpu.cpp:609 g_v3 = atoi(DS4_LANE_IQ2) != 0 (the lane-v3 rows of IQ2_XXS/IQ2_XS, one token; "off by default - Strata's own rows are faster")
+ALIAS|STRATA_ONE_LANE_IQ2|DS4_LANE_IQ2|0>0,1>1|ds4
+# src ds4_gg_cpu.cpp:553 g_v3_ct = atoi(DS4_LANE_IQ2_CT) != 0 (the constant-time form of the lane-v3 rows)
+ALIAS|STRATA_ONE_LANE_IQ2_CT|DS4_LANE_IQ2_CT|0>0,1>1|ds4
+# src ds4_gg_cpu.cpp:416 g_v2 = atoi(DS4_LANE_ROWS) != 0 (the lane-v2 rows of IQ1_M, one token; "off by default - slower than ggml-cpu's dot on the E-cores")
+ALIAS|STRATA_ONE_LANE_ROWS|DS4_LANE_ROWS|0>0,1>1|ds4
+# src ds4_gg_cpu.cpp:366 r = atoi(DS4_LANE_V2_R), default 2, then 4 if r >= 4, 2 if r >= 2, else 1 (rows a pass of the lane-v2 rows)
+ALIAS|STRATA_ONE_LANE_V2_R|DS4_LANE_V2_R|1>1,2>2,4>4|ds4
+# src ds4_model.cu:15653 BusyAll on = DS4_BUSY_ALL is set (any value): "0" must write nothing
+ALIAS|STRATA_ONE_LANE_BUSY_ALL|DS4_BUSY_ALL|1>1,0>-|ds4
+# src ds4_model.cu:7852 (and :7875) lane::env(STRATA_DS4_CPU_LANE) = the name of a lane config of lane_cfgs() (a name: the text passes)
+ALIAS|STRATA_ONE_LANE_CFG|STRATA_DS4_CPU_LANE|*|ds4
+# src ds4_model.cu:7832 lane_free = max(0, atoi(lane::env(STRATA_DS4_LANE_FREE))), default 2 (cores left free; a count: the text passes)
+ALIAS|STRATA_ONE_LANE_FREE|STRATA_DS4_LANE_FREE|*|ds4
+# src ink_one_wp10.h:32 (read_switch("STRATA_ONE_TRACE", "INK_ONE_TRACE"): the reader of the old name after WP10 is stacked; the value text passes unchanged: map *)
+ALIAS|STRATA_ONE_TRACE|INK_ONE_TRACE|*|ink
+# src ink_one_wp10.h:33 (read_switch("STRATA_ONE_TRACE_LEVEL", "INK_ONE_TRACE_LEVEL"): the reader of the old name after WP10 is stacked; the value text passes unchanged: map *)
+ALIAS|STRATA_ONE_TRACE_LEVEL|INK_ONE_TRACE_LEVEL|*|ink
+# src ink_one_wp10.h:34 (read_switch("STRATA_ONE_TRACE_RING", "INK_ONE_TRACE_RING"): the reader of the old name after WP10 is stacked; the value text passes unchanged: map *)
+ALIAS|STRATA_ONE_TRACE_RING|INK_ONE_TRACE_RING|*|ink
+# src ink_one_wp10.h:35 (read_switch("STRATA_ONE_TRACE_SEED", "INK_ONE_TRACE_SEED"): the reader of the old name after WP10 is stacked; the value text passes unchanged: map *)
+ALIAS|STRATA_ONE_TRACE_SEED|INK_ONE_TRACE_SEED|*|ink
+# ---- O13 (29 Nov 2026): the 25 OTHERHW names as record rows (STRATA_ONE_OTHERHW; other hardware: HIP, SYCL, Metal, UMA; no core body, no leg here) ----
+# src dsv41/ds4_model.cu:6745 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|DS4_COPY_NUMA|-|ds4
+# src dsv41/ds4_os.hpp:101 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|DS4_MAC_BUFFERED_READS|-|ds4
+# src dsv41/ds4_model.cu:6267 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|DS4_UMA_GPU_RESERVE_GB|-|ds4
+# src dsv41/ds4_model.cu:312 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|DS4_UMA_HEADROOM_GIB|-|ds4
+# src inkling2/hip/ink_hip_backend.hip.cpp:933 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_HIP_FORCE_SK_TRANSCODE|-|ink
+# src inkling2/hip/ink_hip_backend.hip.cpp:624 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_HIP_PEER_PINNED|-|ink
+# src inkling2/metal/ink_metal_common.h:656 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_METAL_FORCE_SK_TRANSCODE|-|ink
+# src inkling2/metal/ink_metal_common.h:484 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_METAL_MAX_BUF_MB|-|ink
+# src inkling2/sycl/ink_sy_common.h:82 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_SYCL_BACKEND|-|ink
+# src inkling2/sycl/ink_sy_hybrid.h:526 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_SYCL_CPU_THREADS|-|ink
+# src inkling2/sycl/ink_sy_common.h:1104 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_SYCL_FORCE_SK_TRANSCODE|-|ink
+# src inkling2/sycl/ink_sy_hybrid.h:491 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_SYCL_NO_HYBRID|-|ink
+# src inkling2/sycl/ink_sy_common.h:195 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_SYCL_NO_XMX|-|ink
+# src inkling2/sycl/ink_sy_common.h:118 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_SYCL_PEER_PINNED|-|ink
+# src inkling2/sycl/ink_sy_xmx.h:37 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|INK_SYCL_XMX_MOE_MIN_N|-|ink
+# src dsv41/ds4_iq_hip.inc:260 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_DS4_HIPK|-|ds4
+# src dsv41/vendor/exl3.cu:1287 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_GLM_EXL3_DECODE|-|ds4
+# src inkling2/hip/ink_hip_blaslt.hpp:62 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_HIPBLASLT|-|ink
+# src inkling2/hip/ink_hip_backend.hip.cpp:704 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_HIPBLASLT_MIN_M|-|ink
+# src inkling2/hip/ink_hip_backend.hip.cpp:711 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_HIPBLASLT_MOE_MIN_B|-|ink
+# src inkling2/hip/ink_hip_backend.hip.cpp:717 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_HIP_MOE_I8|-|ink
+# src dsv41/ds4_model.cu:6073 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_METAL_KEEP_FREE_GB|-|ds4
+# src dsv41/ds4_model.cu:6075 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_METAL_LEAVE_SHARE|-|ds4
+# src dsv41/ds4_model.cu:6088 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_METAL_NEIGHBOURS|-|ds4
+# src inkling2/hybrid_doorbell.cu:64 (OTHERHW; the reader is in the engine tree for other hardware)
+ALIAS|STRATA_ONE_OTHERHW|STRATA_NUMA_POOL|-|ink
+# ---- M10 (29 Nov 2026): kernel selector check rows and the ADL rows (FABLE-ONE-LEVER-SET.md M10, D5, D6, D17); reader lines from consolidate/inventory.fam.tsv ----
+# src inkling2/ink_trace.h:723 (M10: STRATA_ONE_KERN_SF4=pd is the old name INK_SF4PD=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SF4|INK_SF4PD|check:parent>0,pd>1,zs>-,m8>-,m8v2>-,mma>-,mmav2>-,mmav3>-,xs>-,pdxs>-,pf>-,w2>-,q8x>-|ink
+# src inkling2/ink_trace.h:1393 (M10: STRATA_ONE_KERN_SF4=mma is the old name INK_SF4MMA=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SF4|INK_SF4MMA|check:parent>0,pd>-,zs>-,m8>-,m8v2>-,mma>1,mmav2>-,mmav3>-,xs>-,pdxs>-,pf>-,w2>-,q8x>-|ink
+# src inkling2/ink_trace.h:660 (M10: STRATA_ONE_KERN_SF4=xs is the old name INK_SF4XS=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SF4|INK_SF4XS|check:parent>0,pd>-,zs>-,m8>-,m8v2>-,mma>-,mmav2>-,mmav3>-,xs>1,pdxs>-,pf>-,w2>-,q8x>-|ink
+# src inkling2/ink_trace.h:901 (M10: STRATA_ONE_KERN_SK=skc is the old name INK_SKC=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SK|INK_SKC|check:parent>0,skc>1,sk2>-,sk3>-,ska>-,skcp>-,skst>-,skrp>-,skm8>-,skp>-,skpf>-|ink
+# src inkling2/ink_trace.h:905 (M10: STRATA_ONE_KERN_SK=sk2 is the old name INK_SK2=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SK|INK_SK2|check:parent>0,skc>-,sk2>1,sk3>-,ska>-,skcp>-,skst>-,skrp>-,skm8>-,skp>-,skpf>-|ink
+# src inkling2/ink_trace.h:916 (M10: STRATA_ONE_KERN_SK=sk3 is the old name INK_SK3=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SK|INK_SK3|check:parent>0,skc>-,sk2>-,sk3>1,ska>-,skcp>-,skst>-,skrp>-,skm8>-,skp>-,skpf>-|ink
+# src inkling2/ink_trace.h:1015 (M10: STRATA_ONE_KERN_SK=ska is the old name INK_SKA=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SK|INK_SKA|check:parent>0,skc>-,sk2>-,sk3>-,ska>1,skcp>-,skst>-,skrp>-,skm8>-,skp>-,skpf>-|ink
+# src inkling2/ink_trace.h:1190 (M10: STRATA_ONE_KERN_SK=skcp is the old name INK_SKCP=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SK|INK_SKCP|check:parent>0,skc>-,sk2>-,sk3>-,ska>-,skcp>1,skst>-,skrp>-,skm8>-,skp>-,skpf>-|ink
+# src inkling2/ink_trace.h:1250 (M10: STRATA_ONE_KERN_SK=skst is the old name INK_SKST=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_SK|INK_SKST|check:parent>0,skc>-,sk2>-,sk3>-,ska>-,skcp>-,skst>1,skrp>-,skm8>-,skp>-,skpf>-|ink
+# src inkling2/ink_trace.h:1202 (M10: STRATA_ONE_KERN_VATT=r1v is the old name INK_R1V=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_VATT|INK_R1V|check:parent>0,r1v>1,flat>-,sh8>-,pf>-,tc>-,ilp3>-,mma>-,skva>-|ink
+# src inkling2/ink_trace.h:1237 (M10: STRATA_ONE_KERN_VATT=tc is the old name INK_TCATTN=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_VATT|INK_TCATTN|check:parent>0,r1v>-,flat>-,sh8>-,pf>-,tc>1,tc8>2,ilp3>-,mma>-,skva>-|ink
+# src inkling2/ink_trace.h:264 (M10: STRATA_ONE_KERN_PF=d2p is the old name INK_D2P=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_PF|INK_D2P|check:parent>0,macro>-,attn>-,ws>-,xpf>-,fg>-,fg3>-,d2p>1,d2pf>-,rmf>-,rl1>-|ink
+# src inkling2/ink_trace.h:876 (M10: STRATA_ONE_KERN_PF=rmf is the old name INK_RMF=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_PF|INK_RMF|check:parent>0,macro>-,attn>-,ws>-,xpf>-,fg>-,fg3>-,d2p>-,d2pf>-,rmf>1,rl1>-|ink
+# src inkling2/ink_trace.h:1289 (M10: STRATA_ONE_KERN_PF=rl1 is the old name INK_RL1=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_PF|INK_RL1|check:parent>0,macro>-,attn>-,ws>-,xpf>-,fg>-,fg3>-,d2p>-,d2pf>-,rmf>-,rl1>1|ink
+# src inkling2/ink_trace.h:1428 (M10: STRATA_ONE_KERN_HEAD=hc2 is the old name INK_HC2=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_HEAD|INK_HC2|check:parent>0,hc2>1,hc2d>-,hc2p>-,hc2dl>-,hc2dl2>-,hc2pocc>-,hc2tc>-,hc2v3>-,hdq>-|ink
+# src inkling2/ink_trace.h:761 (M10: STRATA_ONE_KERN_HEAD=hc2d is the old name INK_HC2D=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_HEAD|INK_HC2D|check:parent>0,hc2>-,hc2d>1,hc2p>-,hc2dl>-,hc2dl2>-,hc2pocc>-,hc2tc>-,hc2v3>-,hdq>-|ink
+# src inkling2/ink_trace.h:826 (M10: STRATA_ONE_KERN_HEAD=hc2p is the old name INK_HC2P=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_HEAD|INK_HC2P|check:parent>0,hc2>-,hc2d>-,hc2p>1,hc2dl>-,hc2dl2>-,hc2pocc>-,hc2tc>-,hc2v3>-,hdq>-|ink
+# src inkling2/ink_trace.h:764 (M10: STRATA_ONE_KERN_HEAD=hc2dl is the old name INK_HC2DL=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_HEAD|INK_HC2DL|check:parent>0,hc2>-,hc2d>-,hc2p>-,hc2dl>1,hc2dl2>-,hc2pocc>-,hc2tc>-,hc2v3>-,hdq>-|ink
+# src inkling2/ink_trace.h:775 (M10: STRATA_ONE_KERN_HEAD=hc2dl2 is the old name INK_HC2DL2=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_HEAD|INK_HC2DL2|check:parent>0,hc2>-,hc2d>-,hc2p>-,hc2dl>-,hc2dl2>1,hc2pocc>-,hc2tc>-,hc2v3>-,hdq>-|ink
+# src inkling2/ink_trace.h:828 (M10: STRATA_ONE_KERN_HEAD=hc2pocc is the old name INK_HC2POCC=1; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_HEAD|INK_HC2POCC|check:parent>0,hc2>-,hc2d>-,hc2p>-,hc2dl>-,hc2dl2>-,hc2pocc>1,hc2tc>-,hc2v3>-,hdq>-|ink
+# src ink_trace.h:301 (env_int 0..1) and ink_one_params.h:133 (the P1 bridge STRATA_ONE_ADL -> INK_ADL passes the text; M10 host test: one_wp2_m10_test.cpp)
+ALIAS|STRATA_ONE_ADL|INK_ADL|0>0,1>1|ink
+# src ink_trace.h:327 (env_int 0..1, needs INK_ADL; P1 knows ADL 0 and 1 only: the values 2 and 3 of D17 wait for PORT-INKR INK_ADL3, so they are not in the map and give a fault)
+ALIAS|STRATA_ONE_ADL|INK_ADL2|0>-,1>-|ink
+
+# ---- rev A 30 Nov 2026 (FABLE-EXEC; architect sections 82, 86 B; rule 11 b): a value that the core table of a one name accepts is in the map of every alias row of that name.
+# rev A adds to the parent table (sha256 starts 9842e1f7c53a98a9; no line moved): wavefront>- on lines 64, 156, 158, 160, 162, 164 (STRATA_ONE_SCHED; core/one_sched.hpp policy table);
+# dflash2>-,dspark>- on lines 117, 119, 121, 123 and mtp-ds4>- on line 147 (STRATA_ONE_DRAFTER). The map value - sets nothing and compares nothing: the owner of the value (the KIND row or the core resolver) accepts or refuses it.
+# NOT in rev A: STRATA_ONE_STAGE=1 on lines 101, 103: the product tree of commit 128cb592 has no reader of the name STRATA_ONE_STAGE (git grep: 0 files).
+
+# ---- rev B (fold) 30 Nov 2026 (fold-all desk builder): rows of ledger rows RD2b and P1b added after rev A. No line of rev A is changed.
+# RD2b: lever-block/inbuild/RD2b/one-alias.rows.RD2b.txt (read plan rows). P1b: lever-block/inbuild/P1b/one-alias.rows.P1b.txt (image store rows).
+# one-alias.rows.RD2b.txt - ledger row RD2b (read plan rest). Name rows only. ASD-STE100. Desk copy: no other file is changed.
+# Form: ALIAS|<one name>|<old name>|<value map>|<binary tag>   (core/one_alias.hpp, strata_one_alias_apply)
+# Rule: each old reader stays as it is. One name unset and old name unset = the parent path, byte for byte.
+# "kind" lines are for the test: count = a number; presence = the parent reader tests only "is set" (0 must write nothing).
+# "src" lines name the parent reader line in the product tree one-p1-20261130-100702/p1/engine/src (checked by check_src.py).
+# Not mapped (Metal only, no reader in a CUDA build): DS4_NO_CHUNKS, DS4_CHUNK_SGEMM. Owned by row RD2 (SWEEP): DS4_LAYER_MAJOR, DS4_LAYER_CACHE_MB.
+# kind count
+# src dsv41/ds4_model.cu:3233
+ALIAS|STRATA_ONE_READ_CHUNK|DS4_CHUNK|*|ds4
+# kind count
+# src dsv41/ds4_model.cu:3236
+ALIAS|STRATA_ONE_READ_CHUNK_MIN|DS4_CHUNK_MIN|*|ds4
+# kind presence
+# src dsv41/ds4_model.cu:3165
+ALIAS|STRATA_ONE_READ_WINDOWS|DS4_WINDOWS|1>1,0>-|ds4
+# kind count
+# src dsv41/ds4_model.cu:4686
+ALIAS|STRATA_ONE_READ_FAT_ROWS|DS4_FAT_ROWS|*|ds4
+# kind count
+# src dsv41/ds4_model.cu:4698
+ALIAS|STRATA_ONE_READ_FAT_PIECE|DS4_FAT_PIECE|*|ds4
+# kind presence
+# src dsv41/ds4_main.cpp:1647
+ALIAS|STRATA_ONE_READ_LAST_WINDOW|DS4_LAST_WINDOW|1>1,0>-|ds4
+# kind count
+# src dsv41/ds4_main.cpp:1995
+ALIAS|STRATA_ONE_READ_PIECES|STRATA_DS4_READ_PIECES|*|ds4
+# kind count
+# src dsv41/ds4_main.cpp:1997
+ALIAS|STRATA_ONE_READ_PIECE|STRATA_DS4_READ_PIECE|*|ds4
+# kind count
+# src dsv41/ds4_main.cpp:1999
+ALIAS|STRATA_ONE_READ_ROUNDS|STRATA_DS4_READ_ROUNDS|*|ds4
+# one-alias.rows.P1b.txt - ledger row P1b (image store: disk slots, restore points, prefix budget). Name rows only. ASD-STE100.
+# Form: ALIAS|<one name>|<old name>|<value map>|<binary tag>   (core/one_alias.hpp, strata_one_alias_apply)
+# Rule: each old reader stays as it is. One name unset and old name unset = the parent path, byte for byte.
+# "kind" lines are for the test: count = a number; onoff = the parent reader takes atoi != 0; presence = "is set" only (0 must write nothing);
+#   path = a text path (the alias value buffer holds 159 characters: a longer path is cut by strata_one_st_copy, so use the old name for it).
+# "src" lines name the parent reader line in the product tree one-p1-20261130-100702/p1/engine/src (checked by check_src.py).
+# STRATA_DS4_PREFIX_KEEP is the existing row of STRATA_ONE_PFX (wp0/data/one-alias.txt:93): not repeated here.
+# kind onoff
+# src dsv41/ds4_main.cpp:973
+ALIAS|STRATA_ONE_PFX_REUSE|STRATA_DS4_REUSE|1>1,0>0|ds4
+# kind count
+# src dsv41/ds4_main.cpp:974
+ALIAS|STRATA_ONE_PFX_SLOT_CAP|STRATA_DS4_SLOT_CAP|*|ds4
+# kind count
+# src dsv41/ds4_main.cpp:975
+ALIAS|STRATA_ONE_PFX_SLOT_MIN|STRATA_DS4_SLOT_MIN|*|ds4
+# kind count
+# src dsv41/ds4_main.cpp:976
+ALIAS|STRATA_ONE_PFX_SLOT_DAYS|STRATA_DS4_SLOT_DAYS|*|ds4
+# kind count
+# src dsv41/ds4_main.cpp:977
+ALIAS|STRATA_ONE_PFX_SLOT_GB|STRATA_DS4_SLOT_GB|*|ds4
+# kind path
+# src dsv41/ds4_main.cpp:1288
+ALIAS|STRATA_ONE_PFX_SLOT_DIR|STRATA_DS4_SLOT_DIR|*|ds4
+# kind count
+# src dsv41/ds4_main.cpp:1215
+ALIAS|STRATA_ONE_PFX_GB|STRATA_DS4_PREFIX_GB|*|ds4
+# kind count
+# src dsv41/ds4_main.cpp:1216
+ALIAS|STRATA_ONE_PFX_MIN|STRATA_DS4_PREFIX_MIN|*|ds4
+# kind presence
+# src dsv41/ds4_main.cpp:1667
+ALIAS|STRATA_ONE_PFX_STOP|STRATA_DS4_PREFIX_STOP|1>1,0>-|ds4
+# kind onoff
+# src dsv41/ds4_main.cpp:949
+ALIAS|STRATA_ONE_PFX_RESTORE_TAIL_AUTO|STRATA_DS4_RESTORE_TAIL_AUTO|1>1,0>0|ds4
+# kind count
+# src dsv41/ds4_model.cu:8478
+ALIAS|STRATA_ONE_PFX_RESTORE_POINTS|STRATA_DS4_RESTORE_POINTS|*|ds4
+# kind count
+# src inkling2/ink_trace.h:1151
+ALIAS|STRATA_ONE_PFX_RUNGS|INK_PFX_RUNGS|*|ink
+# ---- U8c (FABLE-PLAN-2040 step 8): the old names that left engine/src/one/core are these rows. The core reads the one name only; strata_one_alias_apply gives it the value of a set old name. ----
+# A map "*" = the same text. A one value that is not in a map is a fault (exit 2). The conflict rule of the file holds (one name and old name with another value = exit 2).
+# Sources of the pairs: FOLD-REST rows (consolidate/foldrest/one-alias.rows.foldrest.txt), INV-CACHE rows (consolidate/inv/cache), INV-MISC rows (consolidate/inv/misc), the one_io_env.hpp table of base adfb420.
+# ---- one_io.hpp ----
+ALIAS|STRATA_ONE_IO_PCORES|DS4_IO_PCORES|*|ds4
+ALIAS|STRATA_ONE_DIRECT_DMA|DS4_DIRECT_DMA|*|ds4
+# ---- one_io_env.hpp (the 25 rows of the table that was in the header; the reader one_getenv reads them from this file) ----
+ALIAS|STRATA_ONE_IO_READERS|DS4_READERS|*|ds4
+ALIAS|STRATA_ONE_IO_READAHEAD_MB|DS4_READAHEAD_MB|*|ds4
+ALIAS|STRATA_ONE_IO_PRIO|DS4_IO_PRIO|1>1,0>-|ds4
+ALIAS|STRATA_ONE_IO_SMT|DS4_CPU_SMT|1>1,0>0|ds4
+ALIAS|STRATA_ONE_PREFETCH|DS4_PF_ALL|all>>1,cold>>0,serial>-,off>-,guess>-,ahead1>-,ahead2>-,parent>-|ds4
+ALIAS|STRATA_ONE_PREFETCH|DS4_IQ_PF_COLD|all>>0,cold>>1,serial>>0,off>-,guess>-,ahead1>-,ahead2>-,parent>-|ds4
+ALIAS|STRATA_ONE_PREFETCH|DS4_SERIAL_PREFETCH|serial>>1,all>-,cold>-,off>-,guess>-,ahead1>-,ahead2>-,parent>-|ds4
+ALIAS|STRATA_ONE_PREFETCH|DS4_PREFETCH|guess>>1,all>-,cold>-,serial>-,off>-,ahead1>-,ahead2>-,parent>-|ds4
+ALIAS|STRATA_ONE_PREFETCH|DS4_AHEAD|ahead1>>1,ahead2>>2,off>>0,guess>>0,all>-,cold>-,serial>-,parent>-|ds4
+ALIAS|STRATA_ONE_MX_PF|DS4_MX_PF|*|ds4
+ALIAS|STRATA_ONE_MX_TIER|DS4_MX_TIER|*|ds4
+ALIAS|STRATA_ONE_DIRECT_DMA_GB|DS4_DIRECT_DMA_GB|*|ds4
+ALIAS|STRATA_ONE_STORE_THREADS|DS4_STORE_THREADS|*|ds4
+ALIAS|STRATA_ONE_STORE_FLOOR_GB|DS4_STORE_FLOOR_GB|*|ds4
+ALIAS|STRATA_ONE_STORE_POLICY|DS4_STORE_POLICY|lru>0,lfu>1,0>0,1>1|ds4
+ALIAS|STRATA_ONE_STORE_RESERVE|DS4_STORE_RESERVE|*|ds4
+ALIAS|STRATA_ONE_STORE_ZC_FRAC|DS4_STORE_ZC_FRAC|*|ds4
+ALIAS|STRATA_ONE_STORE_ZC|DS4_STORE_ZC|1>1,0>0|ds4
+ALIAS|STRATA_ONE_STORE_ZC_COARSE|DS4_ZC_COARSE|1>1,0>0|ds4
+ALIAS|STRATA_ONE_STORE_PRELOAD|DS4_STORE_PRELOAD|1>1,0>0|ds4
+ALIAS|STRATA_ONE_STORE_SPARE|DS4_STORE_SPARE|1>1,0>0|ds4
+ALIAS|STRATA_ONE_STORE_PUT|DS4_STORE_PUT|1>1,0>0|ds4
+ALIAS|STRATA_ONE_STORE_BG|DS4_STORE_BG|1>1,0>0|ds4
+ALIAS|STRATA_ONE_STORE_PREGROW|DS4_STORE_PREGROW|1>1,0>0|ds4
+ALIAS|STRATA_ONE_STORE_CHUNK_SLOTS|DS4_STORE_CHUNK_SLOTS|*|ds4
+# ---- one_store.hpp (the arena in huge pages; the record row STRATA_ONE_PIN|DS4_STORE_THP above stays a check row) ----
+ALIAS|STRATA_ONE_STORE_THP|DS4_STORE_THP|*|ds4
+# ---- one_igpu.hpp (the record rows of INV-MISC with the map - are replaced by the map *) ----
+ALIAS|STRATA_ONE_IGPU|DS4_IGPU|*|ds4
+ALIAS|STRATA_ONE_IGPU_SHARE|DS4_IGPU_SHARE|*|ds4
+ALIAS|STRATA_ONE_IGPU_KERNEL|DS4_IGPU_KERNEL|*|ds4
+# ---- one_cache.hpp (the E2 slab order reads the two numbers by the one name) ----
+ALIAS|STRATA_ONE_CACHE_MARGIN|DS4_CACHE_MARGIN|*|ds4
+ALIAS|STRATA_ONE_CACHE_BONUS|DS4_CACHE_BONUS|*|ds4
+# ---- one_settle.hpp ----
+ALIAS|STRATA_ONE_SETTLE_MS|DS4_SETTLE_MS|*|ds4
+ALIAS|STRATA_ONE_SETTLE_IDLE_MS|DS4_SETTLE_IDLE_MS|*|ds4
+ALIAS|STRATA_ONE_SETTLE_IDLE|DS4_SETTLE_IDLE|*|ds4
+ALIAS|STRATA_ONE_SETTLE_STORE|DS4_SETTLE_STORE|-|ds4
+# ---- one_skip.hpp: the threshold of one tier has its own one name; the unpicked switch of the parent form has its own one name ----
+ALIAS|STRATA_ONE_SKIP_W|STRATA_DS4_DISK_SKIP_W|-|ds4
+ALIAS|STRATA_ONE_SKIP_W|STRATA_DS4_RAM_SKIP_W|-|ds4
+ALIAS|STRATA_ONE_SKIP_DISK_W|STRATA_DS4_DISK_SKIP_W|*|ds4
+ALIAS|STRATA_ONE_SKIP_RAM_W|STRATA_DS4_RAM_SKIP_W|*|ds4
+ALIAS|STRATA_ONE_SKIP_UNPICKED_ROWS|DS4_SKIP_UNPICKED_ROWS|*|ds4
+ALIAS|STRATA_ONE_SKIP_UNPICKED_ALL|DS4_SKIP_UNPICKED|*|ds4
+ALIAS|STRATA_ONE_SKIP_FROM|STRATA_DS4_DISK_SKIP_FROM|*|ds4
+ALIAS|STRATA_ONE_SKIP_AUTO|STRATA_DS4_DISK_SKIP_AUTO|*|ds4
+ALIAS|STRATA_ONE_SKIP_WINDOW|STRATA_DS4_DISK_SKIP_WINDOW|*|ds4
+ALIAS|STRATA_ONE_SKIP_SETTLE|STRATA_DS4_DISK_SKIP_SETTLE|*|ds4
+ALIAS|STRATA_ONE_SKIP_BUDGET|STRATA_DS4_DISK_SKIP_BUDGET|*|ds4
+# ---- one_read_skip.hpp (the first old name that is set gives the mode, as in the parent) ----
+ALIAS|STRATA_ONE_READ_SKIP|DS4_YOCO|*|ds4
+ALIAS|STRATA_ONE_READ_SKIP|STRATA_DS4_PROMPT_SKIP|*|ds4
+ALIAS|STRATA_ONE_READ_SKIP_KEEP|DS4_YOCO_KEEP|*|ds4
+# ---- one_lane_wait.hpp (the decode form reads the old sync and async names in the engine; they stay record rows) ----
+ALIAS|STRATA_ONE_LANE_WAIT|DS4_SYNC|-|ds4
+ALIAS|STRATA_ONE_LANE_WAIT|DS4_ASYNC|-|ds4
+ALIAS|STRATA_ONE_LANE_ASYNC_T|DS4_ASYNC_T|*|ds4
+ALIAS|STRATA_ONE_LANE_BLOCKING|DS4_SYNC_BLOCKING|-|ds4
+ALIAS|STRATA_ONE_LANE_TIMER_MS|DS4_TIMER_MS|-|ds4
+# ---- one_lane_jobs.hpp (the job cut and the low-power E-cores of the lane) ----
+ALIAS|STRATA_ONE_LANE_TAIL|DS4_LANE_TAIL|*|ds4
+ALIAS|STRATA_ONE_LANE_LPE|DS4_LANE_LPE|*|ds4
+# ---- one_pxc.hpp (the form of the stage victim: 1 = e2p) ----
+ALIAS|STRATA_ONE_PXCW_FORM|INK_E2P|e2p>1,e2p-pre>1,lru>0|ink
+# ---- INT2 (FABLE-PLAN-2040 19.12.3 point 2): rows of merge groups 1 and 2 that no unit branch held in the table ----
+# Sources: one-alias.group1.rows.txt (B1a x2, U9a x1), x5/B2/one-alias.rows.b2.txt (x3), one-alias.ld4.rows.txt:10 (LD4/LD1). The row files stay in the tree as test inputs.
+ALIAS|STRATA_ONE_PLACE_POOL|STRATA_INK_ELASTIC_EXPERTS|elastic>1,off>0|ink
+ALIAS|STRATA_ONE_PLACE_POOL_MIN_MIB|STRATA_INK_ELASTIC_MIN_EXP_MIB|*|ink
+# STRATA_ONE_CUDA_LAZY (u9a2): unset, empty or 1 = LAZY on every card (the parent); 0 = LAZY only under volta-forever; any other value = exit 2. Record row: nothing is written.
+ALIAS|STRATA_ONE_CUDA_LAZY|CUDA_MODULE_LOADING|-|ink
+ALIAS|STRATA_ONE_VRAM_GUARD|STRATA_INK_VRAM_GUARD|*|ink
+ALIAS|STRATA_ONE_VRAM_LOW_MIB|STRATA_INK_VRAM_LOW_MIB|*|ink
+ALIAS|STRATA_ONE_VRAM_HIGH_MIB|STRATA_INK_VRAM_HIGH_MIB|*|ink
+ALIAS|STRATA_ONE_LOAD_RELEASE|STRATA_INK_KEEP_MAPPED_PAGES|1>0,0>1|ink
+# ---- INT2 group 3: B10 row (x5/B10/one-alias.rows.B10.txt) ; B8 value tc8>2 added to the KERN_VATT row above (x5/B8/alias-row.txt) ----
+ALIAS|STRATA_ONE_DRAFT_RULE|STRATA_INK_GOV_BACKOFF|-|ink
+# ---- INT3 group 4: row of B3c (x5/b3c/one-alias.rows.b3c.txt). A3 STRATA_ONE_GRAPH_HOST has no old name: the parser (one_alias.hpp:186 strata_one_name_ok(f[2])) refuses an old name "-", so its row stays in one-alias.a3.rows.txt (Fable ruling condition 3) ----
+# B3c replaces the old U8c row STRATA_ONE_PFX_DISK|STRATA_DS4_SLOT_KEEP|1>1,0>0: the one value is a folder path (1 is a bad value, exit 2, one_conv_disk.hpp conv_disk_dir),
+# so an alias that copied KEEP=1 would stop a run that sets only the old name. The B3c row is a record row (map "-"): the pair is named, no value is copied.
+ALIAS|STRATA_ONE_PFX_DISK|STRATA_DS4_SLOT_DIR|-|ds4
+# ---- AL1 (FABLE-RULING-5DEC-ESC.md (d)): ONE rows = a one name with no old name. 4 fields: ONE|<one name>|<value form>|<binary tag>. The parser checks name and tag, notes the name as read, writes nothing; the reader of the switch checks the value (a bad value exits 2).
+# Value form "reader-checks": only names with no value reader in engine/src (STRATA_ONE_E2_ARENA_GB, STRATA_ONE_TOPK). Lint: clean_check.py lint-names (each STRATA_ONE_* literal in engine/src has an ALIAS or ONE row). STRATA_ONE_GUARD is a fault label, not a switch (allow list in the tool). ----
+ONE|STRATA_ONE_PFX_DISK|absolute-folder|ink
+ONE|STRATA_ONE_AHEAD|0..1000000|*
+ONE|STRATA_ONE_ALIAS|path|*
+ONE|STRATA_ONE_ASYNC|0,1|*
+ONE|STRATA_ONE_ASYNC_LAYERS|0..max_layers|*
+ONE|STRATA_ONE_ASYNC_TAU|0..1000|*
+ONE|STRATA_ONE_CACHE_DECAY|number|ds4
+ONE|STRATA_ONE_CACHE_DECAY_EVERY|number|ds4
+ONE|STRATA_ONE_CACHE_FROM_STORE|0,1|ds4
+ONE|STRATA_ONE_CACHE_INFLIGHT|number|ds4
+ONE|STRATA_ONE_CACHE_LRU|number|ds4
+ONE|STRATA_ONE_CACHE_LRU_NEED|number|ds4
+ONE|STRATA_ONE_CACHE_LRU_WIN|number|ds4
+ONE|STRATA_ONE_CACHE_RECENT|number|ds4
+ONE|STRATA_ONE_CACHE_RECENT_FILLS|number|ds4
+ONE|STRATA_ONE_CACHE_RECENT_NEED|number|ds4
+ONE|STRATA_ONE_CACHE_RECENT_WIN|number|ds4
+ONE|STRATA_ONE_CACHE_THREADS|number|ds4
+ONE|STRATA_ONE_CLASS_MAX|A,B,C|*
+ONE|STRATA_ONE_DEFER|0..4|*
+ONE|STRATA_ONE_DRAFTER_FILE|path,@m.drafter|*
+ONE|STRATA_ONE_DRAFTER_LKT|1|*
+ONE|STRATA_ONE_DRAFTER_LKT_MIN|1..64|*
+ONE|STRATA_ONE_DRAFTER_TAPS|int-csv|*
+ONE|STRATA_ONE_DRAFT_FORM|tree,chain|*
+ONE|STRATA_ONE_DRAFT_LOOPS|0,1|ink
+ONE|STRATA_ONE_DRAFT_NODES|1..64|*
+ONE|STRATA_ONE_E2_ALIGN_TOKENS|1..65536|*
+ONE|STRATA_ONE_E2_ARENA_GB|reader-checks|*
+ONE|STRATA_ONE_E2_READ_M|1..127|*
+ONE|STRATA_ONE_E2_RESERVE_TOKENS|0..1048576|*
+ONE|STRATA_ONE_E2_GROW_QUANTUM|1..1048576|*
+ONE|STRATA_ONE_E2_DRAFTER_STEP|1..1048576|*
+ONE|STRATA_ONE_FLATV|0,1|*
+ONE|STRATA_ONE_GRAPH_HOST|0,1|*
+ONE|STRATA_ONE_HOST_TIER|parent,ledger,pinned|*
+ONE|STRATA_ONE_HOST_TIER_ALL|0,1|ds4
+ONE|STRATA_ONE_HOST_TIER_GB|number|ds4
+ONE|STRATA_ONE_HOST_TIER_NUMA|0,1,2|ds4
+ONE|STRATA_ONE_HOST_TIER_PIN_RO|0,1|ds4
+ONE|STRATA_ONE_HOST_TIER_RAM|0,1|ds4
+ONE|STRATA_ONE_HOST_WARM|0,1|ds4
+ONE|STRATA_ONE_HOST_WARM_GB|number|ds4
+ONE|STRATA_ONE_HOST_WARM_MIN|number|ds4
+ONE|STRATA_ONE_KV_SWAP|pinned|*
+ONE|STRATA_ONE_LANE_BYTES|number|*
+ONE|STRATA_ONE_LANE_DOWN_EARLY|0,1|*
+ONE|STRATA_ONE_LANE_IQK|0,1|*
+ONE|STRATA_ONE_LANE_REF_PICKS|number|*
+ONE|STRATA_ONE_LEND_BORROW|0,1|ds4
+ONE|STRATA_ONE_LOOPS|1..64|ink
+ONE|STRATA_ONE_LOWBIT|0,1..1000,count:1..1000|*
+ONE|STRATA_ONE_LOWBIT_COPY|path|*
+ONE|STRATA_ONE_LOWBIT_MAX|1..8|*
+ONE|STRATA_ONE_MODEL|path|*
+ONE|STRATA_ONE_PAIR|path|*
+ONE|STRATA_ONE_PAIR_INPL|2-numbers-csv|ink
+ONE|STRATA_ONE_PAIR_LANE|7-numbers-csv|*
+ONE|STRATA_ONE_PAIR_PAR|2-numbers-csv|ink
+ONE|STRATA_ONE_PAIR_STAGE|number|*
+ONE|STRATA_ONE_PFX_RADIX|0,1|*
+ONE|STRATA_ONE_PFX_RADIX_GRAIN|1..65536|*
+# retired (MERGE3, 14 Dec 2026): only the 'is ignored' line of ds4_stream_retired.hpp names it; the row was ONE|STRATA_ONE_PIN_BY_NEED|number|ds4
+ONE|STRATA_ONE_PIN_CAP_BYTES|1..8000000000|*
+ONE|STRATA_ONE_PIN_GB|number|*
+ONE|STRATA_ONE_PLACE_CACHE|parent,lru,recent,heat|*
+ONE|STRATA_ONE_PLACE_MIN_FRAC|0..100|ink
+ONE|STRATA_ONE_PLACE_PLAN|cap:256..4194304,read,read:256..1048576|ink
+ONE|STRATA_ONE_PXCW|0..1024,auto|*
+ONE|STRATA_ONE_READ_SPLIT|off,0,1,auto|*
+ONE|STRATA_ONE_RESERVE_MIB|1..1048576|*
+ONE|STRATA_ONE_ROUTE_READ|off,link,cpu|*
+# retired (MERGE3, 14 Dec 2026): only the 'is ignored' line of ds4_stream_retired.hpp names it; the row was ONE|STRATA_ONE_ROUTE_STAGE_MAX|0..kSlots|*
+ONE|STRATA_ONE_ROUTE_TABLE|noise-and-ctx:ms:rows-csv|ink
+ONE|STRATA_ONE_SER_SLICE|0..2147483647|*
+ONE|STRATA_ONE_SKIP_TIER|disk,ram,both|*
+ONE|STRATA_ONE_STORE|number|*
+ONE|STRATA_ONE_STREAM|off,on,hold,route,0,1,2|*
+# retired (MERGE3, 14 Dec 2026): only the 'is ignored' line of ds4_stream_retired.hpp names it; the row was ONE|STRATA_ONE_STREAM_SLOTS|0..kSlots|*
+ONE|STRATA_ONE_STRICT|0,1|*
+ONE|STRATA_ONE_SWEEP|0..64|*
+ONE|STRATA_ONE_SWEEP_BUF_MIB|number|*
+ONE|STRATA_ONE_SWEEP_ROOM_MIB|number|*
+ONE|STRATA_ONE_T14|1|ink
+ONE|STRATA_ONE_TCMS|0,1|ink
+ONE|STRATA_ONE_TOKEN_COMMIT|0,1|*
+ONE|STRATA_ONE_TOPK|reader-checks|ink
+ONE|STRATA_ONE_TRACE_LANE|1..3|*
+ONE|STRATA_ONE_TREE_COST|1..2000,auto|*
+ONE|STRATA_ONE_TREE_COST_REF|1..4000000|*
+ONE|STRATA_ONE_UQK|1|*
+ONE|STRATA_ONE_VSPLIT|0,1|ink
+ONE|STRATA_ONE_WAVE_B_MS|0..600000|ink
+ONE|STRATA_ONE_WAVE_T_MS|0..600000|ink
+# ---- INT4: rows of U10a2 (engine/data/one/one-alias.u10a2.rows.txt:6-7, ruling (e)). The row file stays in the tree as a test input. ----
+ALIAS|STRATA_ONE_LANE_PROF|DS4_PROF|1>1,0>-|ds4
+ONE|STRATA_ONE_LANE_PROF|0,1|ink
+# ---- A2c (ruling 5 Dec 10:38 (a) point 5): the fuse switches. Each has an old name that the parent reads (ds4_gguf.cu:1262, ds4_kernels.cu:3535, ds4_model.cu:17702 for DS4_*; INK_PF_FLASH_GQA in engine/src/inkling2/ink_trace.h fg_mode(), env_int at line 1954), so the rows are real ALIAS rows, not ONE rows.
+# The fuse rows of the layouts (engine/data/one/gen/ds.layout.json, ink.layout.json) name the old switch. Unset = off = the parent. The value 4 of INK_PF_FLASH_GQA is class B.
+ALIAS|STRATA_ONE_FUSION_XQ|DS4_XQ_PROD|1>1,0>0|ds4
+ALIAS|STRATA_ONE_FUSION_KVW|DS4_KVW_FUSE|1>1,0>0|ds4
+ALIAS|STRATA_ONE_FUSION_TAIL|DS4_TAIL_FUSE|1>1,0>0|ds4
+ALIAS|STRATA_ONE_FUSION_PF_GQA|INK_PF_FLASH_GQA|1>1,2>2,3>3,4>4,0>0|ink
+# ---- INT 12a: rows of B1e (engine/data/one/one-alias.b1e.rows.txt:5,7,9). The row file stays in the tree as a test input. ----
+ALIAS|STRATA_ONE_PLACE_EXACT|STRATA_INK_EXACT|1>1,0>0|ink
+ALIAS|STRATA_ONE_PLACE_EXACT_GRAPH|STRATA_INK_EXACT_GRAPH|1>1,0>0|ink
+ALIAS|STRATA_ONE_KV_PREALLOC|STRATA_INK_KV_PREALLOC|1>1,0>0|ink
+# ---- INT 12a: row of B4 (engine/data/one/one-alias.b4.rows.txt:5). The row file stays in the tree as a test input. ----
+ALIAS|STRATA_ONE_LANE_PROBE|STRATA_INK_LANE_PROBE_OLD|best>>0,on>>0,1>>0,off>-,0>-,old>1|ink
+# ---- AL2 (ruling 5 Dec section 27 (c) 2, 5 Dec 2026): ONE rows for names that an engine reads for a tag and that a set or kit of the exit uses, with no row for that tag. The rows write nothing and compare nothing (AL1 form). ----
+# STRATA_ONE_KV_FMT, ds4: reader ds4_one_pfx.hpp:33 and :66 (strata_kv_fmt; strata_kv_start fmt_max=0 at one_kv.hpp:100-103: the values 0 and auto; 1..3 exit 2); used by x5/G17P/kit2 legs (STRATA_ONE_KV_FMT=0). The ink row is line 47.
+ONE|STRATA_ONE_KV_FMT|0,auto|ds4
+# STRATA_ONE_KV_FIRST, ds4: reader ds4_one_pfx.hpp:33 and ds4_model.cu:3713 (strata_kv_first; strata_kv_start first_max=1 at one_kv.hpp:96-99: the values 0 and 1; 2 exits 2); used by x5/G17P/kit2 legs (STRATA_ONE_KV_FIRST=1). The ink rows are lines 114 and 116.
+ONE|STRATA_ONE_KV_FIRST|0,1|ds4
+# STRATA_ONE_HUGE, ink: reader ink_one_huge.h:15 and ink_e2.h:501 (one_huge_mode_parse: strict, shrink, allow4k); used by every ink leg (STRATA_ONE_HUGE=allow4k). The ds4 row is line 152.
+ONE|STRATA_ONE_HUGE|strict,shrink,allow4k|ink
+# STRATA_ONE_LANE_PROBE, ds4: reader one_lane_common.hpp:110 through ds4_one_lane.hpp:32 (probe_check; mode_parse one_lane.hpp:458: off 0 on 1 best old); planned for the DeepSeek key leg of UB-T4 (FABLE-PLAN-2040.md:1436). The ink row is line 581.
+ONE|STRATA_ONE_LANE_PROBE|off,0,on,1,best,old|ds4
+# ---- H7-5 (REGR 58.3 B, 6 Dec 2026): 3 names of the leg list with no reader. Rows only; each old name has no reader of its own or is read by the old switch. Unset = the parent.
+# src ink_one_sched.h:106 (one_sched_wave_ref = policy wavefront). STRATA_ONE_WAVE has no reader (0 hits in engine/src before this row); STRATA_ONE_WAVE=1 means STRATA_ONE_SCHED=wavefront (row S5).
+ALIAS|STRATA_ONE_SCHED|STRATA_ONE_WAVE|wavefront>1,ser>-,forest>-,interleave>-,parent>-,lcp>-,auto>-,wave>-,admit>-|ink
+# src ink_serve.h:1217 via ink_one_sched.h:108 (group1_ref = policy interleave). INK_ILV has no reader; INK_ILV=1 means STRATA_ONE_SCHED=interleave (row S2).
+ALIAS|STRATA_ONE_SCHED|INK_ILV|interleave>1,ser>-,forest>-,wavefront>-,parent>-,lcp>-,auto>-,wave>-,admit>-|ink
+# src ink_e2.h:96 (tm1(): env_int("INK_TM1", 0, 1, 0) == 1, needs INK_E2 and INK_MSFE2). STRATA_ONE_PLACE_HOLD has no reader (row S6).
+ALIAS|STRATA_ONE_PLACE_HOLD|INK_TM1|1>1,0>0|ink
+# src inkling2/ink_trace.h skva_mode() (H7-5b, REGR 61: INK_SKVA=1|2 is the old name; STRATA_ONE_KERN_VATT=skva; parent = 0; a stack of old names is on together, so the row is check only)
+ALIAS|STRATA_ONE_KERN_VATT|INK_SKVA|check:parent>0,r1v>-,flat>-,sh8>-,pf>-,tc>-,tc8>-,ilp3>-,mma>-,skva>1|ink
+# ---- U-B3b-1 (step B3b, DESIGN-QWEN4.md section 5, unit U-B3b-1 file list): ONE rows for the tag qwen4. Each switch is a universal axis-1 switch and has NO row with the tag * (the ALIAS rows above carry the tag ink or ds4 only, so the tag qwen4 has no row). The rows write nothing and compare nothing (AL1 form). The value form of each row is the form of the existing ALIAS or ONE rows of the same switch (same file).
+# STRATA_ONE_PROFILE: a path (ALIAS row line 26, map *; read by ds4_one.hpp:75 and ink_one_params.h:34).
+ONE|STRATA_ONE_PROFILE|path|qwen4
+# STRATA_ONE_PC: a path (ALIAS row line 28, map *; read by ds4_one.hpp:75).
+ONE|STRATA_ONE_PC|path|qwen4
+# STRATA_ONE_PLACE: 0 or 1 (ALIAS row line 30).
+ONE|STRATA_ONE_PLACE|0,1|qwen4
+# STRATA_ONE_PIN: 0 or 1 (ALIAS rows lines 32 and 97).
+ONE|STRATA_ONE_PIN|0,1|qwen4
+# STRATA_ONE_HUGE: strict, shrink, allow4k (the ink ONE row and the ds4 ALIAS row line 152).
+ONE|STRATA_ONE_HUGE|strict,shrink,allow4k|qwen4
+# STRATA_ONE_STAGE: auto, off or a count (ALIAS rows lines 103 and 135).
+ONE|STRATA_ONE_STAGE|auto,off,number|qwen4
+# STRATA_ONE_LEND: 0 or 1 (ALIAS rows lines 37 and 133).
+ONE|STRATA_ONE_LEND|0,1|qwen4
+# STRATA_ONE_ROUTE: off, auto, link, stage, cpu, stream, hold (the values that core/one_place.hpp one_route_mode_text lines 780-792 accept; ALIAS rows lines 60 and 69 map auto, link, stage, cpu, off).
+ONE|STRATA_ONE_ROUTE|off,auto,link,stage,cpu,stream,hold|qwen4
+# STRATA_ONE_AOT: the build define (value 1) that the "defines" list of engine/src/qwen4/gen/qwen4.layout.json names (one_gen.py writes it to one_build.gen.cmake). It is not set in the environment. The row only gives the quoted name in the layout file a row for clean_check.py lint-names (AL1), which reads every file of engine/src.
+ONE|STRATA_ONE_AOT|1|qwen4
+# ---- U-B3b-2 (step B3b, DESIGN-QWEN4.md section 5, unit U-B3b-2 file list): ONE rows for the tag qwen4 for the 8 lane switches that have no row with the tag *. The rows write nothing and compare nothing (AL1 form). STRATA_ONE_UQK has ONE|STRATA_ONE_UQK|1|* already (this file, line 565): no second row.
+# STRATA_ONE_LANE: 0, 1 or auto (core/one_lane.hpp read_switch).
+ONE|STRATA_ONE_LANE|0,1,auto|qwen4
+# STRATA_ONE_LANE_THREADS: a count 1..4096 (core/one_lane_common.hpp line 4; ALIAS row with the tag ink, map -).
+ONE|STRATA_ONE_LANE_THREADS|number|qwen4
+# STRATA_ONE_LANE_CFG: a lane configuration name (ALIAS row with the tag ds4, map *; ds4_model.cu:8400).
+ONE|STRATA_ONE_LANE_CFG|name|qwen4
+# STRATA_ONE_LANE_FREE: a count of cores left free (ALIAS row with the tag ds4, map *).
+ONE|STRATA_ONE_LANE_FREE|number|qwen4
+# STRATA_ONE_LANE_LPE: 0 or 1 (core/one_lane_jobs.hpp lpe_on).
+ONE|STRATA_ONE_LANE_LPE|0,1|qwen4
+# STRATA_ONE_LANE_WAIT: spin or umwait (core/one_lane_common.hpp line 6).
+ONE|STRATA_ONE_LANE_WAIT|spin,umwait|qwen4
+# STRATA_ONE_LANE_SPIN_US: a count of microseconds (core/one_lane_pool.hpp lane_spin_us).
+ONE|STRATA_ONE_LANE_SPIN_US|number|qwen4
+# STRATA_ONE_LANE_PROBE: the values of the existing ONE row with the tag ds4 (core/one_lane.hpp mode_parse).
+ONE|STRATA_ONE_LANE_PROBE|off,0,on,1,best,old|qwen4
+# ---- U-B3b-3 (step B3b, DESIGN-QWEN4.md section 5, unit U-B3b-3 file list): ONE rows for the tag qwen4 for the 2 switches of the PLE table (engine/src/qwen4/qwen4_ple.hpp). The rows write nothing and compare nothing (AL1 form).
+# STRATA_ONE_PLE_IO: auto (default), mmap or direct (qwen4_ple.hpp io_pref_from_env; any other text is [one-fault], exit 2).
+ONE|STRATA_ONE_PLE_IO|auto,mmap,direct|qwen4
+# STRATA_ONE_PLE_WARM: 0 or 1 (qwen4_ple.hpp warm_from_env; 1 needs the Mmap I/O: a sequential touch of every page of the table at load).
+ONE|STRATA_ONE_PLE_WARM|0,1|qwen4
+# ---- U-B3b-4 (step B3b, DESIGN-QWEN4.md section 5, unit U-B3b-4 file list): ONE row for the tag qwen4 for the switch of the CUDA graph of the trunk step (its reader qwen4_graph.hpp left with unit Q-REMOVE: it had no caller). The row writes nothing and compares nothing (AL1 form).
+# STRATA_ONE_CUDA_GRAPH: 0 (default) or 1 (graph_from_env; any other text is [one-fault], exit 2; with 1 a capture error is [one-fault] CUDA_GRAPH, exit 2, never a silent broken graph).
+ONE|STRATA_ONE_CUDA_GRAPH|0,1|qwen4
+# ---- NL-2 DEV-ROUTE (unit devroute): ONE row for the switch of the device expert route (core/one_mover.hpp, namespace route_dev).
+# STRATA_ONE_ROUTE_DEV: 0 (default, off) or 1 (on; any other text is [one-fault], exit 2).
+ONE|STRATA_ONE_ROUTE_DEV|0,1|qwen4
+# ---- U-B3b-5 (step B3b, DESIGN-QWEN4.md:404-438, unit U-B3b-5 file list): the drafter kind and the ONE rows of the tag qwen4 for the switches that the Qwen4 MTP port and the KV pool read (engine/src/qwen4/qwen4_mtp.cuh, qwen4_kv_pool.hpp). The rows write nothing and compare nothing (AL1 form).
+# The kind mtp-q4 = the new MTP block blk.<n_trunk> in the model file itself (needs_file 0, as mtp-ds4 at line 111): the KIND row of core/one_drafter.hpp strata_dr_kind_data_find.
+KIND|mtp-q4|gguf|0|1|
+# STRATA_ONE_DRAFTER: a list of kind ids in priority order; the Qwen4 port serves the kind mtp-q4 (a kind that the port does not serve is [one-fault], exit 2). STRATA_ONE_DRAFT_RULE: on or off (one_drafter.hpp strata_dr_rule_apply; any other text is [one-fault]).
+ONE|STRATA_ONE_DRAFTER|mtp-q4,lookup|qwen4
+ONE|STRATA_ONE_DRAFT_RULE|on,off|qwen4
+# STRATA_ONE_KV_FMT: 0 FP16, 1 K8V8 core global, 2 K8V8 all global, 3 K8V4 core global, or auto (one_kv.hpp strata_kv_fmt). STRATA_ONE_KV_FIRST: 0 only (1 = KVT and 2 = KVOC are placement modes that no Qwen4 unit implements; the old reader left with unit Q-REMOVE and the one main reads neither STRATA_ONE_KV_FIRST nor STRATA_ONE_PFX). STRATA_ONE_PFX: 0 or 1 (one_prefix.hpp strata_pfx_on). A bad value is [one-fault], exit 2.
+ONE|STRATA_ONE_KV_FMT|0,1,2,3,auto|qwen4
+ONE|STRATA_ONE_KV_FIRST|0|qwen4
+ONE|STRATA_ONE_PFX|0,1|qwen4
+# ---- U-B3b-6 (step B3b, DESIGN-QWEN4.md:439-469, unit U-B3b-6 file list): the ONE rows of the tag qwen4 for two switches. Unit Q-REMOVE removed their old reader (the scheduler of the old main). The rows write nothing and compare nothing (AL1 form).
+# STRATA_ONE_SCHED: auto, ser, forest or parent; the one main of strata-qwen4 does not read it (the serial slice of the one loop is the data row pair.sched.ser).
+# STRATA_ONE_READ_CHUNK: a whole number 1 .. 1048576, the step limit of a prompt read; any other text is [one-fault] ONE_MAIN and exit 2 (read_chunk_switch of one_main.cpp); unset = the row pair.serve.read_chunk, else m.reserve.m_forest_cap.
+ONE|STRATA_ONE_SCHED|auto,ser,forest,parent|qwen4
+ONE|STRATA_ONE_READ_CHUNK|number|qwen4
+# STRATA_Q4_PREFILL_FAST: 0 or 1; the user switch of pair.serve.prefill_fast (qwen4_trunk_ops.cu prefill_fast_enabled: a set value wins over the row; any other text is [one-fault] and exit 2). The name has no one name (a ONE row needs the prefix STRATA_ONE_, one_alias.hpp:240-250), so the row is the record form: map "-" writes and compares nothing, and it notes the name as read (one_alias.hpp:273-274) (O-08.1).
+ALIAS|STRATA_Q4_PREFILL_FAST|STRATA_Q4_PREFILL_FAST|-|qwen4
+# ---- U-B3c-1 (step B3c, DESIGN-QWEN4.md:488-514, unit U-B3c-1 file list): the ONE rows of the tag qwen4 for the trace switches. The rows write nothing and compare nothing (AL1 form).
+# The old ALIAS rows of the four trace switches (INK_ONE_TRACE*, DS4_*) stay as they are: they are rows of other tags. STRATA_ONE_TRACE_LANE already has a ONE row with the tag * (no duplicate here).
+# STRATA_ONE_TRACE: unset or empty = off; else the base of the file name of the one trace: the records go to <value>.<pid>.jsonl (strata::lanetrace::init_main of the one main; core/one_trace.hpp). STRATA_ONE_TRACE_LEVEL 1..3, STRATA_ONE_TRACE_RING 16..16777216, STRATA_ONE_TRACE_SEED 0..2 (strata_ot_init_state).
+# STRATA_ONE_PICK_OUT: the path of the pick table of the experts (qwen4_trace.hpp LayoutPicksRecorder::write_picks). No reader on the one loop until unit TRACE-PICK (RULING-TRACE-ONE section 7).
+ONE|STRATA_ONE_TRACE|0,1|qwen4
+ONE|STRATA_ONE_TRACE_LEVEL|1..3|qwen4
+ONE|STRATA_ONE_TRACE_RING|16..16777216|qwen4
+ONE|STRATA_ONE_TRACE_SEED|0..2|qwen4
+ONE|STRATA_ONE_PICK_OUT|path|qwen4

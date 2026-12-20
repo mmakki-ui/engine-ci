@@ -1,0 +1,52 @@
+# Stored 38-request (46-call) replay trace for port form tag-image (2 slots, max_ctx=131072).
+# Source: desk/qwen4/box-steps-15dec-s1lock/kitab-s1-b-1/run-3B/engine.log (maya ds4 serve: request 1..46) and run-3B/requests.jsonl.
+# Slot routing (Ruling AO.1): exact slot= from pull-r18j/g4-b/fin-r18j-g4-b/run-W1B/engine.log.
+# Note on gen: id=4 uses exact log_gen=1381. Ids 11, 22, 28, 30, 35, 40, 43 use log_gen+1 because each was cancelled after feeding its last emitted token into KV (the immediately following +17-token continuation reuses prompt+log_gen, while host Step feeds gen-1 tokens into cached_prefix).
+# Columns: REQ|id|http_n|slot|src|common|prompt_len|gen|pin|tail|expect_reused|measured|source
+FORM|tag-image|slots=2|max_ctx=131072|shared_len=6032|park_ram_mib=1024|park_min=1024
+REQ|1|0|0|N|0|31|1|0|0|0|0|STORED:run-3B/engine.log:93
+REQ|2|1|0|S|6032|6166|107|6032|0|0|0|STORED:run-3B/engine.log:125
+REQ|3|2|0|C0|6202|6880|44|6032|6368|6166|0|STORED:run-3B/engine.log:153
+REQ|4|3|0|C0|6923|7151|1381|6032|6639|6923|0|STORED:run-3B/engine.log:258
+REQ|5|4|0|P4|7151|9094|65|6032|8582|7151|0|STORED:run-3B/engine.log:286
+REQ|6|5|0|C0|9128|9604|82|6032|9092|9094|0|STORED:run-3B/engine.log:317
+REQ|7|6|0|C0|9607|11016|185|6032|10504|9604|0|STORED:run-3B/engine.log:353
+REQ|8|7|0|P7|11016|11565|82|6032|11053|11016|0|STORED:run-3B/engine.log:382
+REQ|9|8|0|S|6032|6066|47|6032|0|6032|0|STORED:run-3B/engine.log:390
+REQ|10|9|0|C0|6112|6266|121|6032|0|6112|0|STORED:run-3B/engine.log:421
+REQ|11|10|0|C0|6356|6952|74|6032|6440|6266|0|STORED:run-3B/engine.log:450
+REQ|12|0|0|C0|7025|7042|55|6032|0|7025|0|STORED:run-3B/engine.log:456
+REQ|13|11|0|P11|6952|7337|107|6032|6825|6951|0|STORED:run-3B/engine.log:487
+REQ|14|12|0|C0|7443|7458|44|6032|0|7443|0|STORED:run-3B/engine.log:493
+REQ|15|13|0|C0|7501|7530|49|6032|0|7501|0|STORED:run-3B/engine.log:499
+REQ|16|14|0|S|6032|6110|75|6032|0|6032|0|STORED:run-3B/engine.log:509
+REQ|17|15|0|C0|6144|6330|76|6032|0|6110|0|STORED:run-3B/engine.log:538
+REQ|18|16|0|C0|6405|6666|270|6032|0|6405|0|STORED:run-3B/engine.log:578
+REQ|19|17|0|P18|6666|7155|47|6032|6643|6666|0|STORED:run-3B/engine.log:605
+REQ|20|18|0|C0|7193|7362|29|6032|6850|7155|0|STORED:run-3B/engine.log:631
+REQ|21|20|0|S|6032|6124|43|6032|0|6032|1|STORED:run-3B/engine.log:692
+REQ|22|19|0|S|6032|8978|20|6032|8466|6032|1|STORED:run-3B/engine.log:662
+REQ|23|0|0|G22|8997|9014|2|6032|0|8997|0|STORED:run-3B/engine.log:666
+REQ|24|21|0|S|6032|6187|43|6032|0|6032|1|STORED:run-3B/engine.log:719
+REQ|25|22|1|P21|6124|6323|96|6032|0|6124|1|STORED:run-3B/engine.log:751
+REQ|26|23|0|G24|6189|6298|69|6032|0|6187|1|STORED:run-3B/engine.log:749
+REQ|27|24|0|G26|6366|8172|387|6032|7660|6366|1|STORED:run-3B/engine.log:884
+REQ|28|25|1|G25|6418|6970|132|6032|6458|6418|1|STORED:run-3B/engine.log:806
+REQ|29|0|1|G28|7101|7118|49|6032|0|7101|0|STORED:run-3B/engine.log:813
+REQ|30|26|1|P28|6970|7953|96|6032|7441|6458|1|STORED:run-3B/engine.log:846
+REQ|31|0|1|G30|8048|8065|61|6032|0|8048|0|STORED:run-3B/engine.log:854
+REQ|32|27|1|P30|7953|8431|106|6032|7919|7952|1|STORED:run-3B/engine.log:920
+REQ|33|28|0|G27|8173|8856|14|6032|8344|8172|1|STORED:run-3B/engine.log:910
+REQ|34|29|0|P21|6124|6124|43|6032|0|6123|1|STORED:run-3B/engine.log:922
+REQ|35|30|1|P22|8978|8978|20|6032|8466|8977|1|STORED:run-3B/engine.log:934
+REQ|36|31|0|P25|6323|6323|96|6032|0|6322|1|STORED:run-3B/engine.log:954
+REQ|37|0|1|G35|8997|9014|2|6032|0|8997|0|STORED:run-3B/engine.log:937
+REQ|38|32|1|P24|6187|6187|43|6032|0|6186|1|STORED:run-3B/engine.log:946
+REQ|39|33|1|P26|6298|6298|69|6032|0|6297|1|STORED:run-3B/engine.log:980
+REQ|40|34|0|P28|6970|6970|132|6032|6458|6418|1|STORED:run-3B/engine.log:1010
+REQ|41|35|1|P27|8172|8172|387|6032|7660|6366|1|STORED:run-3B/engine.log:1053
+REQ|42|0|0|G40|7101|7118|49|6032|0|7101|0|STORED:run-3B/engine.log:1018
+REQ|43|36|0|P30|7953|7953|96|6032|7441|7952|1|STORED:run-3B/engine.log:1032
+REQ|44|0|0|G43|8048|8065|61|6032|0|8048|0|STORED:run-3B/engine.log:1040
+REQ|45|37|0|P32|8431|8431|106|6032|7919|8430|1|STORED:run-3B/engine.log:1063
+REQ|46|38|1|P33|8856|8856|14|6032|8344|8855|1|STORED:run-3B/engine.log:1061

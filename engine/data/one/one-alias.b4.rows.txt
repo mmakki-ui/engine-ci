@@ -1,0 +1,6 @@
+FORM|one-alias-1
+# one-alias.b4.rows.txt - B4 (UB-T4 = the quota cap only; no probe rule is in the tree). ASD-STE100. 5 Dec 2026. Form of the rows in engine/data/one/one-alias.txt: ALIAS|<one name>|<old name>|<value map>|<tag>.
+# The rows join the alias data file by the integrator (owner WP0). Unset old name = nothing is written = the parent.
+# Reader of the one name: core/one_lane.hpp probe::mode() (strata_one_env via lane::env). Values: off (0), best (1, on), old. best and old have the same effect: the quota cap is on. Another value = fault, exit 2.
+# Old name: upstream 580852d82 STRATA_INK_LANE_PROBE_OLD=1 = the value old = the quota cap on (the old rule is not in the tree); map best>>0,on>>0,1>>0,off>-,0>-,old>1 (old is the old value 1; best, on, 1 are old value 0 and forward only; off, 0 write nothing; form a>b = one value a, old value b: core/one_alias.hpp:8). Value 0 or unset of the old name writes nothing.
+ALIAS|STRATA_ONE_LANE_PROBE|STRATA_INK_LANE_PROBE_OLD|best>>0,on>>0,1>>0,off>-,0>-,old>1|ink

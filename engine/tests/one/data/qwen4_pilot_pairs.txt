@@ -1,0 +1,18 @@
+# qwen4_pilot_pairs.txt - distinct (gate/up, down) routed-expert ggml type pairs of the 2 pilot GGUF headers (unit PS-TYPES). ASD-STE100.
+# Sources:
+#   F1 = desk/qwen4/pilot-switch-15dec/GGUF-HEADER-Q3_K_XXS.txt:181-221 (41 layers L00..L40: 7 distinct pairs; 6 in trunk L00..L39 + (12,12) in L40)
+#   F2 = desk/qwen4/pilot-switch-15dec/GGUF-HEADER-Q3_K.txt:183-223 (41 layers L00..L40: 9 distinct pairs; 8 in trunk L00..L39 + (12,12) in L40)
+#   Ruling: desk/qwen4/plan/rulings/PILOT-SWITCH-15dec.md:53 (part B: 6 trunk pairs in F1 + 8 trunk pairs in F2 = 14 per-file trunk entries + (12,12) in L40)
+#   Union across all 41 layers L00..L40 of both files: 11 distinct pairs.
+#   Format: <tg> <td> <label>
+10 10 Q2_K_gate_Q2_K_down
+10 11 Q2_K_gate_Q3_K_down
+11 10 Q3_K_gate_Q2_K_down
+11 11 Q3_K_gate_Q3_K_down
+11 42 Q3_K_gate_Q2_0_down
+12 12 Q4_K_gate_Q4_K_down
+13 10 Q5_K_gate_Q2_K_down
+42 10 Q2_0_gate_Q2_K_down
+42 11 Q2_0_gate_Q3_K_down
+42 12 Q2_0_gate_Q4_K_down
+42 42 Q2_0_gate_Q2_0_down

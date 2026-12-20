@@ -1,0 +1,20 @@
+
+# Added with KG4 DS4_XQ_PROD (M4, A2c): the 4 env reads of the int8-at-the-producer switches in ds4_gguf.cu
+1	src/dsv41/ds4_gguf.cu	const char* e = std::getenv(n);
+1	src/dsv41/ds4_gguf.cu	const char* fuse_sw = ::strata::one::env::one("DS4_XQ_PROD");
+1	src/dsv41/ds4_gguf.cu	xq_flag("DS4_XQ_CHECK") ? "; DS4_XQ_CHECK=1: every skipped rounding also made and compared bit for bit" : "",
+1	src/dsv41/ds4_gguf.cu	xq_flag("DS4_XQ_CHECK") && xq_flag("DS4_XQ_SEED") ? "; DS4_XQ_SEED=1: one bit of the producer's bytes flipped (the check must stop the engine)" : "");
+1	src/dsv41/ds4_gguf.cu	static const bool v = xq_enabled() && xq_flag("DS4_XQ_CHECK");
+1	src/dsv41/ds4_gguf.cu	static const bool v = xq_check_on() && xq_flag("DS4_XQ_SEED");
+# Added with KG1 DS4_KVW_FUSE (M5): the env reads of the window-KV fusion switches in ds4_kernels.cu
+1	src/dsv41/ds4_kernels.cu	const char* fuse_sw = ::strata::one::env::one("DS4_KVW_FUSE");
+1	src/dsv41/ds4_kernels.cu	mlp_flag("DS4_KVW_CHECK") && mlp_flag("DS4_KVW_SEED") ? "; DS4_KVW_SEED=1: one bit of the fused result flipped (the check must stop the engine)" : "");
+1	src/dsv41/ds4_kernels.cu	mlp_flag("DS4_KVW_CHECK") ? "; DS4_KVW_CHECK=1: every call also run the old way on the real buffers and compared bit for bit" : "",
+1	src/dsv41/ds4_kernels.cu	static const bool v = kvw_check() && mlp_flag("DS4_KVW_SEED");
+1	src/dsv41/ds4_kernels.cu	static const bool v = kvw_on() && mlp_flag("DS4_KVW_CHECK");
+# Added with KG3 DS4_TAIL_FUSE (M3): the env reads of the fused-tail switches in ds4_model.cu
+1	src/dsv41/ds4_model.cu	env_on("DS4_TAIL_CHECK") && env_on("DS4_TAIL_SEED") ? "; DS4_TAIL_SEED=1: one bit of the fused hc_post output flipped (the check must stop the engine)" : "");
+1	src/dsv41/ds4_model.cu	env_on("DS4_TAIL_CHECK") ? "; DS4_TAIL_CHECK=1: every call also run the old way and compared bit for bit" : "",
+1	src/dsv41/ds4_model.cu	const char* fuse_sw = ::strata::one::env::one("DS4_TAIL_FUSE");
+1	src/dsv41/ds4_model.cu	static const bool v = tail_check_on() && env_on("DS4_TAIL_SEED");
+1	src/dsv41/ds4_model.cu	static const bool v = tail_fuse_on() && env_on("DS4_TAIL_CHECK");

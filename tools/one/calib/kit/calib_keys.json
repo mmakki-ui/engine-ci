@@ -1,0 +1,63 @@
+{
+ "note": "calib_keys.json - the key table of the calib kit (PREREQ-P1 v4, architect ruling 30 Nov 02:10, section 53). Each mode has its OWN keys: an own key with no value is a fault (exit 5). A KNOWN-OWED key with a NOVERDICT row is an info row OWED (reason, owner). OWN list of pc = the 36 measured keys of one-calib-pc-6 (pc-msi-stealth16-a1vig.txt sha16 3a1cd3886c798492).",
+ "pc": {
+  "own": [
+   "pc.cpu.core_kind.cpu_atom.cpus",
+   "pc.cpu.core_kind.cpu_atom.n",
+   "pc.cpu.core_kind.cpu_core.cpus",
+   "pc.cpu.core_kind.cpu_core.n",
+   "pc.cpu.cores",
+   "pc.cpu.freq_driver",
+   "pc.cpu.governor",
+   "pc.cpu.model",
+   "pc.cpu.threads",
+   "pc.gpu.0.cc",
+   "pc.gpu.0.name",
+   "pc.gpu.0.vram_mib",
+   "pc.host.product",
+   "pc.link.d2h.alloc.mb128_gbps",
+   "pc.link.h2d.alloc.mb128_gbps",
+   "pc.link.h2d.alloc.mb32_gbps",
+   "pc.link.h2d.alloc.mb8_gbps",
+   "pc.link.h2d.alloc_gpu_busy.mb128_gbps",
+   "pc.link.h2d.page.mb32_gbps",
+   "pc.link.h2d.reg4k.mb128_gbps",
+   "pc.link.h2d.reg4k.mb32_gbps",
+   "pc.link.h2d.reg4k.mb8_gbps",
+   "pc.link.h2d.regthp.mb128_gbps",
+   "pc.link.h2d.regthp.mb32_gbps",
+   "pc.link.h2d.regthp.mb8_gbps",
+   "pc.link.h2d.two_streams_gbps",
+   "pc.mem.free_2m_blocks",
+   "pc.mem.hugepage_kb",
+   "pc.mem.thp",
+   "pc.mem.total_gb",
+   "pc.power.cooler_boost",
+   "pc.power.cpu_governor",
+   "pc.power.gpu_clock_lock",
+   "pc.ram.copy_gbps.t1",
+   "pc.ram.copy_gbps.t22",
+   "pc.verdict.stage_thp"
+  ],
+  "owed": [
+   {
+    "key": "pc.ssd.mbps.qd*",
+    "probe": "ssd",
+    "reason": "no SSD queue-depth read in calib-pc (CALIB_SSD_FILE not set): fewer than 2 values",
+    "owner": "an SSD queue-depth calibration job"
+   },
+   {
+    "key": "pc.verdict.direct_dma",
+    "probe": "direct_dma",
+    "reason": "calib-pc runs no A/B read leg (CALIB_AB_CMD not set)",
+    "owner": "the I1 / I2 A/B legs"
+   },
+   {
+    "key": "pc.verdict.io_pcores",
+    "probe": "io_pcores",
+    "reason": "calib-pc runs no A/B read leg (CALIB_AB_CMD not set)",
+    "owner": "the I1 / I2 A/B legs"
+   }
+  ]
+ }
+}

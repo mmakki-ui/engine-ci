@@ -1,0 +1,1 @@
+// WP6F, 29 Nov 2026: the IQ rows are in ds4_lane_fmts.hpp (the interface of the core), the 4 call sites of cpu_experts_iq call the parent functions again. This file is a stub: nothing includes it. DELETE it (a grant: stack_check.py lets only WP0 remove a file).

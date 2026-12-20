@@ -1,0 +1,71 @@
+# qwen4.model-facts.txt - the model facts of Qwen4-35B-A3B GSQ-RCO, key value lines (s1_model_facts.py parse form, one_gen.py read_kv form). ASD-STE100.
+# Desk input of qwen4_sizes.gen.h (U-B3b-1). Values: desk/qwen4/port/qwen4.model-facts.txt plus the extended keys from the real shard-1 header dump
+# desk/qwen4/prof-results/q4-prof-1/LL-GSQ3.gguf-metadata.txt:18-69 (IQ3_XXS shard; the IQ2_S dump LL-GSQ2.gguf-metadata.txt carries the same model keys).
+# fmt.tensor_types stays none: the box tensor types are not verified until s1_model_facts.py parse runs on the box shards (DESIGN-QWEN4.md U-B3b-1 card check 6).
+arch qwen4exp
+attn.heads 16
+attn.key_length 256
+attn.kv_heads 2
+attn.value_length 256
+container gguf
+context_length 1048576
+drafter.layers 1
+# Q4-DRAFT-ROWS (15 Dec 2026): the 3 facts that one_main.cpp reads when a chain drafter is on (m.drafter.tap_elem_bytes at :605, m.drafter.tap_n at :582, m.drafter.tap_width at :584 of the drafter block). They are the shape of the tap rows that the Qwen4 family gives to the chain.
+# tap_elem_bytes. Source: the tap rows are float: chain_observe reads static_cast<const float*>(taps->ptrs[0]) (engine/src/qwen4/qwen4_family_step.hpp:376) and the head state counts sizeof(float) (qwen4_family_mem.hpp:141); state DERIVED. The core needs it to cut the tap rows of one slot out of a pass of 2 or more slots (one_serve_draft.hpp:139, :275).
+drafter.tap_elem_bytes 4
+# tap_n. Source: the family gives 1 tap (out->taps.n_taps = 1, engine/src/qwen4/qwen4_family_step.hpp:348); state DERIVED.
+drafter.tap_n 1
+# tap_width. Source: a tap row is one row of the trunk stream, hc_dim = hc.count x hidden_size = 4 x 2048 = 8192 values (qwen4_family_step.hpp:349 tap_width = d_.hc_dim(); qwen4_trunk.cuh:85); state DERIVED.
+drafter.tap_width 8192
+eos_token_id 248046
+# U-TQ-DATA (15 Dec 2026): eot_token_id = the second end token of Qwen4. The core reads it as m.eot_token_id (one_main.cpp:126, :377) into StepConfig::stop_ids, so a request stops at eos_token_id 248046 (<|im_end|>) and at 248044 (<|endoftext|>). The GGUF has no eot key (LL-GSQ3.gguf-metadata.txt:61-67). State: CARRIED from the front, which stops at both ids (terminal/serve/server.py:702). Source: desk/qwen4/prof-results/q4-prof-1/Q4-PROF-1.06.N2DIAG.off.step0.engine.err:114-115 and :180-181 (stock llama.cpp, the real file: the end-of-generation tokens 248044 '<|endoftext|>' and 248046 '<|im_end|>').
+eot_token_id 248044
+fmt.tensor_types none
+full_attn_interval 4
+hc.count 4
+hc.low_rank 256
+hidden_size 2048
+# Q-DATA (E4): m.indexer.block, the one value of attention.compress_ratios that is not 0: one pooled indexer key for 4 cells. Source: desk/qwen4/prof-results/q4-prof-1/LL-GSQ3.gguf-metadata.txt:18 (array head [0,0,0,4,...], 41 entries; the full array is not in the dump, so the one-value rule is from DESIGN-QWEN4.md:682) and engine/include/strata/core/geometry.hpp:45 (idx_block = 4). Read by the family port (qwen4_family.hpp; before unit Q-REMOVE by Q/main.cpp:184 at commit 33c7636; SME:369 row m.indexer.block).
+indexer.block 4
+indexer.heads 4
+indexer.key_length 128
+indexer.top_k 2048
+intermediate_size 512
+# Q-DATA (E4): kv.first_max = the highest KV-first mode that the Qwen4 engine serves (the argument first_max of strata_kv_start). Source: engine/src/qwen4/qwen4_kv_pool.hpp:69 at commit 33c7636 (kQwen4KvFirstMax = 0; unit Q-REMOVE removed it), page C1:14. A ruling that adds a unit raises it.
+kv.first_max 0
+# Q-DATA r2 (E4, 14 Dec 2026): kv.fmt_max = the highest KV format that the Qwen4 engine serves ON THE ONE ENGINE (the KV range of the core). Source: engine/src/qwen4/qwen4_family_mem.hpp:37 (kv_range_serves: the formats 1, 2 and 3 have arrays of different cell bytes and the QSA kernels have no page pitch: unit KV-PITCH) and desk/qwen4/plan/rulings/ESC-Q-MEM.md:14 and :340; state DERIVED from that code. The first value 3 was the old pool (qwen4_kv_pool.hpp:68 at commit 33c7636, kQwen4KvFmtMax = 3, page C1:14). Raise this row when unit KV-PITCH is done. No source file reads the row (one_main.cpp:341-351 takes the highest format from the family call kv_pos_bytes).
+kv.fmt_max 0
+model.name Qwen4 35B A3B GSQ-RCO
+model.size_label 256x23B
+n_routed_experts 256
+num_experts_per_tok 8
+num_hidden_layers 41
+pad_token_id 248044
+ple.conv_kernel 4
+ple.dim 128
+ple.eos_token_id 248044
+ple.head_offsets 0,10000019,20000098,30000201,40000322,50000461,60000602,70000771,80000960,90001183,100001412,110001659,120001912,130002173,140002444,150002747
+ple.head_vocab_sizes 10000019,10000079,10000103,10000121,10000139,10000141,10000169,10000189,10000223,10000229,10000247,10000253,10000261,10000271,10000303,10000339
+ple.heads_per_ngram 8
+ple.image_token_id 248056
+ple.layer_multipliers 23703573157769,20109073645365,8052911324071
+ple.layers 1
+ple.ngram_size 3
+# Q-DATA r3 (E4, 14 Dec 2026): reserve.m_forest_cap (read as m.reserve.m_forest_cap, one_main.cpp:126), SEED, class OUTSIDE, band 8..8. Source: desk/qwen4/plan/rulings/ESC-EM6.md:46 and the pair rows pair.kernel.qsa_attn_max_slots 8 and pair.kernel.verify_max_t 8 (pair-msi-stealth16-a1vig-q4.txt:21 and :23; the smaller of the two). The predictor (emu_opt.py onboard, commit c1f0b48) does NOT print this value (desk/qwen4/plan/reviews/EM-7-r0.md section 6 item 1). A SEED is a prediction, not a measure. Replaced by: leg C1 of q4-calib-1, the field m_max= of the line [one-mem] MEM, then the MEASURED row.
+reserve.m_forest_cap 8
+rms_eps 9.999999974752427e-07
+rope.dim 64
+rope.freq_base 10000000.0
+rope.sections 11,11,10,0
+shared_intermediate_size 512
+ssm.conv_kernel 4
+ssm.group_count 16
+ssm.inner_size 4096
+ssm.state_size 128
+ssm.time_step_rank 32
+vocab_size 248320
+# HS-2 (15 Dec 2026): the thinking facts that INFO and SWAPOK tell the front. Source: desk/qwen4/plan/design/THINKING-PATH.md:23 (<think> = 248068, </think> = 248069, one control token each) and :154; default_thinking 1 = thinking is ON by default (Mo order 8 Dec 23:08, desk/qwen4/plan/lanes/MO-ORDER-THINKING-DEFAULT.md section "Thinking ON is the likely default"); hold_token_id = the end of the thinking (the hold of a request ends when this token comes).
+default_thinking 1
+think_start_token_id 248068
+think_end_token_id 248069
+hold_token_id 248069

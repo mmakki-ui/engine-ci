@@ -1,0 +1,306 @@
+FORM|one-pair-1
+KEY|msi-stealth16-a1vig
+KIND|ds
+JOB|legacy-records
+PROBES|lane,route,split
+RECORD|calib-route-1.jsonl|7a203f1babe6c233
+VAL|pair.lane.ref_bytes|9.11386e+06|bytes|calib-route-1.jsonl
+VAL|pair.route.cpu_gbps|37.4824|GB/s|calib-route-1.jsonl
+VAL|pair.route.cpu_open_ms|0.0300875|ms|calib-route-1.jsonl
+VAL|pair.route.cpu_row_ms|0.284156|ms|calib-route-1.jsonl
+VAL|pair.route.cpu_row_ms.source|dsv41-k17-r1f-1/ds.r2+ds.r4+ds.z1||calib-route-1.jsonl
+VAL|pair.route.cpu_row_ms.state|MEASURED||calib-route-1.jsonl
+VAL|pair.route.stage_copy_gbps|9.91162|GB/s|calib-route-1.jsonl
+VAL|pair.route.t_card_ms|0.0088625|ms|calib-route-1.jsonl
+VAL|pair.route.t_link_ms|0.928375|ms|calib-route-1.jsonl
+VAL|pair.route.t_link_ms.state|BOUND||calib-route-1.jsonl
+NOVERDICT|pair.lane.*|lane|fewer than 2 values (sources: *lanebench*.jsonl)
+NOVERDICT|pair.vsplit|split|no record with this value (sources: calib-split-*.jsonl)
+pair.lane.row 0.928375,9.91162e+06,0.0088625,0.0300875,3.74824e+07,0.284156,3.93857
+pair.lane.ref_bytes 9113860
+# ---- U-B3a-4 (B0-59, DYNRES-DESIGN.md 2.1): the 4 KV plan sizes as pair facts, read by core/one_place.hpp one_place_{align_tokens,reserve_tokens,grow_quantum,read_m}.
+#      CARRIED: the v16 values (cuda/ink_e2_plan.hpp kAlignTokens 256, kReserveTokens 256, kGrowQuantum 1024 [placeholder], kReadM 16); no new measurement. B4 CS2 replaces them with measured rows.
+pair.kv.align_tokens 256
+pair.kv.reserve_tokens 256
+pair.kv.grow_quantum_tokens 1024
+pair.kv.read_m_max 16
+VAL|pair.kv.align_tokens.state|CARRIED
+VAL|pair.kv.reserve_tokens.state|CARRIED
+VAL|pair.kv.grow_quantum_tokens.state|CARRIED
+VAL|pair.kv.read_m_max.state|CARRIED
+# ---- E34-FIX F1 (E34-WAVE2-r1-opus section 2.3, 11 Dec 2026): the 7 serve rows of the core sampler and loop test. one_main.cpp REQUIRES them (exit 2 with the row name); the core has no fallback file.
+#      CARRIED: the values of the old code (engine/src/inkling2/ink_serve.h at 7b356ed); no new measurement. The same 7 values stand in the Qwen4 pair file (pair-msi-stealth16-a1vig-q4.txt). No DeepSeek-specific value was measured: the one engine core uses these 7 values for every model (unverified: whether the DeepSeek engine needs other values).
+# top_k_cap. Source: ink_serve.h:123 and :197 (std::min(V, 128)).
+pair.serve.top_k_cap 128
+# finite_stride. Source: ink_serve.h:163 (i += 67).
+pair.serve.finite_stride 67
+# loop_min_len. Source: ink_serve.h:259 (n < 96).
+pair.serve.loop_min_len 96
+# loop_max_period. Source: ink_serve.h:260 (period <= 32).
+pair.serve.loop_max_period 32
+# loop_short_period. Source: ink_serve.h:261 (period <= 4).
+pair.serve.loop_short_period 4
+# loop_short_reps. Source: ink_serve.h:261 (24 repeats for a short period).
+pair.serve.loop_short_reps 24
+# loop_long_reps. Source: ink_serve.h:261 (10 repeats for a longer period).
+pair.serve.loop_long_reps 10
+# ---- E5 D-LOOP (14 Dec 2026): the rows that the one main (src/one/one_main.cpp) needs for the DeepSeek loop (DS4_ONE_BIN=L). The old loop reads none of them. No new measurement; each row names its source.
+# seed. The core REQUIRES it (one_main.cpp table kRows, range 1 .. 9e15): the seed of a request that sends none. CARRIED from the Inkling2 and Qwen4 pair rows (20261121). The old DeepSeek loop used seed 0 (dsv41/ds4_main.cpp struct Req, "seed = 0"), outside the range; a greedy request reads no seed.
+pair.serve.seed 20261121
+# read_chunk. The single-session budget covers the 400K rung (O-12.4). Reading slots share the budget (one_serve_step.hpp:278).
+# The core sets after 0 on every read piece (one_serve_step.hpp:310; M3 deferred by ruling FABLE-DSREAD-M3-1335). The family passes g.after to m.feed (ds4_family.hpp:503),
+# so each piece of a split read is one whole read for the YOCO skip (ds4_model.cu:14823 at 99959fba): it computes its own last rows through every layer.
+# A split read thus streams more experts and changes the row batches of the expert kernels. The measurements of a split read follow.
+# PREFAULT-gates-r0.md Fault 6: read_chunk 16384 gave 47,889 experts against 27,944. Run S1 s1a fin-s1a-ds-ctx400k (read_chunk 131072, a 408,649-token prompt = 4 feeds of 131072, 131072, 131072, 15433): run-3 tokens differ from run-1 and run-2 of int14c (one feed) at token 10, 44,842 experts streamed against 41,539, read_bytes +13.9 GB, read_ms +3.7 percent. 131072 (the value of 15 Dec, enough for the 111K prompts of G4) is too small for 400K. Order: the switch STRATA_ONE_READ_CHUNK wins over this row (one_main.cpp:754). Without the row the core reads with m.reserve.m_forest_cap.
+# read_chunk, multisession note (S2 cites, 19 Dec 2026). With 409600 a long prompt read is ONE step. The step budget is at least the chunk (one_serve_step.hpp:257, one_sched.hpp:277-283), so with one reading session a prompt of 408,649 tokens goes in one m.feed call. The other sessions wait for their next token until that step ends: about 507 s (the one-feed read_ms of int14c run-1 and run-2: 507.2 s and 506.8 s, S1-CAUSE-TABLE-r0.md:18). With the old value 131072 the same prompt is 4 steps, and the wait is about 145 s for each 131072 piece (the figure of the S2 task; the run-3 engine.log is on the box and was not read for this note: unverified). Run-3 read 525.7 s in total for the 4 pieces (S1-CAUSE-TABLE-r0.md:18). The row value 409600 is the largest rung of the context axis (max_ctx 409600, O-12.4); only the 400K rung has a read of this length. A lower value helps the other sessions, but it brings back the split read (4 feeds: +13.9 GB read, token 10 differs). Measure the wait of the other sessions at the 400K rung on the engine that serves them (O-13.1) before you choose another value.
+pair.serve.read_chunk 409600
+# card_tok. 1 = a greedy row with no penalty of a multi-conversation step takes its token from the card sampler (Model::sample_multi); the family then reads the logits rows to the host one time for the call, for the finite flag (family dsv41/ds4_family.hpp do_step). CARRIED: the old --parallel path sampled on the card (ds4_main.cpp:2318 at 08ce2025^1). A sampled row (temperature above 0), a penalty row, a logprobs row, a prompt read row and a verify row still take the host logits. The card sampler has no finite test of the row: the family computes finite by finite_logits over the host row (d9d3c750), so row 1 costs the card sync plus the host read of base and no measure shows a saving; the card leg G4 leg B (2 sessions) against 17d74d66 and one temperature above 0 leg confirm it. S1 (FINISH-LINE-PLAN-19DEC 1a): row 0 = the old host-logits path until a card measure.
+pair.serve.card_tok 0
+# pair.keep.ckpt_min_prompt. Shortest prompt that keeps a checkpoint inside the single-pass read (save_inside / feed_marks, cdcec14f:dsv41/ds4_model.cu:18098 n >= 2, ds4_main.cpp:1765,1781,1850; Ruling AL.2).
+pair.keep.ckpt_min_prompt 2
+# pair.keep.ckpt_slots. Max restore points held per slot in core Keep (cdcec14f:dsv41/ds4_model.cu:8206-8212,8243: ck[0..2] + marks_cap=4 = 7; Ruling AL.1 C1, AL.2).
+pair.keep.ckpt_slots 7
+# ---- KEEP-ONE (17 Dec 2026, Ruling AL.1 C2/C3, AL.2, AN.2 item 4): shared-start rows for DeepSeek (named shared=/pin= from client, stored in core ParkStore independent of STRATA_DS4_SLOT_KEEP).
+# pair.keep.pfx_step, pair.keep.pfx_rungs. Source: cdcec14f:dsv41/ds4_main.cpp:1682 (named shared=/pin= position, no fixed rungs; 0 = rungs off). CARRIED.
+pair.keep.pfx_step 0
+pair.keep.pfx_rungs 0
+# pair.keep.pfx_tail. Source: cdcec14f:dsv41/ds4_main.cpp:1292 (t.size() + 1 > prompt.size() leaves at least 1 token to read). CARRIED.
+pair.keep.pfx_tail 1
+# pair.keep.pfx_floor. Source: cdcec14f:dsv41/ds4_main.cpp:1285 (STRATA_DS4_PREFIX_MIN = 1024 shortest shared start kept). CARRIED.
+pair.keep.pfx_floor 1024
+# pair.keep.pfx_pin_min. Source: cdcec14f:dsv41/ds4_main.cpp:1682 (shortest pin=<pos> accepted as shared start when shared= is absent; KEEPREVIEW M3, O-08.1). CARRIED.
+pair.keep.pfx_pin_min 256
+# pair.keep.pfx_keep_max. Source: cdcec14f:dsv41/ds4_main.cpp:1283 (STRATA_DS4_PREFIX_KEEP = 2 kept shared starts max). CARRIED.
+pair.keep.pfx_keep_max 2
+# pair.keep.pfx_budget_mib. Source: cdcec14f:dsv41/ds4_main.cpp:1284 (STRATA_DS4_PREFIX_GB = 2 GiB = 2048 MiB budget in host RAM). CARRIED.
+pair.keep.pfx_budget_mib 2048
+# sched.keep. 8 = the most conversations of --parallel (dsv41/ds4_main.cpp "--parallel takes 1 to 8"), so no conversation is cut; the value above 0 turns on the read-first pick: a prompt is read before the answers go on, as the old loop does with STRATA_DS4_READ_PIECES off.
+pair.sched.keep 8
+# ---- the 4 drafter rows (read only when STRATA_ONE_DRAFTER names a kind: one_main.cpp drafter block).
+# max_draft. The most draft tokens of one round: 15 = the 16 rows of one verify pass (kWin, dsv41/ds4_kernels.cuh:18; Model::verify_max) minus the anchor. The model's own limits are below it (DSpark block, context drafts 7, --dspark-depth), so it cuts nothing.
+pair.draft.max_draft 15
+# head_tree, head_fused. A draft round needs this many positions of room at the end of the context; near the end the core does plain steps (the greedy tokens are the same). CHOSEN: max_draft + 1, the smallest value that the core accepts (one_serve_draft.hpp DraftConfig::valid).
+pair.draft.head_tree 16
+pair.draft.head_fused 16
+# forest. The most conversations of one verify pass for DSpark: 8 = --parallel 1 .. 8. The old loop drafts for each running conversation (dsv41/ds4_main.cpp draft_multi, step_multi_spec).
+pair.draft.forest 8
+# read_first. 0 = the old rule of DeepSeek: when fewer than 2 conversations can draft and one reads its prompt, the oldest drafted conversation runs alone and the others wait one pass (the old loop, dsv41/ds4_main.cpp draft_multi path). 1 would run one plain pass for all (Qwen4, core/one_serve_draft.hpp DraftConfig::read_first). CARRIED (old binary); the card leg G4 leg B with a staggered prompt can set 1 only with a measure (review MERGE-REVIEW-18DEC-r0 rank 7).
+pair.draft.read_first 0
+# HS-2 (15 Dec 2026): max_defer. The request lines that wait while a model swap drains (KeepConfig::max_defer); a line over the number gets ERR busy. CARRIED from pair-msi-stealth16-a1vig-ink.txt:90 (kMaxDefer = 64, ink_swapmod.h:24); no new measurement. No row (or 0) would answer ERR busy at once during a swap.
+pair.keep.max_defer 64
+# ---- U-ADAPT-CORE (15 Dec 2026, ADAPT-AUDIT-r0.md section 3.4): the policy values that the core held as constants, now data rows. State CARRIED = the value of the old code, moved to a row with no new measurement (a measure replaces the row; Mo O-08: not hardcoded, dynamic for each model and PC). A pair that has no row reads 0 in the part that needs it.
+# pair.store.min_gb: see U-ADAPT-DS4 group 2 below (4; shared with one_store_cap.hpp:31).
+# pair.lane.threads_max. The most lane threads when the PC has no P-core list. Source: one_lane_env.hpp:27 (std::min(16, ...)), the Inkling2 start ink_hybrid.cuh. CARRIED.
+pair.lane.threads_max 16
+# pair.vram_guard.*. The band and the steps of the VRAM guard. Source: one_vram_guard.hpp:35 (low 192, target 352, high 512 MiB, period 500 ms), :59-60 (step 256 MiB, dwell 3000 ms, gap 1000 ms, quiet 5000 ms). CARRIED.
+pair.vram_guard.low_mib 192
+pair.vram_guard.target_mib 352
+pair.vram_guard.high_mib 512
+pair.vram_guard.max_reclaim_step_mib 256
+pair.vram_guard.period_ms 500
+pair.vram_guard.reclaim_dwell_ms 3000
+pair.vram_guard.reclaim_step_gap_ms 1000
+pair.vram_guard.quiet_after_pressure_ms 5000
+# pair.reserve_fallback_mib. The card reserve of the single-session start for a PC that has no reserve row of its own (no pair.reserve.*, no pair.reserve_mib, no pc.gpu.reserve_boot_mib): the place of the old VRAM rule, last in the order. Source: one_params.hpp:396 of f3591e1f (vram_mib >= 12000 gave 200; the card of this PC has 16 GiB). CARRIED.
+pair.reserve_fallback_mib 200
+# pair.cache.*. The form default of the LRU region (experts a layer) and of the recent slots (a layer) of the cache form. Source: one_cache.hpp:64-65 (ONE_CACHE_LRU_K 8.0f, ONE_CACHE_RECENT_N 32.0f). CARRIED.
+pair.cache.lru_k 8
+pair.cache.recent_n 32
+# pair.kv.pool_floor_mib. The free card memory that the KV pool keeps. Source: one_kv.hpp:128 (STRATA_KV_POOL_FLOOR_DFLT 256 MiB, upstream). CARRIED.
+pair.kv.pool_floor_mib 256
+# pair.lane.spin_us. The time that a lane worker spins before it sleeps. Source: one_lane.hpp:156 and one_lane_pool.hpp:73 (spin_us = 200). CARRIED.
+pair.lane.spin_us 200
+# pair.lookup.gate_decay. The first decay of the lookup gate. Source: one_lookup.hpp:201 (h->decay = 0.75). CARRIED.
+pair.lookup.gate_decay 0.75
+# pair.store.*. The defaults of the core store. Source: one_store.hpp:76-93 (threads 8, floor 8ull << 30, decay 0.97f, decay_every 240, reserve 192). CARRIED (threads, floor_mib, reserve_slots listed under U-ADAPT-DS4 group 2 below).
+pair.store.decay 0.97
+pair.store.decay_every 240
+# pair.prefix.radix_grain. The grain of a radix branch point of the prefix cache (the switch STRATA_ONE_PFX_RADIX_GRAIN wins). Source: one_prefix.hpp:123 of f3591e1f (no switch value gave 64). CARRIED.
+pair.prefix.radix_grain 64
+# ---- U-DS-LANE-CFG (15 Dec 2026, rows DS-009 to DS-012): the constants of the CPU lane tuning (tune_lane) as data rows. State CARRIED = the value of the old code, moved to a row with no new measurement (a measure replaces the row; Mo O-08: not hardcoded, dynamic for each model and PC). A row that is missing turns the tuning off (core/one_lane.hpp tune_rows).
+# pair.lane.tune.per. The experts of one probe call. Source: ds4_model.cu:8104 at 390304d6 (kPer 4). CARRIED.
+pair.lane.tune.per 4
+# pair.lane.tune.sets. The most sets of experts that the probe goes round. Source: ds4_model.cu:8104 at 390304d6 (kSets 6). CARRIED.
+pair.lane.tune.sets 6
+# pair.lane.tune.rounds. The rounds taken in turns. Source: ds4_model.cu:8104 at 390304d6 (kRounds 5). CARRIED.
+pair.lane.tune.rounds 5
+# pair.lane.tune.calls. The timed calls of one round (even: the median of the 2 middle ones). Source: ds4_model.cu:8104 at 390304d6 (kCalls 8). CARRIED.
+pair.lane.tune.calls 8
+# pair.lane.tune.gain. The least gain of a set over the base (a fraction). Source: ds4_model.cu:8098 at 390304d6 (kLaneGain 0.05). CARRIED.
+pair.lane.tune.gain 0.05
+# pair.lane.tune.warm_ms. The busy time before the rounds. Source: ds4_model.cu:8147 at 390304d6 (busy(100)). CARRIED.
+pair.lane.tune.warm_ms 100
+# pair.lane.tune.busy_ms. The busy time before each timing. Source: ds4_model.cu:8154 at 390304d6 (busy(30)). CARRIED.
+pair.lane.tune.busy_ms 30
+# pair.lane.tune.rest_ms. The rest before each timing: the workers of the last set sleep (they spin 20 ms after their last job). Source: ds4_model.cu:8152 at 390304d6 (sleep_for 25 ms). CARRIED.
+pair.lane.tune.rest_ms 25
+# ---- U-ADAPT-CORE-2 (15 Dec 2026): the 7 remaining core policy rows (EXECUTION-PLAN.md:458). State CARRIED = the value of the old code, moved to a row with no new measurement.
+# pair.arena.os_reserve_*. The OS RAM reserve of arena_admit and arena_fit (clamped to [min_mib, max_mib] on ram_avail * frac). Source: one_place.hpp:1280,1301 (2 GiB, 4 GiB, ram_avail / 4; ink_runner.cuh:293-300). CARRIED.
+pair.arena.os_reserve_min_mib 2048
+pair.arena.os_reserve_max_mib 4096
+pair.arena.os_reserve_frac 0.25
+# pair.serve.top_k_default and pair.serve.last_n_default. Default top-K and penalty window of SampleOpts.
+# top_k_default. Source: one_sample.hpp:28 (ink_serve.h:67, top_k = 64). CARRIED.
+pair.serve.top_k_default 64
+# last_n_default. Source: one_sample.hpp:33 (ink_serve.h:72, last_n = 64). CARRIED.
+pair.serve.last_n_default 64
+# sample_order. The order of the cut of the sampler (core/one_sample.hpp cut_top_k), optional row, 1 or 2. 1 = the core order (top-K, top-p, min-p on raw logits, then temperature). The DeepSeek old binary (card sampler.cu) is not re-read here: the value stays the core order until a card leg says otherwise (DS sampled identity leg).
+pair.serve.sample_order 1
+# pair.heat.*. The heat decay half-life (decay = 2^(-1/half_life)), confidence horizon and reclaim swap cap of ExpertHeat and VmmPool. Source: one_vmm_pool.hpp:48-50,269 (32, 128, 32). CARRIED.
+pair.heat.half_life_tokens 32
+pair.heat.conf_tokens 128
+pair.heat.max_swaps_per_reclaim 32
+# ---- U-ADAPT-DS4 group 1 (15 Dec 2026, ADAPT-AUDIT-r0.md section 3.4; plan row 41): the policy values of the DeepSeek rules as data rows, read by dsv41/ds4_one_rows.hpp. State CARRIED = the value of the old code (file:line at 7236b851, the base of this unit), moved to a row with no new measure (a measure replaces the row; Mo O-08: not hardcoded, dynamic for each model and PC). A row that is needed and is not there stops the start (one [one-fault] line that names it).
+# pair.experts.active. The experts a word that this PC keeps (the rule never drops an expert without this row). Source: ds4_experts_rule.hpp:33 (kFasterModeExperts 5), given by :32 (kFasterModeVramMax 16 GiB) and :94 for a card of 16 GiB or less; the card of this PC is a 16 GiB RTX 4090 Laptop (UNVERIFIED: the CUDA total of this card against 16 GiB is not read here). CARRIED.
+pair.experts.active 5
+# pair.experts.active_026. The same under DS4_DEFAULTS=026 (v0.2.6: Faster by default on a small card or an integrated GPU only, the same 5). Source: ds4_experts_rule.hpp:92-94. CARRIED.
+pair.experts.active_026 5
+# pair.chunk.*. The prompt chunk rule. Sources: ds4_experts_rule.hpp:90 (share 0.5, chunk 1024), :74 (10 GiB = 10240 MiB), :91 and :96 (chunk 4096), :75 (16 GiB = 16384 MiB), :97 (2048 when the experts are not read in place). CARRIED.
+pair.chunk.share_min 0.5
+pair.chunk.small 1024
+pair.chunk.mid 4096
+pair.chunk.dflt 2048
+pair.chunk.copy_min_vram_mib 10240
+pair.chunk.inplace_below_vram_mib 16384
+# pair.stage.*. The staging ring of the prompt path. No row pair.stage.ring_mib (a measured ring of this pair would replace the rule): the rule runs with the rows below. Sources: ds4_experts_rule.hpp:157 and :161 (fit share 1/1.3 = 0.7692307692307692, ring 16 MB, v0.2.6 ring 400 MB), :160 (streamed ring 64 MB a GB of room, 400 .. 1200 MB), :162 (band share 0.82), :163 (band share 0.5, 8 MB a GB of the device room, 128 .. 512 MB). CARRIED.
+pair.stage.fit_share 0.7692307692307692
+pair.stage.fit_mb 16
+pair.stage.v026_mb 400
+pair.stage.streamed_mb_per_gb 64
+pair.stage.streamed_min_mb 400
+pair.stage.streamed_max_mb 1200
+pair.stage.band_hi_share 0.82
+pair.stage.band_lo_share 0.5
+pair.stage.band_mb_per_gb 8
+pair.stage.band_min_mb 128
+pair.stage.band_max_mb 512
+# pair.slab.*. The attention slab of the chunked prompt. Sources: ds4_experts_rule.hpp:134 (share 0.5, 1024 rows), :135 (2048 rows), :138 (spare x 1.25 + 256 MiB), :181 (base 8 MB, 32 MB on a unified memory GPU). CARRIED.
+pair.slab.share_min 0.5
+pair.slab.rows_share 1024
+pair.slab.rows_auto 2048
+pair.slab.spare_factor 1.25
+pair.slab.spare_pad_mib 256
+pair.slab.base_mb 8
+pair.slab.base_mb_unified 32
+# pair.link.*. The staging ring sized by the measured host link (DS4_RING_MB=link). Sources: ds4_ring_link.hpp:20 (batch 0.010 s), :21 (slow 0.001 s), :22 (400 MB) and :27 (room / 16), from Project Maya #609. CARRIED.
+pair.link.batch_ms 10
+pair.link.slow_ms 1
+pair.link.max_mb 400
+pair.link.room_div 16
+# pair.conv.min_free_mib. The free space under which the conversation disk cache writes nothing. Source: ds4_one_conv.hpp:35 (kMinFreeBytes 8 GB: the parent guard of slot_write_file, ds4_main.cpp:1112). CARRIED.
+pair.conv.min_free_mib 8192
+# pair.pool.min_mib. The default floor of the mapped experts of the elastic pool. Source: ds4_one_pool.hpp:32 (kDefaultMinMib 1536: the upstream value of the first model, 52954a6a0 env_min_expert_bytes; UNVERIFIED for DeepSeek). CARRIED.
+pair.pool.min_mib 1536
+# ---- U-ADAPT-DS4 group 2 (15 Dec 2026): the RAM, the card room and the cache numbers of dsv41/ds4_model.cu as rows. Sources: the lines of ds4_model.cu at 7236b851 (the base of this unit). State CARRIED = the value of the old code.
+# pair.store.*. The RAM store. Sources at 7236b851: ds4_model.cu:7658 (threads 8), :7659 (floor 8.0 GiB = 8192 MiB; the same value is kRamMargin :1367, RAM left to the rest, and the first term of commit_margin :1759), :7662 (reserve 192 slots), :7900 (the slack 64 slots after the reserve), :7663 (zero-copy share 50), :1759 (a tenth of the RAM, the other term of commit_margin), :7593 (cap parent 48 GB, the OS reserve 12 GB, the least store 4 GB), :11272-11275 (the watch: every 16 ticks, under 4 GiB = 4096 MiB free, back to 5 GiB = 5120 MiB, a chunk is 700 MiB). The names pair.store.threads, .floor_mib, .reserve_slots and .min_gb are the names of the rows of U-ADAPT-CORE (the same values). CARRIED.
+pair.store.threads 8
+pair.store.floor_mib 8192
+pair.store.reserve_slots 192
+pair.store.leave_extra_slots 64
+pair.store.zc_percent 50
+pair.store.commit_frac 0.1
+pair.store.cap_parent_gb 48
+pair.store.os_reserve_gb 12
+pair.store.min_gb 4
+pair.store.watch_every 16
+pair.store.watch_low_mib 4096
+pair.store.watch_to_mib 5120
+pair.store.watch_step_mib 700
+# pair.mem.uma_headroom_gib. The RAM that a GPU on the RAM of the PC leaves to the system. Source: ds4_model.cu:339 at 7236b851 (6.0 GiB; DS4_UMA_HEADROOM_GIB wins). CARRIED.
+pair.mem.uma_headroom_gib 6
+# pair.uma.*. A GPU on the RAM of the PC: the room for the prompt buffers grows with the context beyond a base. Sources at 7236b851: ds4_model.cu:6704 (4.0 GiB + 2.0e-4 GiB a token beyond 16384), :7592 (1.1e-4 GiB a token beyond 16384 for the store). CARRIED.
+pair.uma.gpu_base_gib 4
+pair.uma.gpu_per_tok_gib 0.0002
+pair.uma.store_per_tok_gib 0.00011
+pair.uma.ctx_base_tok 16384
+# pair.flow.readers. The reader threads of the flow path. Source: ds4_model.cu:4106-4107 at 7236b851 (8; DS4_READERS wins). CARRIED.
+pair.flow.readers 8
+# pair.spec.waste. The share of early reads that went unpicked above which they stop. Source: ds4_model.cu:5619 at 7236b851 (0.2; DS4_SPEC_WASTE wins). CARRIED.
+pair.spec.waste 0.2
+# pair.pick.*. The pick between the flow and the windows. Sources at 7236b851: ds4_model.cu:1277 (the flow from 2048 tokens), :1278 (0.9 of the CPU-lane experts in RAM). CARRIED.
+pair.pick.max_tokens 2048
+pair.pick.res_share 0.9
+# pair.cache.*. The swap rule of the expert cache (the switches DS4_CACHE_* win). Sources at 7236b851: ds4_model.cu:1561 (8 swaps under way), :1565 (margin 1.25, bonus 1.0), :1566 (decay 0.9), :1569 (every 256 tokens), :1575 and :1576 (an LRU entry needs 1 of the last 8 windows), :1804-1806 (recent slots: 2 fills, need 2 of the last 8 windows). CARRIED.
+pair.cache.inflight 8
+pair.cache.margin 1.25
+pair.cache.bonus 1
+pair.cache.decay 0.9
+pair.cache.decay_every 256
+pair.cache.lru_need 1
+pair.cache.lru_win 8
+pair.cache.recent_fills 2
+pair.cache.recent_need 2
+pair.cache.recent_win 8
+# pair.scratch.*. The card room that the load keeps beyond the reserve. Sources at 7236b851: ds4_model.cu:3205 (1.5 GiB with parallel prompts, 0.4 GiB without), :3440 (400 MiB + 1.1 GiB for the chunk buffers), :4372 (1.5 GiB for the caches). CARRIED.
+pair.scratch.par_gib 1.5
+pair.scratch.nopar_gib 0.4
+pair.scratch.chunk_mib 400
+pair.scratch.chunk_gib 1.1
+pair.scratch.cache_gib 1.5
+# pair.dsload.reserve_mib. The graphics memory left free on each GPU at the load (--reserve-mib wins). Source: ds4_model.hpp:30 (reserve_mib = 600). CARRIED.
+pair.dsload.reserve_mib 600
+# pair.dsload.alloc_slack_mib and pair.dsload.zc_reserve_slack. Optional CUDA allocator slack (MiB) and DS4_STORE_ZC stage-buffer reserve toggle subtracted in ds4_model.cu:6805 at 99959fba (place_experts). Default 0/0 preserves frozen Side A placement hash on all 5 DeepSeek gates (kit-ds/s6_score.py:149, job-final-ds-t2zc.sh:95, kitab_score.py:529,592,614); set 48/1 when Side A is rebuilt to keep post-load free VRAM >= reserve_mib (LENS-CARDROOM-r0.md fault 4). CARRIED/DERIVED.
+pair.dsload.alloc_slack_mib 0
+pair.dsload.zc_reserve_slack 0
+# pair.lane.ring_spin_ms. The time that the decode lane spins on the request ring before it naps. Source: ds4_model.cu spin_ms() (250 ms, DS4_LANE_SPIN_MS). CARRIED. Card leg: the DS G4 decode run (lane wait time).
+pair.lane.ring_spin_ms 250
+# pair.lane.ring_nap_us. The nap of the decode lane after the spin. Source: ds4_model.cu nap_us() (20 us). CARRIED. Card leg: the DS G4 decode run.
+pair.lane.ring_nap_us 20
+# ---- U-ADAPT-DS4 group 4 (15 Dec 2026): the class of the GPUs of this PC as rows (the rules had names of GPUs: gfx1200, gfx1201, gfx1151, gfx11). State CARRIED = what the old code gave on this PC (a CUDA build: no AMD GPU).
+# pair.attn.fast. The chunked prompt attention on the matrix cores is the default (DS4_FAST_ATTN wins). Source: ds4_kernels.cu:2422 at 7236b851 (the CUDA build passed false, false: off). Other PCs: an RDNA4 PC (gfx1200, gfx1201) carries 1 (measured on 4 x R9700: 1180 -> 1354 ppts, ds4_kernels.cu:2370-2373); a Windows gfx1151 PC carries 1 (101.6 -> 70.8 s on a 32K prompt, ds4_kernels.cu:2374-2376); any other gfx11 PC carries 0.
+pair.attn.fast 0
+# pair.draft.cum_min. The cumulative confidence cut of the DSpark drafts when STRATA_DS4_DSPARK_CUM is not set. Source: ds4_main.cpp:259 at 7236b851 (m.gpus_are_gfx12() was false on a CUDA build: 0). An RDNA4 PC carries 0.5 (71.7 -> 76.9 tok/s on 4 x R9700, ds4_experts_rule.hpp:220 and ds4_main.cpp:252-258).
+pair.draft.cum_min 0
+# pair.dq.old_in_026. DS4_DEFAULTS=026 uses the row-per-lane dense dequantizer. Source: ds4_iq.cu:1672-1674 at 7236b851 (not a gfx11 device: dq_old_default(env, false, v026) gave v026). A gfx11 PC carries 0 (the old kernel gave wrong rows there, ds4_iq.cu:1646-1650).
+pair.dq.old_in_026 1
+# pair.hw.rdna4_class. Every GPU of this PC is an RDNA4 part: the 4 x R9700 measurements (the small chunk, the whole-chunk slab, the small staging ring, the pinned copy at share >= 0.5) apply. Source: ds4_model.cu:1181-1193 at 7236b851 (the probe gave false on a CUDA build).
+pair.hw.rdna4_class 0
+# pair.copy.pin_share_min. The least share of the experts that the cards hold for the pinned RAM copy to be the default on an RDNA4 PC (DS4_COPY_PIN wins). Source: ds4_experts_rule.hpp:202 at 7236b851 (share >= 0.5). CARRIED.
+pair.copy.pin_share_min 0.5
+# ---- U-ADAPT-OPT (15 Dec 2026, ADAPT-AUDIT-r0.md): the policy constants of one/opt as pair rows. State CARRIED = the value of the old code, moved with no new measurement.
+# pair.pxc.*. Source: one_pxc.hpp:31-34,81,132 and one_pxc.cuh:23 (max_slots=1024, slots=128, vram_share=8, write_max_m=16, e2p_div=4, copy_blocks=64). CARRIED.
+pair.pxc.max_slots 1024
+pair.pxc.slots 128
+pair.pxc.vram_share 8
+pair.pxc.write_max_m 16
+pair.pxc.e2p_div 4
+pair.pxc.copy_blocks 64
+# pair.verify.*. Source: one_tree_cost.hpp:21-22 (STRATA_TC_REF_DEFAULT 8192, STRATA_TC_MIN_SHARE 0.5). CARRIED.
+pair.verify.ctx_ref_pos 8192
+pair.verify.min_share 0.5
+# pair.prefetch.*. Source: one_prefetch.hpp:83-86,164-165 (7/8, 307, 256, 64). CARRIED.
+pair.prefetch.decay_num 7
+pair.prefetch.decay_den 8
+pair.prefetch.hyst_q8 307
+pair.prefetch.recency_boost 256
+pair.prefetch.cooc_boost 64
+# pair.async.*. Source: one_async.hpp:32-34 (STRATA_AS_LAYERS_DEFAULT 2, STRATA_AS_TAU_DEFAULT 500, STRATA_AS_MAX_PATH 32). CARRIED.
+pair.async.layers 2
+pair.async.tau_pm 500
+pair.async.max_path 32
+# pair.df2.*, pair.lookup.lkt_max. Source: one_df2.hpp:36,167,514 (ONE_DF2_MAX_BLOCK 16, window+16, lkt offer 64). CARRIED.
+pair.df2.max_block 16
+pair.df2.ring_margin 16
+pair.lookup.lkt_max 64
+# pair.draft.max_batch. Source: one_drafter_batch.hpp:25 (STRATA_DR_MAX_BATCH 16). CARRIED.
+pair.draft.max_batch 16
+# pair.defer.max. Source: one_defer.hpp:37 (kMax 4). CARRIED.
+pair.defer.max 4
+# pair.flat_verify.rows_per_block. Source: one_flat_verify.hpp:19 (STRATA_FV_ROWS 4). CARRIED.
+pair.flat_verify.rows_per_block 4
+# pair.tcms.rows. Source: one_tcms_idx.hpp:13 (kTcmsRows 16). CARRIED.
+pair.tcms.rows 16
+# pair.lowbit.*. Source: one_lowbit.hpp:38,64,124 (max_tok 2, max_cap 8, max_layers 4096, max_experts 1024). CARRIED.
+pair.lowbit.max_tok 2
+pair.lowbit.max_cap 8
+pair.lowbit.max_layers 4096
+pair.lowbit.max_experts 1024
+# ---- I-07 PARK-ROWS (17 Dec 2026, LEVER-MATRIX I-07, O-08.1): the 3 session park rows read by one_main.cpp:203-205,807-809. State CARRIED = defaults of the DeepSeek serve code at 4ff33906~1 with no new measurement.
+# pair.park.cap_mib. Disk conversation cache default cap in MiB. Source: dsv41/ds4_main.cpp:1007 at 4ff33906~1 (STRATA_DS4_SLOT_GB default 16 GiB = 16384 MiB, ds4_one_conv.hpp:11; pair.conv.min_free_mib 8192 above stays for ds4_one_conv::min_free_default). CARRIED.
+pair.park.cap_mib 16384
+# pair.park.ram_mib. Host RAM park list cap in MiB for DeepSeek full-state ParkPort (ds4_family.hpp make_park_port; STRATA_DS4_SLOT_KEEP=0 turns off). Source: PREFAULT-gates-r0.md fault 5, kitab-s1-b-1/run-3B/engine.log (25 conversations of 25-30 MiB = ~700 MiB). CARRIED/DERIVED.
+pair.park.ram_mib 1024
+# pair.park.min_tokens. Shortest conversation worth parking in tokens. Source: dsv41/ds4_main.cpp:1005 at 4ff33906~1 (STRATA_DS4_SLOT_MIN default 1024). CARRIED.
+pair.park.min_tokens 1024
+# pair.park.oversize_keep. How many measured oversize prefixes the park store remembers (ParkConfig::oversize_keep, core/one_park.hpp). A bookkeeping bound of the oversize skip, not a speed value: the oldest prefix leaves first. 0 or no row = the store default 64. Source: the value of the old code default in one_park.hpp (DSPARK review minor 2, 19 Dec 2026), no new measurement. CARRIED.
+pair.park.oversize_keep 64

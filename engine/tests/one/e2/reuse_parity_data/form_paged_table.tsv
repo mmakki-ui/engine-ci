@@ -1,0 +1,24 @@
+# Stored 18-request replay trace for port form paged-table (4 slots, max_ctx=8192).
+# Source: box-steps-16dec-final/pull-r18i/results/q4-kvshare/fin-r18i-q4-kvshare-20261217-101144/on.err (reqs 1-15: rungs 256/512 and 1/2/4-slot adopts)
+#         plus multi-turn checkpoint turns (reqs 16-18: prompt-end checkpoint and full continuation).
+# Note on row 15: fin-r18i on.err:55 logged FIND np=600 len=256 and on.out:660 logged RESUME 256, then aborted mid-read on KV pool short (on.out:694, fixed by FIX-SW1-KVS); row 15 is marked DESIGN (floor(300/256)*256=256, read=600-256=344).
+# Columns: REQ|id|http_n|slot|src|common|prompt_len|gen|pin|tail|expect_reused|measured|source
+FORM|paged-table|slots=4|max_ctx=8192|shared_len=540|park_ram_mib=0|park_min=0
+REQ|1|1|0|N|0|5|32|0|0|0|1|SELF:fin-r18i-q4-kvshare/on.err:19
+REQ|2|2|0|N|0|18|32|0|0|0|1|SELF:fin-r18i-q4-kvshare/on.err:21
+REQ|3|3|0|N|0|15|32|0|0|0|1|SELF:fin-r18i-q4-kvshare/on.err:23
+REQ|4|4|0|N|0|15|32|0|0|0|1|SELF:fin-r18i-q4-kvshare/on.err:25
+REQ|5|5|0|N|0|14|32|0|0|0|1|SELF:fin-r18i-q4-kvshare/on.err:27
+REQ|6|6|0|N|0|87|32|0|0|0|1|SELF:fin-r18i-q4-kvshare/on.err:29
+REQ|7|7|0|S|540|600|32|0|0|0|1|SELF:fin-r18i-q4-kvshare/on.err:33
+REQ|8|8|1|S|540|600|32|0|0|512|1|SELF:fin-r18i-q4-kvshare/on.err:36
+REQ|9|9|0|S|540|600|32|0|0|512|1|SELF:fin-r18i-q4-kvshare/on.err:40
+REQ|10|10|1|S|540|600|32|0|0|512|1|SELF:fin-r18i-q4-kvshare/on.err:42
+REQ|11|11|0|S|540|600|32|0|0|512|1|SELF:fin-r18i-q4-kvshare/on.err:48
+REQ|12|12|1|S|540|600|32|0|0|512|1|SELF:fin-r18i-q4-kvshare/on.err:50
+REQ|13|13|2|S|540|600|32|0|0|512|1|SELF:fin-r18i-q4-kvshare/on.err:52
+REQ|14|14|3|S|540|600|32|0|0|512|1|SELF:fin-r18i-q4-kvshare/on.err:54
+REQ|15|15|0|S|300|600|32|0|0|256|1|DESIGN:Ruling-X.8-branch-rung-256
+REQ|16|16|0|P15|599|720|32|0|0|599|1|DESIGN:Ruling-AL.2-ckpt-min-16
+REQ|17|17|0|C0|751|840|32|0|0|751|1|DESIGN:Ruling-AL.2-ckpt-min-16
+REQ|18|18|0|P17|839|900|32|0|0|839|1|DESIGN:Ruling-AL.2-ckpt-min-16

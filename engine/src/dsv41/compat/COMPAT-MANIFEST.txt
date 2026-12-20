@@ -1,0 +1,9 @@
+# COMPAT|<include>|<ds sha16>|<tree sha16 or ->|<action>|named debt (WP1 compat/ rule)
+COMPAT|ggml-common.h|924e99cccd09e7ba|b75feff3da9c47ad|COMPAT|named debt
+COMPAT|strata/dsv41/exl3.hpp|4a40f2c4f3a20f58|-|COMPAT-NEW|named debt
+COMPAT|strata/dsv41/exl3_cpu.hpp|b1b8d7977c84e7b3|-|COMPAT-NEW|named debt
+COMPAT|strata/dsv41/moe_win.hpp|6faaa25fef971087|-|COMPAT-NEW|named debt
+COMPAT|strata/dsv41/sampler.hpp|de586fec928b7967|-|COMPAT-NEW|named debt
+COMPAT|strata/kernels/cpu/expert_layout.hpp|738249fec2639672|1914b4deb7440f95|COMPAT|named debt
+COMPAT|strata/platform/commit.hpp|f3ac9524e805e1fb|ce1e9327b4ce011d|COMPAT|named debt
+COMPAT|strata/spec/draft_policy.hpp|68970da213d5abcd|fc26a6b0ebfa2155|COMPAT|named debt

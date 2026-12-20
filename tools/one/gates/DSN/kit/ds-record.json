@@ -1,0 +1,8 @@
+{
+ "leg": "dsv41-gate-onecore1-2 ref",
+ "plain_mean_ms": 57.13,
+ "plain_median_ms": 54.045,
+ "steps_n": 231,
+ "state_lines": 0,
+ "source": "x5/../dsfold/box/.../dsv41-gate-onecore1-2-20261128-092034/a.ref.steps.csv (plain steps, column ms; python mean and median, desk 5 Dec) and a.ref.engine.log.gz (0 lines with STATE: zcat | grep -c STATE)"
+}
