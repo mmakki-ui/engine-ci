@@ -1,0 +1,4 @@
+{"about": "Product config of rel_manifest.py --product (E1 of FABLE-CONSOLIDATION-BUILD-PLAN.md 1.4). Data only. WP12, 29 Nov 2026.",
+ "manifest": "PRODUCT.MANIFEST.sha256",
+ "required_files": ["engine/src/inkling2/CMakeLists.txt", "engine/src/dsv41/CMakeLists.txt"],
+ "package_files": ["engine/data/one/ink-one-v1.pkg", "engine/data/one/dsv41-one-v1.pkg"]}

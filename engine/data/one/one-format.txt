@@ -1,0 +1,53 @@
+# one-format.txt - LD4 (FABLE-PLAN-2040 19.12 LD4): the FORMAT FACT rows of the loader layer. DATA, not code. ASD-STE100.
+# Form "one-format-1". Fields divided by "|". "#" starts a comment line.
+#   FORM|one-format-1
+#   FACT|<engine>|<container>|<key>|<value>|<source file:line-range, a path under engine/src>|<needle: text that must stand in that range>
+# <container> is the value of m.container (core/one_facts.hpp). Inkling2 sets it in ink_one_params.h in pre_open and format_rows.
+# This fact is the "model.format" fact of the plan (SCOPE-B-LEVER-MAP.md section 5, LD1). No new fact key is made here: a profile or
+# apply-domain condition reads it as "m.container=gguf". <engine> is ink, ds4 or *. A value that starts with "GAP:" names a missing fact.
+# Values of one key never differ inside one (engine, container) pair. The test x5/LD4/ld4_test.cpp checks each cite: the file, the line
+# range and the needle. The needle is a plain text, with the character "~" in place of the character "|".
+FORM|one-format-1
+# ---- the container ids: the values of m.container
+FACT|ink|strata|container.id|strata|inkling2/ink_manifest.h:426-436|return "strata"
+FACT|ink|safetensors|container.id|safetensors|inkling2/ink_manifest.h:426-436|return "safetensors"
+FACT|ink|gguf|container.id|gguf|inkling2/ink_manifest.h:426-436|return "gguf"
+FACT|ds4|*|container.id|ds4_one::apply sets m.src and (LD3, INT2 merge) m.container from the pack key format (ds4_one.hpp:63-66)|dsv41/ds4_one.hpp:62|"m.src"
+# ---- detect rule of each container
+FACT|ink|gguf|detect|first 4 bytes of the file = 0x46554747|inkling2/ink_gguf_loader.h:37-44|0x46554747u
+FACT|ink|safetensors|detect|SafetensorsAdapter::is_safetensors_path|inkling2/ink_one_params.h:103|is_safetensors_path
+FACT|ink|strata|detect|not safetensors and not gguf (the rest)|inkling2/ink_one_params.h:105|"m.container", "strata"
+FACT|ds4|gguf|detect|first 4 bytes = 0x46554747, else error "not a GGUF file (bad magic)"|../include/strata/artifact/gguf_reader.hpp:494-495|bad magic
+# ---- reader of each container
+FACT|ink|gguf|reader|GgufAdapter over strata::GgufModel (single file or shards, optional drafter file)|inkling2/ink_gguf_loader.h:286-296|is_gguf_path
+FACT|ink|strata|reader|strata::artifact::StrataFileReader|inkling2/ink_main.cpp:67|StrataFileReader
+FACT|ink|strata|reader.expert_store|StrataReaderStore|inkling2/core/expert_store.hpp:54-57|return "strata"
+FACT|ink|gguf|reader.expert_store|ModelFileStore (also safetensors); RepackedStore wraps a base store|inkling2/core/expert_store.hpp:69-72|ModelFileStore
+FACT|ds4|gguf|reader|a GGUF's shards, every one mapped at load|dsv41/ds4_model.cu:412-414|format gguf
+FACT|ds4|gguf|reader.gpu_form|dense matrices BF16, routed experts MXFP4 (ggml block_mxfp4)|dsv41/ds4_gguf.cuh:3-4|routed experts in MXFP4
+# ---- shards
+FACT|*|gguf|shards|a split model has shard files; a missing shard is an error that names it|../include/strata/artifact/gguf_split.hpp:4-8|missing shard
+# ---- weight row types (ids of FmtId; one table, one meaning each)
+FACT|ink|strata|row.types|S1_25 S1_5 S2_K S3_K S4_K S5_K S6_K S8_K SF4 MX8 Q8_ROW F32 BF16 F16|inkling2/core/format_registry.hpp:14-16|kS1_25 = 0
+FACT|ink|gguf|row.types|GGUF_RAW (id 20) for the experts|inkling2/core/format_registry.hpp:17|kGGUF_RAW = 20
+FACT|ink|gguf|row.decode.lever|STRATA_ONE_UQK (old INK_UQK, INK_LBX, INK_LBX_TC): decode of the GGUF expert rows|inkling2/ink_trace.h:1175|uqk_env
+# ---- format facts that the adapter sets from the container (m.fmt.*)
+FACT|ink|strata|m.fmt.sf4|1|inkling2/ink_one_params.h:115-116|"m.fmt.sf4"
+FACT|ink|strata|m.fmt.sk|1|inkling2/ink_one_params.h:115-117|"m.fmt.sk"
+FACT|ink|gguf|m.fmt.gguf_int|1|inkling2/ink_one_params.h:118|"m.fmt.gguf_int"
+FACT|ink|*|m.fmt.gguf_int.key|m.fmt.gguf_int is set for every container (0 when not gguf)|inkling2/ink_one_params.h:118|"m.fmt.gguf_int"
+# ---- the E2 expert path on a file (PLACE on GGUF)
+FACT|ink|gguf|place.switch|STRATA_ONE_PLACE (old name INK_E2_GGUF, value 1 only, with INK_E2=1)|inkling2/core/expert_store.hpp:19-22|INK_E2_GGUF
+FACT|ink|gguf|place.default|off (the parent path)|inkling2/core/expert_store.hpp:20|unset = the parent path
+# ---- page release after copy-out (UB-T5, LD1)
+FACT|*|gguf|load.release|the mapped pages of a copied-out range may go back to the OS; switch STRATA_ONE_LOAD_RELEASE (alias STRATA_INK_KEEP_MAPPED_PAGES, inverse sense)|(no line in this tree: upstream 8c2afbc2b, strata/core/mapped_pages.hpp)|-
+FACT|ds4|gguf|load.release|OUT OF DOMAIN (LD3r): no upload copies out of the mapping; the card and RAM copies are read with pread (Pack::read_at), so no mapped page is copied out|dsv41/ds4_model.cu:561-575|pread_full
+FACT|ds4|gguf|load.release.map|OUT OF DOMAIN (LD3r): the mapped pages are the live source of the CPU lane (pk.at), so release_pages after a use would drop pages still in use|dsv41/ds4_model.cu:2942|return pk.at(
+FACT|ds4|gguf|load.release.drop|the whole mapping goes in Pack::drop_views (HIP on an APU, or DS4_NO_VIEW=1), not by range|dsv41/ds4_model.cu:4289|pk.drop_views()
+FACT|ds4|gguf|load.release.engram|a whole file of Engram-only rows may be unmapped under DS4_EG_DIRECT=1; it is a whole-file unmap, not a range release|dsv41/ds4_model.cu:3895-3898|os::unmap(pk.maps[i]
+FACT|*|strata|load.release|not applicable: the pack reader reads at the entry body offset|inkling2/core/expert_store.hpp:53-54|body offset
+# ---- drafter file
+FACT|ink|gguf|drafter.file|optional separate file; m.dspark.present is set from its tensors|inkling2/ink_manifest.h:192-194|DsparkCfg dspark
+FACT|ink|*|drafter.kind.default|dspark when the manifest has a drafter head, else none|inkling2/ink_one_params.h:155|dspark.present
+# ---- backlog formats (not in the exit)
+FACT|ink|safetensors|exit|BACKLOG LD-ST: adapter present, never tested|inkling2/ink_main.cpp:66|SafetensorsAdapter

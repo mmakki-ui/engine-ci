@@ -1,0 +1,14 @@
+# one-alias.ld4.rows.txt - LD4 (FABLE-PLAN-2040 19.12 LD4): alias rows of the loader layer. ASD-STE100.
+# Form of the alias table (core/one_alias.hpp:1-23: ALIAS|<one name>|<old name>|<value map>|<binary tag>). Rows only: the integrator copies
+# them into the alias table (INT step); the table itself is not in this tree at adfb420 and is not edited here.
+# Rule checked by x5/LD4/ld4_test.cpp: the file read behind a FORM row gives rc 0, each conflict gives exit 2, a second call changes nothing.
+#
+# UB-T5 page release (LD1). The upstream switch STRATA_INK_KEEP_MAPPED_PAGES=1 turns the release OFF (upstream 8c2afbc2b,
+# strata/core/mapped_pages.hpp: only the text "1" counts). So the sense is inverse: the one value 1 (release on) is the old value 0, and
+# the one value 0 (release off) is the old value 1. Unset = the parent path of THIS tree: no release (parent test: LD1).
+# The old name is Inkling2 only (tag ink). DeepSeek has no old name: it reads the one name only (second caller: LD3).
+ALIAS|STRATA_ONE_LOAD_RELEASE|STRATA_INK_KEEP_MAPPED_PAGES|1>0,0>1|ink
+#
+# LD2 PLACE on GGUF: the row ALIAS|STRATA_ONE_PLACE|INK_E2_GGUF|check:1>1,0>0|ink exists in the alias table
+# (desk alias-kit/revA/one-alias.txt:54, sha16 of the file 62acf458afbb6359). It is NOT repeated here: a second row of the same pair
+# would be a duplicate. LD4 has no new row for PLACE.

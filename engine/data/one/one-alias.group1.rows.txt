@@ -1,0 +1,7 @@
+FORM|one-alias-1
+# one-alias.group1.rows.txt - the ALIAS rows of merge group 1 that no unit branch holds in the tree. ASD-STE100. INT1 (FABLE-PLAN-2040 19.12.3 point 2).
+# Source rows: x5/B1a/one-alias.rows.b1a.txt (UB-T1) and x5/U9a/REPORT.md "Alias row". The alias table one-alias.txt (U8c) is not in this tree: U8c merges the rows into it.
+ALIAS|STRATA_ONE_PLACE_POOL|STRATA_INK_ELASTIC_EXPERTS|elastic>1,off>0|ink
+ALIAS|STRATA_ONE_PLACE_POOL_MIN_MIB|STRATA_INK_ELASTIC_MIN_EXP_MIB|*|ink
+# STRATA_ONE_CUDA_LAZY (u9a2): unset, empty or 1 = LAZY on every card (the parent); 0 = LAZY only under volta-forever; any other value = exit 2. Record row: nothing is written.
+ALIAS|STRATA_ONE_CUDA_LAZY|CUDA_MODULE_LOADING|-|ink

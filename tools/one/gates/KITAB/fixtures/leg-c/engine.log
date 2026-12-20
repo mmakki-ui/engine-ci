@@ -1,0 +1,322 @@
+[strata] 2026-12-15 04:00:21 engine started: /redacted/.local/share/strata/install/engine-dsv41/0.1.59-linux-x86_64-cuda-cuda13-dsv41-one-y-k8bf/strata-dsv41 --serve --pack /data/models/strata/packs/deepseek-v4.1-flash-ista-das-coder --max-context 131072 --eos 1 --vision off --dspark auto --dspark-conf 0.65 --expert-profile /data/apps/build-dsv41/bench-cpulane/results/expert-profile.replay-leg-wo --profile-readonly --reserve-mib 200
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_LANE_OVERLAP","value":"1","from":"DS4_PREP_OVERLAP","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_LANE_KERN","value":"2","from":"DS4_LANE_KERN2","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_ATTN_SPLIT","value":"1","from":"DS4_ATTN_SPLIT","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_LEND","value":"1","from":"DS4_RING_LEND","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_STORE_GB","value":"55","from":"DS4_STORE_GB","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_STORE_SUMS","value":"0","from":"DS4_STORE_SUMS","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"DS4_STAGE_THP","value":"1","from":"STRATA_ONE_HUGE","dir":"fwd"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_PFX_SLOT_GB","value":"2","from":"STRATA_DS4_SLOT_GB","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_PFX_SLOT_DIR","value":"/data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411","from":"STRATA_DS4_SLOT_DIR","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_IO_PCORES","value":"0","from":"DS4_IO_PCORES","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_DIRECT_DMA","value":"0","from":"DS4_DIRECT_DMA","dir":"rev"}
+[one-core] {"v":1,"tp":"ALIAS","name":"STRATA_ONE_LANE_PROF","value":"1","from":"DS4_PROF","dir":"rev"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_ROWS26","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_ROWS27","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_RING_LEND","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_ATTN_SPLIT","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_CTXDRAFT","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_CTXDRAFT_MAX","val":"4","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_CTXDRAFT_MIN","val":"3","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_CTXDRAFT_POLICY","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_STORE_SUMS","val":"0","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_DIRECT_DMA","val":"0","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_IO_PCORES","val":"0","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_FLOW_STATS","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_IO_STATS","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_TRACE_VRAM","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_PREP_OVERLAP","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_LANE_KERN2","val":"2","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_EG_LAYER","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_CARD28A","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"DS4_DOWN_EARLY","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_LANE","val":"auto","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_KV_FIRST","val":"1","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_KV_FMT","val":"0","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_PIN_CAP_BYTES","val":"8000000000","tier":3,"class":"A","src":"auto:owner.pin_cap_gb"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_STORE_GB","val":"55","tier":1,"class":"A","src":"user"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_E2_ARENA_GB","val":"8.00","tier":3,"class":"A","src":"auto:min3_e2_arena"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_RESERVE_MIB","val":"200","tier":3,"class":"A","src":"auto:vram_reserve_mib"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_LANE_REF_PICKS","val":"1.0543","tier":4,"class":"A","src":"profile"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_PAIR_LANE","val":"0.928375,9.91162e+06,0.0088625,0.0300875,3.74824e+07,0.284156,3.93857","tier":4,"class":"A","src":"profile"}
+[one-params] {"v":1,"tp":"SET","name":"STRATA_ONE_LANE_BYTES","val":"9113860","tier":4,"class":"A","src":"profile"}
+[one-params] {"v":1,"tp":"RESOLVE","engine":"ds4","family":"flat-moe","pc":"msi-stealth16-a1vig","class_max":"A","fnv":"cb171c822039eb89","set":3,"auto":4,"tune":0,"user":23,"skip_class":0,"nomatch":47}
+[one-drafter] {"v":1,"tp":"OPEN","engine":"ds4","kind":"lookup","file":"","n_taps":0,"kv_kind":0,"card_bytes":0,"form":"chain","max_nodes":0,"verify_exact":1}
+[one-trace] {"v":1,"tp":"ON","path":"1.3315814.jsonl","level":2,"ring":65536,"seed":0}
+[one-lane] STATE {"engine":"ds4","on":1,"via":"one","why":"auto: cpu cost under link and stage cost","threads":0,"jobs_gu":0,"jobs_dn":0,"kern":"MXFP4,IQ1_M,IQ2_XS,IQ2_XXS","hash":"0000000000000000"}
+ds4 config: build one-p1; 30 DS4_* / STRATA_DS4_* switches set: DS4_ATTN_SPLIT=1 DS4_CARD28A=1 DS4_CTXDRAFT=1 DS4_CTXDRAFT_LOG=/data/apps/one-engine/kitab-r3/res/kitab-u5a-c-1/run-1A/steps.csv DS4_CTXDRAFT_MAX=4 DS4_CTXDRAFT_MIN=3 DS4_CTXDRAFT_POLICY=1 DS4_DIRECT_DMA=0 DS4_DOWN_EARLY=1 DS4_EG_LAYER=1 DS4_FLOW_STATS=1 DS4_IO_PCORES=0 DS4_IO_STATS=1 DS4_LANE_KERN2=2 DS4_PLACE_HASH=1 DS4_PREP_OVERLAP=1 DS4_PROF=1 DS4_RING_LEND=1 DS4_ROWS26=1 DS4_ROWS27=1 DS4_STAGE_THP=1 DS4_STORE_GB=55 DS4_STORE_SUMS=0 DS4_TOPK=5 DS4_TRACE=/data/apps/one-engine/kitab-r3/res/kitab-u5a-c-1/run-1A/pick.route.bin DS4_TRACE_T=1 DS4_TRACE_VRAM=1 STRATA_DS4_SLOT_DIR=/data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411 STRATA_DS4_SLOT_GB=2 STRATA_DS4_SLOT_KEEP=1
+ds4: the host waits for the card blocking (DS4_SYNC_BLOCKING=0: spinning)
+ds4: tensor parallel 2 -> 1: the experts' 256-value blocks split n_ff 2304 no other way (each GPU its own layers)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: DS4_STREAM=0, nothing streams)
+ds4: DSpark not loaded: the routed experts (66 GB) are far more than the GPU holds (16 GB), where its verify rounds read 3.3x a token's bytes and gain nothing (--dspark on loads it anyway)
+ds4: experts per word: 5 (faster mode; full quality: --experts 6)
+ds4: the experts VRAM leaves over (~56.8 GB) are read in place from the model's files (--mmap-experts off copies them into RAM) (58.9 GB of RAM free to keep them: the most-routed 0.0 GB read ahead; prompts in chunks of 16384)
+ds4: lane-v23 DS4_RING_LEND=1: CUDA0's prompt staging ring (900 MB, 92 slots) lies in the experts' lent tail (4.83 GB, 14 slots a layer): VRAM experts between prompts
+ds4: CPU lane: 2 low-power E-cores (no L3) left out of its pools (DS4_LANE_LPE=1: in)
+[one-huge] STATE huge{owner=ds4.stage,need=450,got=450,kind=FULL,mode=allow4k,why=all blocks obtained}
+ds4: expert cache: 1 copy threads, at most 8 swaps under way, heat x0.90 every 256 tokens, a swap at 1.25 x the coldest + 1.00 (DS4_CACHE_THREADS / _INFLIGHT / _DECAY / _DECAY_EVERY / _MARGIN / _BONUS)
+ds4: CPU lane: lane-v26 rows (DS4_ROWS26) of type 29 checked against ggml-cpu's dot (K / KG: largest difference 2.2e-07 of the largest value)
+ds4: CPU lane: lane-v47 kernels (DS4_LANE_KERN2=2): IQ1_M's P-core twin is KGD (the group's delta in the gather index, a 32 KB table) instead of KG2; every other twin as DS4_LANE_KERN2=1
+ds4: CPU lane: lane-v47 kernels (DS4_LANE_KERN2) of type 29 (KGD / K2X) checked against the current rows: the same bits
+ds4: CPU lane: cores, 14 threads (measured, 4 experts of one token a call: cores 0.95 ms, pcores 1.31 ms)
+ds4: lever 1 (DS4_PREP_OVERLAP=1): the CPU lane's x and h quantization as rounds on its pools (a block of 256 values a job); cancel_stale's walk over the RAM store's slots left out while the store has started no guess (none unless DS4_AHEAD is set)
+ds4: lever 1 (DS4_PREP_OVERLAP): activation type 15, 5120 values (5840 bytes): quantized on the CPU lane's pools in blocks of 256, the block check passed (the same bytes as one call)
+ds4: lever 1 (DS4_PREP_OVERLAP): activation type 15, 2304 values (2628 bytes): quantized on the CPU lane's pools in blocks of 256, the block check passed (the same bytes as one call)
+ds4: fix/ring-calib: CUDA0's prompt ring lies in the experts' lent tail (DS4_RING_LEND=1): the DMA into it is not timed at load (no lend covers it there; pm.dma unmeasured, DS4_PICK=adaptive takes the flow)
+ds4: CPU lane: lane-v47 kernels (DS4_LANE_KERN2) of type 16 (S4A / S4X) checked against the current rows: the same bits
+ds4: CPU lane: lane-v27 S4 rows (IQ2_XXS) checked against ggml-cpu's dot: the same bits
+ds4: lane-v27 (DS4_ROWS27=1): the RAM store's IQ2_XXS matrices as S4 on
+ds4: lane-v32 (DS4_STORE_SUMS): every copy out of the RAM store (C1 cache swaps, C2 / C3 prompt copies) checked against the slot's checksum, the file read instead on a mismatch: OFF (DS4_STORE_SUMS=0: lane-v31's copies)
+ds4: RAM store: up to 5353 slots of 10.3 MB (55.0 GB), policy 0, 8 reader threads, unbuffered reads
+ds4: RAM store: 5353 of the profile's hottest experts read in (41.6 GB) in 12.1 s
+ds4: trace/t1 (DS4_TRACE_T=1): G1 token ids in the step log (version 2); one clock pair in every stream header: mono 2113714089582447 ns, wall 1797325240703174191 ns (+-178 ns)
+ds4: prompt path: the chunked pass from 96 tokens, windows of 16 below
+[one-core] STATE {"v":1,"tp":"STATE","n":58,"bad":0,"dropped":0,"g":{"alias":{"rows":"228","rows_skipped_other_binary":"90","kind_rows_not_applied":"5","one_rows":"134","one_rows_skipped_other_binary":"48","writes":"12","STRATA_ONE_LANE_OVERLAP":"DS4_PREP_OVERLAP","STRATA_ONE_LANE_KERN":"DS4_LANE_KERN2","STRATA_ONE_ATTN_SPLIT":"DS4_ATTN_SPLIT","STRATA_ONE_LEND":"DS4_RING_LEND","STRATA_ONE_STORE_GB":"DS4_STORE_GB","STRATA_ONE_STORE_SUMS":"DS4_STORE_SUMS","DS4_STAGE_THP":"STRATA_ONE_HUGE","STRATA_ONE_PFX_SLOT_GB":"STRATA_DS4_SLOT_GB","STRATA_ONE_PFX_SLOT_DIR":"STRATA_DS4_SLOT_DIR","STRATA_ONE_IO_PCORES":"DS4_IO_PCORES","STRATA_ONE_DIRECT_DMA":"DS4_DIRECT_DMA","STRATA_ONE_LANE_PROF":"DS4_PROF"},"drafter":{"via":"one","active":"1"},"sched":{"via":"one","policy":"parent","src":"switch"},"drafter_rt":{"read_before_hub":"0","ctx_on":"1","ctx_cap":"4","ctx_min":"3","dspark":"auto","dspark_by_one":"0"},"kv":{"via":"one","kv_dev":"131073","kv_host":"0"},"huge.ds4.stage":{"via":"one","need":"450","got":"450","kind":"FULL","mode":"allow4k"},"trace":{"via":"one","level":"2","ring":"65536","records":"0","lost":"0","req":"0"},"reserve":{"via":"one","calls":"3","reserve_mib":"200","room_mib":"9025","src":"user","s":"1","ctx":"0"},"lend":{"via":"one","plan_calls":"1","plan_fits":"1","grants":"0","refused":"0","returns":"0","reader_refused":"0","lent_bytes":"0"}}}
+ds4: CUDA0 layers [0, 39] + head: weights 5.70 GB, experts 9.46 GB (1059 of 7680 in VRAM), caches 0.12 GB, 164 MiB free
+ds4: placement hash 8507ed88b844fd5c
+ds4: 6621 routed experts on the CPU lane (57.1 GB, in place in the model's files), 14 threads
+ds4: lane-v31 DS4_CTXDRAFT_LOG=/data/apps/one-engine/kitab-r3/res/kitab-u5a-c-1/run-1A/steps.csv: one line a decode step (flushed a request)
+ds4: lane-v31 DS4_CTXDRAFT=1: context drafts, at most 4 a round, a match of 3+ tokens, the window by DraftPolicy (DS4_CTXDRAFT_POLICY=1), the longest match (DS4_CTXDRAFT_MAX 4 asked, verify windows of up to 5 rows take the decode step's kernels; DS4_CTXDRAFT_MIN 3; verify only on a match)
+ds4: lane-v35 (DS4_CTXDRAFT_STOPS): a context draft is never a token a client may end an answer at, and none is made right after one: 1283 control tokens of the pack's 129280 (tokenizer/token_type.json), 0 from DS4_CTXDRAFT_STOP; a token the client stops at is learned
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+ds4 slots: folder /data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411: 0 conversation(s) kept from earlier runs (0.00 GB)
+[one-pfx] {"v":1,"tp":"ON","engine":"ds4","src":"STRATA_ONE_PFX"}
+[one-pfx] {"v":1,"tp":"COMMON","engine":"ds4","n":1,"np":31,"floor":0,"tail":0,"idx":-1,"len":0}
+[one-pfx] {"v":1,"tp":"FIND","engine":"ds4","n":0,"np":31,"floor":0,"tail":1,"idx":-1,"len":0}
+ds4: CPU lane: lane-v26 rows (DS4_ROWS26) of type 17 checked against ggml-cpu's dot (K / KG: largest difference 0 of the largest value)
+ds4: CPU lane: lane-v47 kernels (DS4_LANE_KERN2) of type 17 (GS2 / R1X) checked against the current rows: the same bits
+ds4: lane-v28 DS4_CARD28A=1: the decode step's router as one launch, hc mix + split beside the pre-norm (the same arithmetic)
+ds4: lane-v5 Q5_K GEMV: on (4 rows a warp, 16-byte loads; DS4_MV2=0: the old kernel)
+ds4: M1 DS4_DOWN_EARLY=1: a decode step's card experts' down before the wait for the CPU lane, the sum after it (the same launches)
+ds4: M1 early down: 1 calls
+ds4: lane-v14 the card waits for the CPU lane: value - the stream waits on the word (cuStreamWaitValue32) (DS4_GPU_WAIT=kernel|value|host)
+[one-core] STATE {"v":1,"tp":"STATE","n":64,"bad":0,"dropped":0,"g":{"alias":{"rows":"228","rows_skipped_other_binary":"90","kind_rows_not_applied":"5","one_rows":"134","one_rows_skipped_other_binary":"48","writes":"12","STRATA_ONE_LANE_OVERLAP":"DS4_PREP_OVERLAP","STRATA_ONE_LANE_KERN":"DS4_LANE_KERN2","STRATA_ONE_ATTN_SPLIT":"DS4_ATTN_SPLIT","STRATA_ONE_LEND":"DS4_RING_LEND","STRATA_ONE_STORE_GB":"DS4_STORE_GB","STRATA_ONE_STORE_SUMS":"DS4_STORE_SUMS","DS4_STAGE_THP":"STRATA_ONE_HUGE","STRATA_ONE_PFX_SLOT_GB":"STRATA_DS4_SLOT_GB","STRATA_ONE_PFX_SLOT_DIR":"STRATA_DS4_SLOT_DIR","STRATA_ONE_IO_PCORES":"DS4_IO_PCORES","STRATA_ONE_DIRECT_DMA":"DS4_DIRECT_DMA","STRATA_ONE_LANE_PROF":"DS4_PROF"},"drafter":{"via":"one","active":"1"},"sched":{"via":"one","policy":"parent","src":"switch"},"drafter_rt":{"read_before_hub":"0","ctx_on":"1","ctx_cap":"4","ctx_min":"3","dspark":"auto","dspark_by_one":"0"},"kv":{"via":"one","kv_dev":"131073","kv_host":"0","engine":"ds4","fmt":"0","first":"1","min_ctx":"16385","kv_layers":"4","bytes_pos":"920"},"huge.ds4.stage":{"via":"one","need":"450","got":"450","kind":"FULL","mode":"allow4k"},"trace":{"via":"one","level":"2","ring":"65536","records":"40","lost":"0","req":"0"},"reserve":{"via":"one","calls":"3","reserve_mib":"200","room_mib":"9025","src":"user","s":"1","ctx":"0"},"lend":{"via":"one","plan_calls":"1","plan_fits":"1","grants":"0","refused":"0","returns":"0","reader_refused":"0","lent_bytes":"0"}}}
+maya ds4 serve: prompt 31 tokens = 0 reused + 31 read in 1077 ms (28.8 tok/s), 1 generated in 1 ms (711.34 tok/s); CPU lane 62.7% of the experts
+maya ds4 serve: context drafts (lane-v31): 0 rounds verified, 0 plain steps (0 lookups, 0 matched, 0 declined by the policy; mean match 0.0 tokens); 0 of 0 offered drafts kept, 0.00 tokens a verified round; verify 0.00 ms a round, plain step 0.00 ms; index 0.0 ms; probes 0
+[one-pfx] {"v":1,"tp":"COMMON","engine":"ds4","n":1,"np":12341,"floor":0,"tail":0,"idx":-1,"len":8}
+[one-pfx] {"v":1,"tp":"FIND","engine":"ds4","n":0,"np":12341,"floor":0,"tail":1,"idx":-1,"len":0}
+ds4: lever/read-fix B (DS4_EG_LAYER=1): each Engram layer's rows (2 layers) waited for just before that layer, the chunk's first layers running meanwhile
+ds4 prompt GPU time, 12341 tokens: attention 252 ms, routing + shared expert 533 ms, experts 7436 ms (with the waits for streamed ones), between layers 1321 ms
+ds4 prof  between layers                        1321.5 ms   6.1%
+ds4 prof  attn rest (q_b, wo_a/b, hc_post)       252.3 ms   1.2%
+ds4 prof  shared expert                          533.1 ms   2.5%
+ds4 prof  experts (incl waits)                  7435.6 ms  34.3%
+ds4 prof  engram                                 243.9 ms   1.1%
+ds4 prof  attn mHC (mix/split/norm)              383.5 ms   1.8%
+ds4 prof  attn projections                       146.8 ms   0.7%
+ds4 prof  compressor + indexer                   489.4 ms   2.3%
+ds4 prof  q_b + rope                            3476.3 ms  16.0%
+ds4 prof  sparse attention                      6346.4 ms  29.3%
+ds4 prof  ffn mHC + router + sort               1037.2 ms   4.8%
+ds4 prof  expert kernels type IQ2_XXS  gate+up    1465.4 ms  calls   179  experts   3170 (462.3 us each, 17.7 a call)  rows/expert  267.2  ~ 27.3 TFLOPS
+ds4 prof  expert kernels type IQ2_XXS  down        443.6 ms  calls    86  experts   1492 (297.3 us each, 17.3 a call)  rows/expert  285.8  ~ 22.7 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   gate+up     602.5 ms  calls    71  experts   1327 (454.1 us each, 18.7 a call)  rows/expert  262.1  ~ 27.2 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   down        180.3 ms  calls    39  experts    745 (242.0 us each, 19.1 a call)  rows/expert  241.0  ~ 23.5 TFLOPS
+ds4 prof  expert kernels type IQ1_M    gate+up    1893.4 ms  calls   172  experts   3037 (623.5 us each, 17.7 a call)  rows/expert  308.5  ~ 23.3 TFLOPS
+ds4 prof  expert kernels type IQ1_M    down       1741.0 ms  calls   297  experts   5297 (328.7 us each, 17.8 a call)  rows/expert  288.1  ~ 20.7 TFLOPS
+ds4 prof  expert kernels total 6326.3 ms
+ds4 prompt stream, CUDA0: 12341 tokens in 22787 ms; 6876 experts streamed: 1524 from the files (13.2 GB, 0.58 GB/s: 13.2 GB from the disk unbuffered, 0.0 GB through the page cache), 5352 from RAM (41.6 GB); 6633 likely ones queued early, 78 of them unpicked; the compute waited 693 ms for reads
+ds4: kept a 6032-token shared start (0.01 GB in RAM in 0.01 s); 1 kept, 0.01 GB
+ds4: lane-v37 (DS4_CTXDRAFT_PROBE): a match length the policy declined that many times in a row is tried again with one draft
+ds4: lane-v37 probe every 8 declined lookups of a match length
+[one-lane] PROF {"engine":"ds4","via":"one","calls":1000,"entries_call":3.87,"picks_call":5.74,"prep_ms":0.011,"gu_ms":0.841,"hquant_ms":0.007,"down_ms":0.442,"wait_ms":1.291}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":2000,"entries_call":3.47,"picks_call":4.57,"prep_ms":0.012,"gu_ms":0.664,"hquant_ms":0.007,"down_ms":0.347,"wait_ms":1.017}
+ds4: M1 early down: 2000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":3000,"entries_call":3.09,"picks_call":3.84,"prep_ms":0.011,"gu_ms":0.557,"hquant_ms":0.007,"down_ms":0.290,"wait_ms":0.854}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":4000,"entries_call":2.90,"picks_call":3.47,"prep_ms":0.011,"gu_ms":0.502,"hquant_ms":0.007,"down_ms":0.261,"wait_ms":0.769}
+[one-core] STATE {"v":1,"tp":"STATE","n":65,"bad":0,"dropped":0,"g":{"alias":{"rows":"228","rows_skipped_other_binary":"90","kind_rows_not_applied":"5","one_rows":"134","one_rows_skipped_other_binary":"48","writes":"12","STRATA_ONE_LANE_OVERLAP":"DS4_PREP_OVERLAP","STRATA_ONE_LANE_KERN":"DS4_LANE_KERN2","STRATA_ONE_ATTN_SPLIT":"DS4_ATTN_SPLIT","STRATA_ONE_LEND":"DS4_RING_LEND","STRATA_ONE_STORE_GB":"DS4_STORE_GB","STRATA_ONE_STORE_SUMS":"DS4_STORE_SUMS","DS4_STAGE_THP":"STRATA_ONE_HUGE","STRATA_ONE_PFX_SLOT_GB":"STRATA_DS4_SLOT_GB","STRATA_ONE_PFX_SLOT_DIR":"STRATA_DS4_SLOT_DIR","STRATA_ONE_IO_PCORES":"DS4_IO_PCORES","STRATA_ONE_DIRECT_DMA":"DS4_DIRECT_DMA","STRATA_ONE_LANE_PROF":"DS4_PROF"},"drafter":{"via":"one","active":"1","port_lookup":"suffix"},"sched":{"via":"one","policy":"parent","src":"switch"},"drafter_rt":{"read_before_hub":"0","ctx_on":"1","ctx_cap":"4","ctx_min":"3","dspark":"auto","dspark_by_one":"0"},"kv":{"via":"one","kv_dev":"131073","kv_host":"0","engine":"ds4","fmt":"0","first":"1","min_ctx":"16385","kv_layers":"4","bytes_pos":"920"},"huge.ds4.stage":{"via":"one","need":"450","got":"450","kind":"FULL","mode":"allow4k"},"trace":{"via":"one","level":"2","ring":"65536","records":"4281","lost":"0","req":"0"},"reserve":{"via":"one","calls":"3","reserve_mib":"200","room_mib":"9025","src":"user","s":"1","ctx":"0"},"lend":{"via":"one","plan_calls":"1","plan_fits":"1","grants":"0","refused":"0","returns":"0","reader_refused":"0","lent_bytes":"0"}}}
+maya ds4 serve: prompt 12341 tokens = 0 reused + 12341 read in 23621 ms (522.5 tok/s), 122 generated in 5022 ms (24.29 tok/s); CPU lane 0.7% of the experts
+maya ds4 serve: per word (DS4_PROF, 92 words): GPU 38.89 ms - between layers 0.12, attention 12.03, routing + shared expert 4.54, experts gate/up 1.87, waiting for the CPU lane 19.66, down + post 0.67 | CPU lane 22.90 ms (81.60 experts) | host: layers 13.65 ms, head wait 23.22 ms
+maya ds4 serve: store a word (DS4_PROF): 97.7% of the CPU lane's experts in RAM (77.13 hits, 1.79 misses), read 15.6 MB (demand and guesses), the CPU lane waited 4.18 ms for them | expert cache 0.83 swaps a word
+maya ds4 serve: drafts 15 of 28 kept; per position (kept / reached): 1: 11/14 79% 2: 2/6 33% 3: 1/1 100% 4: 1/1 100%
+maya ds4 serve: context drafts (lane-v31): 14 rounds verified, 92 plain steps (106 lookups, 14 matched, 15 declined by the policy; mean match 4.4 tokens); 15 of 28 offered drafts kept, 2.07 tokens a verified round; verify 89.78 ms a round, plain step 40.69 ms; index 12.3 ms; probes 2
+[one-pfx] {"v":1,"tp":"COMMON","engine":"ds4","n":1,"np":9100,"floor":0,"tail":0,"idx":-1,"len":8}
+ds4 slots: saved a 12462-token conversation (0.03 GB in RAM in 0.0 s); 1 in RAM, 0 in /data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411
+[one-pfx] {"v":1,"tp":"FIND","engine":"ds4","n":1,"np":9100,"floor":0,"tail":1,"idx":-1,"len":0}
+ds4 prompt GPU time, 9100 tokens: attention 238 ms, routing + shared expert 466 ms, experts 6468 ms (with the waits for streamed ones), between layers 9 ms
+ds4 prof  between layers                           9.3 ms   0.1%
+ds4 prof  attn rest (q_b, wo_a/b, hc_post)       238.4 ms   1.4%
+ds4 prof  shared expert                          465.9 ms   2.7%
+ds4 prof  experts (incl waits)                  6468.1 ms  37.0%
+ds4 prof  engram                                 186.3 ms   1.1%
+ds4 prof  attn mHC (mix/split/norm)              299.8 ms   1.7%
+ds4 prof  attn projections                       120.6 ms   0.7%
+ds4 prof  compressor + indexer                   331.6 ms   1.9%
+ds4 prof  q_b + rope                            3005.8 ms  17.2%
+ds4 prof  sparse attention                      5442.0 ms  31.2%
+ds4 prof  ffn mHC + router + sort                894.8 ms   5.1%
+ds4 prof  expert kernels type IQ2_XXS  gate+up    1356.2 ms  calls   191  experts   3183 (426.1 us each, 16.7 a call)  rows/expert  243.0  ~ 26.9 TFLOPS
+ds4 prof  expert kernels type IQ2_XXS  down        378.0 ms  calls    95  experts   1490 (253.7 us each, 15.7 a call)  rows/expert  244.3  ~ 22.7 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   gate+up     550.1 ms  calls    78  experts   1334 (412.3 us each, 17.1 a call)  rows/expert  238.8  ~ 27.3 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   down        184.1 ms  calls    44  experts    749 (245.9 us each, 17.0 a call)  rows/expert  243.0  ~ 23.3 TFLOPS
+ds4 prof  expert kernels type IQ1_M    gate+up    1514.0 ms  calls   177  experts   3035 (498.8 us each, 17.1 a call)  rows/expert  239.9  ~ 22.7 TFLOPS
+ds4 prof  expert kernels type IQ1_M    down       1489.6 ms  calls   307  experts   5313 (280.4 us each, 17.3 a call)  rows/expert  239.8  ~ 20.2 TFLOPS
+ds4 prof  expert kernels total 5472.0 ms
+ds4 prompt stream, CUDA0: 9100 tokens in 18391 ms; 6808 experts streamed: 1561 from the files (13.5 GB, 0.74 GB/s: 13.5 GB from the disk unbuffered, 0.0 GB through the page cache), 5247 from RAM (40.7 GB); 6633 likely ones queued early, 68 of them unpicked; the compute waited 442 ms for reads
+ds4: kept a 1441-token shared start (0.01 GB in RAM in 0.00 s); 2 kept, 0.02 GB
+ds4: M1 early down: 4000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":5000,"entries_call":2.82,"picks_call":3.29,"prep_ms":0.011,"gu_ms":0.475,"hquant_ms":0.007,"down_ms":0.247,"wait_ms":0.729}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":6000,"entries_call":2.78,"picks_call":3.18,"prep_ms":0.011,"gu_ms":0.459,"hquant_ms":0.007,"down_ms":0.238,"wait_ms":0.703}
+ds4: M1 early down: 6000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":7000,"entries_call":2.76,"picks_call":3.11,"prep_ms":0.011,"gu_ms":0.449,"hquant_ms":0.007,"down_ms":0.233,"wait_ms":0.688}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":8000,"entries_call":2.75,"picks_call":3.06,"prep_ms":0.011,"gu_ms":0.441,"hquant_ms":0.007,"down_ms":0.228,"wait_ms":0.675}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":9000,"entries_call":2.72,"picks_call":3.00,"prep_ms":0.011,"gu_ms":0.432,"hquant_ms":0.006,"down_ms":0.224,"wait_ms":0.662}
+ds4: M1 early down: 8000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":10000,"entries_call":2.68,"picks_call":2.94,"prep_ms":0.011,"gu_ms":0.423,"hquant_ms":0.006,"down_ms":0.219,"wait_ms":0.649}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":11000,"entries_call":2.67,"picks_call":2.90,"prep_ms":0.011,"gu_ms":0.418,"hquant_ms":0.007,"down_ms":0.216,"wait_ms":0.640}
+ds4: M1 early down: 10000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":12000,"entries_call":2.65,"picks_call":2.86,"prep_ms":0.011,"gu_ms":0.412,"hquant_ms":0.006,"down_ms":0.213,"wait_ms":0.631}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":13000,"entries_call":2.63,"picks_call":2.83,"prep_ms":0.011,"gu_ms":0.407,"hquant_ms":0.006,"down_ms":0.211,"wait_ms":0.624}
+ds4: M1 early down: 12000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":14000,"entries_call":2.63,"picks_call":2.82,"prep_ms":0.011,"gu_ms":0.406,"hquant_ms":0.006,"down_ms":0.210,"wait_ms":0.622}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":15000,"entries_call":2.62,"picks_call":2.80,"prep_ms":0.011,"gu_ms":0.402,"hquant_ms":0.006,"down_ms":0.208,"wait_ms":0.616}
+ds4: M1 early down: 14000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":16000,"entries_call":2.61,"picks_call":2.77,"prep_ms":0.011,"gu_ms":0.398,"hquant_ms":0.006,"down_ms":0.206,"wait_ms":0.611}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":17000,"entries_call":2.62,"picks_call":2.78,"prep_ms":0.011,"gu_ms":0.399,"hquant_ms":0.006,"down_ms":0.206,"wait_ms":0.611}
+ds4: M1 early down: 16000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":18000,"entries_call":2.62,"picks_call":2.77,"prep_ms":0.010,"gu_ms":0.397,"hquant_ms":0.006,"down_ms":0.205,"wait_ms":0.609}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":19000,"entries_call":2.62,"picks_call":2.76,"prep_ms":0.010,"gu_ms":0.396,"hquant_ms":0.006,"down_ms":0.205,"wait_ms":0.607}
+ds4: M1 early down: 18000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":20000,"entries_call":2.62,"picks_call":2.76,"prep_ms":0.010,"gu_ms":0.395,"hquant_ms":0.006,"down_ms":0.205,"wait_ms":0.606}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":21000,"entries_call":2.70,"picks_call":2.87,"prep_ms":0.011,"gu_ms":0.410,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.629}
+ds4: M1 early down: 20000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":22000,"entries_call":2.70,"picks_call":2.85,"prep_ms":0.011,"gu_ms":0.408,"hquant_ms":0.007,"down_ms":0.211,"wait_ms":0.626}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":23000,"entries_call":2.72,"picks_call":2.88,"prep_ms":0.011,"gu_ms":0.412,"hquant_ms":0.007,"down_ms":0.213,"wait_ms":0.632}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":24000,"entries_call":2.71,"picks_call":2.87,"prep_ms":0.011,"gu_ms":0.411,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.630}
+ds4: M1 early down: 22000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":25000,"entries_call":2.69,"picks_call":2.85,"prep_ms":0.011,"gu_ms":0.407,"hquant_ms":0.007,"down_ms":0.211,"wait_ms":0.624}
+[one-core] STATE {"v":1,"tp":"STATE","n":65,"bad":0,"dropped":0,"g":{"alias":{"rows":"228","rows_skipped_other_binary":"90","kind_rows_not_applied":"5","one_rows":"134","one_rows_skipped_other_binary":"48","writes":"12","STRATA_ONE_LANE_OVERLAP":"DS4_PREP_OVERLAP","STRATA_ONE_LANE_KERN":"DS4_LANE_KERN2","STRATA_ONE_ATTN_SPLIT":"DS4_ATTN_SPLIT","STRATA_ONE_LEND":"DS4_RING_LEND","STRATA_ONE_STORE_GB":"DS4_STORE_GB","STRATA_ONE_STORE_SUMS":"DS4_STORE_SUMS","DS4_STAGE_THP":"STRATA_ONE_HUGE","STRATA_ONE_PFX_SLOT_GB":"STRATA_DS4_SLOT_GB","STRATA_ONE_PFX_SLOT_DIR":"STRATA_DS4_SLOT_DIR","STRATA_ONE_IO_PCORES":"DS4_IO_PCORES","STRATA_ONE_DIRECT_DMA":"DS4_DIRECT_DMA","STRATA_ONE_LANE_PROF":"DS4_PROF"},"drafter":{"via":"one","active":"1","port_lookup":"suffix"},"sched":{"via":"one","policy":"parent","src":"switch"},"drafter_rt":{"read_before_hub":"0","ctx_on":"1","ctx_cap":"4","ctx_min":"3","dspark":"auto","dspark_by_one":"0"},"kv":{"via":"one","kv_dev":"131073","kv_host":"0","engine":"ds4","fmt":"0","first":"1","min_ctx":"16385","kv_layers":"4","bytes_pos":"920"},"huge.ds4.stage":{"via":"one","need":"450","got":"450","kind":"FULL","mode":"allow4k"},"trace":{"via":"one","level":"2","ring":"65536","records":"26242","lost":"0","req":"0"},"reserve":{"via":"one","calls":"3","reserve_mib":"200","room_mib":"9025","src":"user","s":"1","ctx":"0"},"lend":{"via":"one","plan_calls":"1","plan_fits":"1","grants":"0","refused":"0","returns":"0","reader_refused":"0","lent_bytes":"0"}}}
+maya ds4 serve: prompt 9100 tokens = 0 reused + 9100 read in 18603 ms (489.2 tok/s), 607 generated in 25311 ms (23.98 tok/s); CPU lane 1.8% of the experts
+maya ds4 serve: per word (DS4_PROF, 499 words): GPU 40.88 ms - between layers 0.10, attention 11.60, routing + shared expert 4.42, experts gate/up 1.66, waiting for the CPU lane 22.48, down + post 0.62 | CPU lane 24.75 ms (91.96 experts) | host: layers 14.36 ms, head wait 24.80 ms
+maya ds4 serve: store a word (DS4_PROF): 98.4% of the CPU lane's experts in RAM (88.11 hits, 1.47 misses), read 12.8 MB (demand and guesses), the CPU lane waited 3.79 ms for them | expert cache 0.01 swaps a word
+maya ds4 serve: drafts 57 of 89 kept; per position (kept / reached): 1: 29/50 58% 2: 10/12 83% 3: 9/9 100% 4: 9/9 100%
+maya ds4 serve: context drafts (lane-v31): 50 rounds verified, 499 plain steps (549 lookups, 50 matched, 107 declined by the policy; mean match 9.6 tokens); 57 of 89 offered drafts kept, 2.14 tokens a verified round; verify 79.38 ms a round, plain step 42.68 ms; index 4.9 ms; probes 12
+[one-pfx] {"v":1,"tp":"COMMON","engine":"ds4","n":1,"np":11388,"floor":0,"tail":0,"idx":-1,"len":9100}
+ds4 slots: saved a 9706-token conversation (0.03 GB in RAM in 0.0 s); 2 in RAM, 0 in /data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411
+[one-pfx] {"v":1,"tp":"FIND","engine":"ds4","n":2,"np":11388,"floor":9100,"tail":1,"idx":-1,"len":0}
+ds4 prompt GPU time, 2288 tokens: attention 97 ms, routing + shared expert 126 ms, experts 3777 ms (with the waits for streamed ones), between layers 163 ms
+ds4 prof  between layers                         163.5 ms   2.4%
+ds4 prof  attn rest (q_b, wo_a/b, hc_post)        96.7 ms   1.4%
+ds4 prof  shared expert                          125.6 ms   1.9%
+ds4 prof  experts (incl waits)                  3776.5 ms  55.7%
+ds4 prof  engram                                  44.2 ms   0.7%
+ds4 prof  attn mHC (mix/split/norm)               70.5 ms   1.0%
+ds4 prof  attn projections                        33.4 ms   0.5%
+ds4 prof  compressor + indexer                   135.7 ms   2.0%
+ds4 prof  q_b + rope                             701.9 ms  10.3%
+ds4 prof  sparse attention                      1408.8 ms  20.8%
+ds4 prof  ffn mHC + router + sort                226.1 ms   3.3%
+ds4 prof  expert kernels type IQ2_XXS  gate+up     437.0 ms  calls   191  experts   3001 (145.6 us each, 15.7 a call)  rows/expert   64.8  ~ 21.0 TFLOPS
+ds4 prof  expert kernels type IQ2_XXS  down        121.4 ms  calls    91  experts   1404 (86.5 us each, 15.4 a call)  rows/expert   65.2  ~ 17.8 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   gate+up     187.7 ms  calls    81  experts   1297 (144.7 us each, 16.0 a call)  rows/expert   61.7  ~ 20.1 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   down         59.9 ms  calls    45  experts    710 (84.4 us each, 15.8 a call)  rows/expert   64.5  ~ 18.0 TFLOPS
+ds4 prof  expert kernels type IQ1_M    gate+up     488.5 ms  calls   179  experts   2939 (166.2 us each, 16.4 a call)  rows/expert   62.3  ~ 17.7 TFLOPS
+ds4 prof  expert kernels type IQ1_M    down        478.7 ms  calls   315  experts   5123 (93.5 us each, 16.3 a call)  rows/expert   62.5  ~ 15.8 TFLOPS
+ds4 prof  expert kernels total 1773.2 ms
+ds4 prompt stream, CUDA0: 2288 tokens in 7196 ms; 6310 experts streamed: 1181 from the files (10.1 GB, 1.41 GB/s: 10.1 GB from the disk unbuffered, 0.0 GB through the page cache), 5129 from RAM (39.8 GB); 6083 likely ones queued early, 313 of them unpicked; the compute waited 596 ms for reads
+[one-lane] PROF {"engine":"ds4","via":"one","calls":26000,"entries_call":2.68,"picks_call":2.83,"prep_ms":0.011,"gu_ms":0.406,"hquant_ms":0.007,"down_ms":0.210,"wait_ms":0.622}
+ds4: M1 early down: 24000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":27000,"entries_call":2.70,"picks_call":2.85,"prep_ms":0.011,"gu_ms":0.408,"hquant_ms":0.007,"down_ms":0.211,"wait_ms":0.626}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":28000,"entries_call":2.80,"picks_call":2.99,"prep_ms":0.011,"gu_ms":0.427,"hquant_ms":0.007,"down_ms":0.221,"wait_ms":0.655}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":29000,"entries_call":2.80,"picks_call":2.99,"prep_ms":0.011,"gu_ms":0.427,"hquant_ms":0.007,"down_ms":0.221,"wait_ms":0.654}
+ds4: M1 early down: 26000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":30000,"entries_call":2.80,"picks_call":2.97,"prep_ms":0.011,"gu_ms":0.425,"hquant_ms":0.007,"down_ms":0.220,"wait_ms":0.651}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":31000,"entries_call":2.78,"picks_call":2.96,"prep_ms":0.011,"gu_ms":0.422,"hquant_ms":0.007,"down_ms":0.218,"wait_ms":0.647}
+ds4: M1 early down: 28000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":32000,"entries_call":2.81,"picks_call":2.99,"prep_ms":0.011,"gu_ms":0.427,"hquant_ms":0.007,"down_ms":0.221,"wait_ms":0.654}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":33000,"entries_call":2.86,"picks_call":3.05,"prep_ms":0.011,"gu_ms":0.435,"hquant_ms":0.007,"down_ms":0.225,"wait_ms":0.667}
+ds4: M1 early down: 30000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":34000,"entries_call":2.85,"picks_call":3.04,"prep_ms":0.011,"gu_ms":0.433,"hquant_ms":0.007,"down_ms":0.224,"wait_ms":0.663}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":35000,"entries_call":2.84,"picks_call":3.02,"prep_ms":0.011,"gu_ms":0.431,"hquant_ms":0.007,"down_ms":0.223,"wait_ms":0.661}
+ds4: M1 early down: 32000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":36000,"entries_call":2.83,"picks_call":3.01,"prep_ms":0.011,"gu_ms":0.429,"hquant_ms":0.007,"down_ms":0.222,"wait_ms":0.657}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":37000,"entries_call":2.82,"picks_call":2.99,"prep_ms":0.011,"gu_ms":0.427,"hquant_ms":0.007,"down_ms":0.221,"wait_ms":0.655}
+ds4: M1 early down: 34000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":38000,"entries_call":2.81,"picks_call":2.98,"prep_ms":0.011,"gu_ms":0.425,"hquant_ms":0.007,"down_ms":0.220,"wait_ms":0.652}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":39000,"entries_call":2.80,"picks_call":2.97,"prep_ms":0.011,"gu_ms":0.424,"hquant_ms":0.007,"down_ms":0.219,"wait_ms":0.649}
+ds4: M1 early down: 36000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":40000,"entries_call":2.80,"picks_call":2.96,"prep_ms":0.011,"gu_ms":0.423,"hquant_ms":0.007,"down_ms":0.218,"wait_ms":0.648}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":41000,"entries_call":2.80,"picks_call":2.96,"prep_ms":0.011,"gu_ms":0.422,"hquant_ms":0.007,"down_ms":0.218,"wait_ms":0.646}
+ds4: M1 early down: 38000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":42000,"entries_call":2.79,"picks_call":2.94,"prep_ms":0.011,"gu_ms":0.420,"hquant_ms":0.007,"down_ms":0.217,"wait_ms":0.643}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":43000,"entries_call":2.79,"picks_call":2.94,"prep_ms":0.011,"gu_ms":0.420,"hquant_ms":0.007,"down_ms":0.217,"wait_ms":0.643}
+ds4: M1 early down: 40000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":44000,"entries_call":2.78,"picks_call":2.93,"prep_ms":0.010,"gu_ms":0.418,"hquant_ms":0.007,"down_ms":0.216,"wait_ms":0.641}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":45000,"entries_call":2.77,"picks_call":2.92,"prep_ms":0.010,"gu_ms":0.417,"hquant_ms":0.007,"down_ms":0.215,"wait_ms":0.639}
+ds4: M1 early down: 42000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":46000,"entries_call":2.77,"picks_call":2.91,"prep_ms":0.010,"gu_ms":0.416,"hquant_ms":0.007,"down_ms":0.215,"wait_ms":0.637}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":47000,"entries_call":2.77,"picks_call":2.91,"prep_ms":0.010,"gu_ms":0.416,"hquant_ms":0.007,"down_ms":0.215,"wait_ms":0.637}
+ds4: M1 early down: 44000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":48000,"entries_call":2.76,"picks_call":2.91,"prep_ms":0.010,"gu_ms":0.415,"hquant_ms":0.007,"down_ms":0.214,"wait_ms":0.636}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":49000,"entries_call":2.76,"picks_call":2.90,"prep_ms":0.010,"gu_ms":0.414,"hquant_ms":0.007,"down_ms":0.213,"wait_ms":0.634}
+ds4: M1 early down: 46000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":50000,"entries_call":2.75,"picks_call":2.89,"prep_ms":0.010,"gu_ms":0.412,"hquant_ms":0.007,"down_ms":0.213,"wait_ms":0.632}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":51000,"entries_call":2.75,"picks_call":2.89,"prep_ms":0.010,"gu_ms":0.412,"hquant_ms":0.007,"down_ms":0.213,"wait_ms":0.632}
+ds4: M1 early down: 48000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":52000,"entries_call":2.75,"picks_call":2.89,"prep_ms":0.010,"gu_ms":0.412,"hquant_ms":0.007,"down_ms":0.213,"wait_ms":0.631}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":53000,"entries_call":2.74,"picks_call":2.88,"prep_ms":0.010,"gu_ms":0.411,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.630}
+ds4: M1 early down: 50000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":54000,"entries_call":2.75,"picks_call":2.88,"prep_ms":0.010,"gu_ms":0.411,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.630}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":55000,"entries_call":2.75,"picks_call":2.88,"prep_ms":0.010,"gu_ms":0.411,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.630}
+ds4: M1 early down: 52000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":56000,"entries_call":2.75,"picks_call":2.88,"prep_ms":0.010,"gu_ms":0.411,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.629}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":57000,"entries_call":2.75,"picks_call":2.88,"prep_ms":0.010,"gu_ms":0.411,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.629}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":58000,"entries_call":2.75,"picks_call":2.88,"prep_ms":0.010,"gu_ms":0.412,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.631}
+ds4: M1 early down: 54000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":59000,"entries_call":2.75,"picks_call":2.88,"prep_ms":0.010,"gu_ms":0.411,"hquant_ms":0.007,"down_ms":0.212,"wait_ms":0.630}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":60000,"entries_call":2.79,"picks_call":2.93,"prep_ms":0.010,"gu_ms":0.418,"hquant_ms":0.007,"down_ms":0.216,"wait_ms":0.641}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":61000,"entries_call":2.80,"picks_call":2.95,"prep_ms":0.010,"gu_ms":0.420,"hquant_ms":0.007,"down_ms":0.217,"wait_ms":0.643}
+ds4: M1 early down: 56000 calls
+[one-lane] PROF {"engine":"ds4","via":"one","calls":62000,"entries_call":2.80,"picks_call":2.95,"prep_ms":0.011,"gu_ms":0.420,"hquant_ms":0.007,"down_ms":0.217,"wait_ms":0.644}
+[one-core] STATE {"v":1,"tp":"STATE","n":65,"bad":0,"dropped":0,"g":{"alias":{"rows":"228","rows_skipped_other_binary":"90","kind_rows_not_applied":"5","one_rows":"134","one_rows_skipped_other_binary":"48","writes":"12","STRATA_ONE_LANE_OVERLAP":"DS4_PREP_OVERLAP","STRATA_ONE_LANE_KERN":"DS4_LANE_KERN2","STRATA_ONE_ATTN_SPLIT":"DS4_ATTN_SPLIT","STRATA_ONE_LEND":"DS4_RING_LEND","STRATA_ONE_STORE_GB":"DS4_STORE_GB","STRATA_ONE_STORE_SUMS":"DS4_STORE_SUMS","DS4_STAGE_THP":"STRATA_ONE_HUGE","STRATA_ONE_PFX_SLOT_GB":"STRATA_DS4_SLOT_GB","STRATA_ONE_PFX_SLOT_DIR":"STRATA_DS4_SLOT_DIR","STRATA_ONE_IO_PCORES":"DS4_IO_PCORES","STRATA_ONE_DIRECT_DMA":"DS4_DIRECT_DMA","STRATA_ONE_LANE_PROF":"DS4_PROF"},"drafter":{"via":"one","active":"1","port_lookup":"suffix"},"sched":{"via":"one","policy":"parent","src":"switch"},"drafter_rt":{"read_before_hub":"0","ctx_on":"1","ctx_cap":"4","ctx_min":"3","dspark":"auto","dspark_by_one":"0"},"kv":{"via":"one","kv_dev":"131073","kv_host":"0","engine":"ds4","fmt":"0","first":"1","min_ctx":"16385","kv_layers":"4","bytes_pos":"920"},"huge.ds4.stage":{"via":"one","need":"450","got":"450","kind":"FULL","mode":"allow4k"},"trace":{"via":"one","level":"2","ring":"65536","records":"64643","lost":"0","req":"0"},"reserve":{"via":"one","calls":"3","reserve_mib":"200","room_mib":"9025","src":"user","s":"1","ctx":"0"},"lend":{"via":"one","plan_calls":"1","plan_fits":"1","grants":"0","refused":"0","returns":"0","reader_refused":"0","lent_bytes":"0"}}}
+maya ds4 serve: prompt 11388 tokens = 9100 reused + 2288 read in 7347 ms (311.4 tok/s), 1159 generated in 44169 ms (26.24 tok/s); CPU lane 3.8% of the experts
+maya ds4 serve: per word (DS4_PROF, 828 words): GPU 38.21 ms - between layers 0.10, attention 11.82, routing + shared expert 4.43, experts gate/up 1.68, waiting for the CPU lane 19.56, down + post 0.62 | CPU lane 22.38 ms (92.11 experts) | host: layers 13.59 ms, head wait 22.41 ms
+maya ds4 serve: store a word (DS4_PROF): 99.3% of the CPU lane's experts in RAM (87.07 hits, 0.64 misses), read 5.5 MB (demand and guesses), the CPU lane waited 1.63 ms for them | expert cache 0.02 swaps a word
+maya ds4 serve: drafts 198 of 253 kept; per position (kept / reached): 1: 104/132 79% 2: 38/42 90% 3: 33/36 92% 4: 23/25 92%
+maya ds4 serve: context drafts (lane-v31): 132 rounds verified, 828 plain steps (960 lookups, 132 matched, 180 declined by the policy; mean match 11.0 tokens); 198 of 253 offered drafts kept, 2.50 tokens a verified round; verify 84.13 ms a round, plain step 39.85 ms; index 8.8 ms; probes 23
+[one-pfx] {"v":1,"tp":"COMMON","engine":"ds4","n":1,"np":111534,"floor":0,"tail":0,"idx":-1,"len":27}
+ds4 slots: saved a 12546-token conversation (0.03 GB in RAM in 0.0 s); 3 in RAM, 0 in /data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411
+[one-pfx] {"v":1,"tp":"FIND","engine":"ds4","n":2,"np":111534,"floor":0,"tail":1,"idx":-1,"len":0}
+ds4 prompt GPU time, 111534 tokens: attention 1370 ms, routing + shared expert 2695 ms, experts 40531 ms (with the waits for streamed ones), between layers 1264 ms
+ds4 prof  between layers                        1264.0 ms   1.1%
+ds4 prof  attn rest (q_b, wo_a/b, hc_post)      1369.9 ms   1.2%
+ds4 prof  shared expert                         2695.3 ms   2.3%
+ds4 prof  experts (incl waits)                 40530.6 ms  34.6%
+ds4 prof  engram                                2237.5 ms   1.9%
+ds4 prof  attn mHC (mix/split/norm)             2003.1 ms   1.7%
+ds4 prof  attn projections                       835.4 ms   0.7%
+ds4 prof  compressor + indexer                  8167.1 ms   7.0%
+ds4 prof  q_b + rope                           18732.9 ms  16.0%
+ds4 prof  sparse attention                     33782.4 ms  28.8%
+ds4 prof  ffn mHC + router + sort               5529.8 ms   4.7%
+ds4 prof  expert kernels type IQ2_XXS  gate+up    5217.3 ms  calls   529  experts   8787 (593.8 us each, 16.6 a call)  rows/expert  339.0  ~ 26.9 TFLOPS
+ds4 prof  expert kernels type IQ2_XXS  down       2405.3 ms  calls   388  experts   6030 (398.9 us each, 15.5 a call)  rows/expert  380.5  ~ 22.5 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   gate+up    2101.9 ms  calls   220  experts   3601 (583.7 us each, 16.4 a call)  rows/expert  331.8  ~ 26.8 TFLOPS
+ds4 prof  expert kernels type IQ2_XS   down         71.8 ms  calls    37  experts    726 (98.9 us each, 19.6 a call)  rows/expert   87.6  ~ 20.9 TFLOPS
+ds4 prof  expert kernels type IQ1_M    gate+up   14426.8 ms  calls  1156  experts  17913 (805.4 us each, 15.5 a call)  rows/expert  407.4  ~ 23.9 TFLOPS
+ds4 prof  expert kernels type IQ1_M    down      10368.2 ms  calls  1480  experts  23545 (440.4 us each, 15.9 a call)  rows/expert  387.1  ~ 20.7 TFLOPS
+ds4 prof  expert kernels total 34591.3 ms
+ds4 prompt stream, CUDA0: 111534 tokens in 118506 ms; 27945 experts streamed: 6296 from the files (52.1 GB, 0.44 GB/s: 51.8 GB from the disk unbuffered, 0.3 GB through the page cache), 21649 from RAM (168.1 GB); 27648 likely ones queued early, 1004 of them unpicked; the compute waited 807 ms for reads
+[one-lane] PROF {"engine":"ds4","via":"one","calls":63000,"entries_call":2.80,"picks_call":2.95,"prep_ms":0.011,"gu_ms":0.420,"hquant_ms":0.007,"down_ms":0.217,"wait_ms":0.644}
+[one-core] STATE {"v":1,"tp":"STATE","n":65,"bad":0,"dropped":0,"g":{"alias":{"rows":"228","rows_skipped_other_binary":"90","kind_rows_not_applied":"5","one_rows":"134","one_rows_skipped_other_binary":"48","writes":"12","STRATA_ONE_LANE_OVERLAP":"DS4_PREP_OVERLAP","STRATA_ONE_LANE_KERN":"DS4_LANE_KERN2","STRATA_ONE_ATTN_SPLIT":"DS4_ATTN_SPLIT","STRATA_ONE_LEND":"DS4_RING_LEND","STRATA_ONE_STORE_GB":"DS4_STORE_GB","STRATA_ONE_STORE_SUMS":"DS4_STORE_SUMS","DS4_STAGE_THP":"STRATA_ONE_HUGE","STRATA_ONE_PFX_SLOT_GB":"STRATA_DS4_SLOT_GB","STRATA_ONE_PFX_SLOT_DIR":"STRATA_DS4_SLOT_DIR","STRATA_ONE_IO_PCORES":"DS4_IO_PCORES","STRATA_ONE_DIRECT_DMA":"DS4_DIRECT_DMA","STRATA_ONE_LANE_PROF":"DS4_PROF"},"drafter":{"via":"one","active":"1","port_lookup":"suffix"},"sched":{"via":"one","policy":"parent","src":"switch"},"drafter_rt":{"read_before_hub":"0","ctx_on":"1","ctx_cap":"4","ctx_min":"3","dspark":"auto","dspark_by_one":"0"},"kv":{"via":"one","kv_dev":"131073","kv_host":"0","engine":"ds4","fmt":"0","first":"1","min_ctx":"16385","kv_layers":"4","bytes_pos":"920"},"huge.ds4.stage":{"via":"one","need":"450","got":"450","kind":"FULL","mode":"allow4k"},"trace":{"via":"one","level":"2","ring":"65536","records":"65536","lost":"68","req":"0"},"reserve":{"via":"one","calls":"3","reserve_mib":"200","room_mib":"9025","src":"user","s":"1","ctx":"0"},"lend":{"via":"one","plan_calls":"1","plan_fits":"1","grants":"0","refused":"0","returns":"0","reader_refused":"0","lent_bytes":"0"}}}
+maya ds4 serve: prompt 111534 tokens = 0 reused + 111534 read in 119351 ms (934.5 tok/s), 32 generated in 1728 ms (18.52 tok/s); CPU lane 1.2% of the experts
+maya ds4 serve: per word (DS4_PROF, 19 words): GPU 54.32 ms - between layers 0.16, attention 13.98, routing + shared expert 4.93, experts gate/up 1.67, waiting for the CPU lane 32.72, down + post 0.85 | CPU lane 35.02 ms (111.71 experts) | host: layers 18.87 ms, head wait 29.94 ms
+maya ds4 serve: store a word (DS4_PROF): 96.0% of the CPU lane's experts in RAM (101.09 hits, 4.26 misses), read 36.7 MB (demand and guesses), the CPU lane waited 8.62 ms for them | expert cache 3.37 swaps a word
+maya ds4 serve: drafts 8 of 11 kept; per position (kept / reached): 1: 4/5 80% 2: 2/3 67% 3: 1/1 100% 4: 1/1 100%
+maya ds4 serve: context drafts (lane-v31): 5 rounds verified, 19 plain steps (24 lookups, 5 matched, 0 declined by the policy; mean match 5.6 tokens); 8 of 11 offered drafts kept, 2.60 tokens a verified round; verify 131.27 ms a round, plain step 56.04 ms; index 4.8 ms; probes 0
+[one-pfx] {"v":1,"tp":"COMMON","engine":"ds4","n":1,"np":111583,"floor":0,"tail":0,"idx":-1,"len":111566}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":64000,"entries_call":2.82,"picks_call":2.99,"prep_ms":0.011,"gu_ms":0.426,"hquant_ms":0.007,"down_ms":0.220,"wait_ms":0.653}
+ds4: M1 early down: 58000 calls
+[one-core] STATE {"v":1,"tp":"STATE","n":65,"bad":0,"dropped":0,"g":{"alias":{"rows":"228","rows_skipped_other_binary":"90","kind_rows_not_applied":"5","one_rows":"134","one_rows_skipped_other_binary":"48","writes":"12","STRATA_ONE_LANE_OVERLAP":"DS4_PREP_OVERLAP","STRATA_ONE_LANE_KERN":"DS4_LANE_KERN2","STRATA_ONE_ATTN_SPLIT":"DS4_ATTN_SPLIT","STRATA_ONE_LEND":"DS4_RING_LEND","STRATA_ONE_STORE_GB":"DS4_STORE_GB","STRATA_ONE_STORE_SUMS":"DS4_STORE_SUMS","DS4_STAGE_THP":"STRATA_ONE_HUGE","STRATA_ONE_PFX_SLOT_GB":"STRATA_DS4_SLOT_GB","STRATA_ONE_PFX_SLOT_DIR":"STRATA_DS4_SLOT_DIR","STRATA_ONE_IO_PCORES":"DS4_IO_PCORES","STRATA_ONE_DIRECT_DMA":"DS4_DIRECT_DMA","STRATA_ONE_LANE_PROF":"DS4_PROF"},"drafter":{"via":"one","active":"1","port_lookup":"suffix"},"sched":{"via":"one","policy":"parent","src":"switch"},"drafter_rt":{"read_before_hub":"0","ctx_on":"1","ctx_cap":"4","ctx_min":"3","dspark":"auto","dspark_by_one":"0"},"kv":{"via":"one","kv_dev":"131073","kv_host":"0","engine":"ds4","fmt":"0","first":"1","min_ctx":"16385","kv_layers":"4","bytes_pos":"920"},"huge.ds4.stage":{"via":"one","need":"450","got":"450","kind":"FULL","mode":"allow4k"},"trace":{"via":"one","level":"2","ring":"65536","records":"65536","lost":"668","req":"0"},"reserve":{"via":"one","calls":"3","reserve_mib":"200","room_mib":"9025","src":"user","s":"1","ctx":"0"},"lend":{"via":"one","plan_calls":"1","plan_fits":"1","grants":"0","refused":"0","returns":"0","reader_refused":"0","lent_bytes":"0"}}}
+maya ds4 serve: prompt 111583 tokens = 111566 reused + 17 read in 611 ms (27.8 tok/s), 15 generated in 1064 ms (14.10 tok/s); CPU lane 1.2% of the experts
+maya ds4 serve: per word (DS4_PROF, 12 words): GPU 64.01 ms - between layers 0.12, attention 12.90, routing + shared expert 4.65, experts gate/up 1.39, waiting for the CPU lane 44.24, down + post 0.70 | CPU lane 41.59 ms (123.32 experts) | host: layers 19.63 ms, head wait 35.61 ms
+maya ds4 serve: store a word (DS4_PROF): 94.5% of the CPU lane's experts in RAM (112.00 hits, 6.53 misses), read 56.4 MB (demand and guesses), the CPU lane waited 12.83 ms for them | expert cache 1.58 swaps a word
+maya ds4 serve: drafts 0 of 5 kept; per position (kept / reached): 1: 0/2 0%
+maya ds4 serve: context drafts (lane-v31): 2 rounds verified, 12 plain steps (13 lookups, 2 matched, 0 declined by the policy; mean match 3.5 tokens); 0 of 5 offered drafts kept, 1.00 tokens a verified round; verify 134.29 ms a round, plain step 65.74 ms; index 4.9 ms; probes 0
+ds4 slots: saved a 111597-token conversation as the engine ended (0.12 GB in RAM in 0.1 s); 4 in RAM, 0 in /data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411
+ds4 slots: wrote 4 conversation(s) to /data/apps/build-dsv41/bench-cpulane/results/slots-wo-1797325193-3314411; 4 there in all
+io stats: 7197 jobs, mean queue wait 0.08 ms, read 2.93 ms, copy 0.34 ms, 2.89 MB a job
+io stats: 31710 jobs, mean queue wait 14.77 ms, read 4.78 ms, copy 0.00 ms, 2.81 MB a job
+[one-lane] STATE {"engine":"ds4","on":1,"via":"one","why":"exit","threads":14,"jobs_gu":78,"jobs_dn":122,"kern":"MXFP4,IQ1_M,IQ2_XS,IQ2_XXS","hash":"0000000000000000"}
+[one-lane] PROF {"engine":"ds4","via":"one","calls":64676,"entries_call":2.83,"picks_call":2.99,"prep_ms":0.011,"gu_ms":0.427,"hquant_ms":0.007,"down_ms":0.220,"wait_ms":0.654}
+[one-trace] {"v":1,"seq":65537,"tp":"LS","t_ns":1797325492878928094,"req":1,"t0_ns":1797325221809501601,"t1_ns":1797325492878928094,"tokens":0,"prompt":-1,"steps":0,"events":65536,"mem_snaps":0,"bytes":12061673472,"step_ns":0,"vf_mib":0.000,"pin_mib":0.000,"lost":668}

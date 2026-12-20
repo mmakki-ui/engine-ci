@@ -1,0 +1,306 @@
+{
+ "version": 2,
+ "made": "2026-11-29 desk (score.py v3; v2 of the rule file: + b145, b133, confirm16 bars for the window jobs, plan A2)",
+ "rule": "VALIDITY v2 with addenda 1-4 (the one rule of every speed verdict; a change here needs a new power table, RWR R4)",
+ "ruling_file": "desk/inkling2/thermal0641/FABLE-VALIDITY-RULING.md",
+ "ruling_sha16": "b1f58e3d40830dd4",
+ "leg_class": {
+  "busy_util": 50.0,
+  "th_bit": "0x20",
+  "hw_bits": "0xC8",
+  "n_max_th": 10.0,
+  "t_min_th": 75.0,
+  "src": "ruling spec items 2-3, lines 139-145"
+ },
+ "tol": {
+  "N_long": 3.0,
+  "N_short": 4.0,
+  "T": 6.0,
+  "long_leg_s": 90.0,
+  "src": "addendum 4 line 318 (item 5b)"
+ },
+ "c": {
+  "m1": 3.0,
+  "m2plus": 2.5,
+  "src": "addendum 4 line 309 (item 7)"
+ },
+ "F0": 1728.7,
+ "bars": {
+  "b126": {
+   "NOLOSS64 read": {
+    "const": 1.0,
+    "src": "ink_b126_t1r1_r2.sh (BAR0 ink_b126_t1r1_r2.sh:359)"
+   },
+   "NOLOSS64 task": {
+    "const": 1.0,
+    "src": "ink_b126_t1r1_r2.sh (BAR0 ink_b126_t1r1_r2.sh:359)"
+   },
+   "NOLOSS64 write": {
+    "const": 1.5,
+    "src": "ink_b126_t1r1_r2.sh (BAR0 ink_b126_t1r1_r2.sh:359)"
+   }
+  },
+  "b130": {
+   "8K lkp": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b130_lkpf.sh (CONST ink_b130_lkpf.sh:379, NOISE ink_b130_lkpf.sh:536)",
+    "table": {
+     "2": 2.24
+    }
+   },
+   "8K lkpf": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b130_lkpf.sh (CONST ink_b130_lkpf.sh:379, NOISE ink_b130_lkpf.sh:536)",
+    "table": {
+     "2": 2.24
+    }
+   },
+   "N2 lkpf": {
+    "const": 3.0,
+    "src": "ink_b130_lkpf.sh (CONST ink_b130_lkpf.sh:379, NOISE ink_b130_lkpf.sh:536)"
+   }
+  },
+  "b137": {
+   "N2T": {
+    "const": 3.0,
+    "src": "ink_b137_skva.sh (NOISE1 ink_b137_skva.sh:180, ROWS ink_b137_skva.sh:570, T64BAR ink_b137_skva.sh:568)"
+   },
+   "R64": {
+    "const": 5.263158,
+    "src": "ink_b137_skva.sh (NOISE1 ink_b137_skva.sh:180, ROWS ink_b137_skva.sh:570, T64BAR ink_b137_skva.sh:568)"
+   },
+   "T64": {
+    "const": 2.0,
+    "src": "ink_b137_skva.sh (NOISE1 ink_b137_skva.sh:180, ROWS ink_b137_skva.sh:570, T64BAR ink_b137_skva.sh:568)"
+   },
+   "W64": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b137_skva.sh (NOISE1 ink_b137_skva.sh:180, ROWS ink_b137_skva.sh:570, T64BAR ink_b137_skva.sh:568)"
+   },
+   "W8": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b137_skva.sh (NOISE1 ink_b137_skva.sh:180, ROWS ink_b137_skva.sh:570, T64BAR ink_b137_skva.sh:568)"
+   }
+  },
+  "b138": {
+   "noloss_read": {
+    "const": 2.0,
+    "src": "ink_b138_uqk_r2.sh (BAR ink_b138_uqk_r2.sh:585, NOISE2 ink_b138_uqk_r2.sh:394)"
+   },
+   "noloss_write": {
+    "const": 2.24,
+    "src": "ink_b138_uqk_r2.sh (BAR ink_b138_uqk_r2.sh:585, NOISE2 ink_b138_uqk_r2.sh:394)"
+   }
+  },
+  "b139oc2": {
+   "S8": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b139_oc2.sh (BAR b139_verify.py:510, NOISE1 b139_verify.py:33)"
+   }
+  },
+  "b139oc3": {
+   "S8": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b139_oc3.sh (BAR b139_verify.py:510, NOISE1 b139_verify.py:33)"
+   }
+  },
+  "b141": {
+   "G7 N2 read": {
+    "const": 15.0,
+    "src": "ink_b141_msf2z_r2.sh (FALS ink_b141_msf2z_r2.sh:333)"
+   },
+   "G7 N2 task": {
+    "const": 0.0,
+    "src": "ink_b141_msf2z_r2.sh (FALS ink_b141_msf2z_r2.sh:333)"
+   },
+   "G7 N2 write": {
+    "const": -1.0,
+    "src": "ink_b141_msf2z_r2.sh (FALS ink_b141_msf2z_r2.sh:333)"
+   },
+   "G7 N4 task": {
+    "const": -1.0,
+    "src": "ink_b141_msf2z_r2.sh (FALS ink_b141_msf2z_r2.sh:333)"
+   },
+   "G7 N4 write": {
+    "const": -3.0,
+    "src": "ink_b141_msf2z_r2.sh (FALS ink_b141_msf2z_r2.sh:333)"
+   }
+  },
+  "b143": {
+   "noloss8_task": {
+    "const": 2.5,
+    "src": "ink_b143_pfdet_r3.sh (BARS ink_b143_pfdet_r3.sh:491, NOISE ink_b143_pfdet_r3.sh:261)"
+   },
+   "noloss8_write": {
+    "const": 2.24,
+    "src": "ink_b143_pfdet_r3.sh (BARS ink_b143_pfdet_r3.sh:491, NOISE ink_b143_pfdet_r3.sh:261)"
+   }
+  },
+  "b144": {
+   "gain64 read_ms": {
+    "const": 2.24,
+    "src": "ink_b144_macro.sh (NL64 ink_b144_macro.sh:239, NOISE ink_b144_macro.sh:236, TB8 ink_b144_macro.sh:238)"
+   },
+   "gain64 task": {
+    "const": 2.24,
+    "src": "ink_b144_macro.sh (NL64 ink_b144_macro.sh:239, NOISE ink_b144_macro.sh:236, TB8 ink_b144_macro.sh:238)"
+   },
+   "gain64 write": {
+    "const": 2.24,
+    "src": "ink_b144_macro.sh (NL64 ink_b144_macro.sh:239, NOISE ink_b144_macro.sh:236, TB8 ink_b144_macro.sh:238)"
+   },
+   "noloss8 task_mean": {
+    "const": 2.5,
+    "src": "ink_b144_macro.sh (NL64 ink_b144_macro.sh:239, NOISE ink_b144_macro.sh:236, TB8 ink_b144_macro.sh:238)"
+   },
+   "noloss8 write_mean": {
+    "const": 2.24,
+    "src": "ink_b144_macro.sh (NL64 ink_b144_macro.sh:239, NOISE ink_b144_macro.sh:236, TB8 ink_b144_macro.sh:238)"
+   },
+   "noloss8 write_pair": {
+    "const": 3.17,
+    "src": "ink_b144_macro.sh (NL64 ink_b144_macro.sh:239, NOISE ink_b144_macro.sh:236, TB8 ink_b144_macro.sh:238)"
+   }
+  },
+  "b149": {
+   "NOLOSS 64K read": {
+    "const": 1.0,
+    "src": "ink_b149_chunk_r2.sh (BAR0 ink_b149_chunk_r2.sh:338)"
+   },
+   "NOLOSS 64K task": {
+    "const": 1.0,
+    "src": "ink_b149_chunk_r2.sh (BAR0 ink_b149_chunk_r2.sh:338)"
+   },
+   "NOLOSS 64K write": {
+    "const": 3.0,
+    "src": "ink_b149_chunk_r2.sh (BAR0 ink_b149_chunk_r2.sh:338)"
+   },
+   "NOLOSS 8K read": {
+    "const": 2.24,
+    "src": "ink_b149_chunk_r2.sh (BAR0 ink_b149_chunk_r2.sh:338)"
+   },
+   "NOLOSS 8K task": {
+    "const": 2.24,
+    "src": "ink_b149_chunk_r2.sh (BAR0 ink_b149_chunk_r2.sh:338)"
+   },
+   "NOLOSS 8K write": {
+    "const": 2.24,
+    "src": "ink_b149_chunk_r2.sh (BAR0 ink_b149_chunk_r2.sh:338)"
+   }
+  },
+  "b152": {
+   "64K task": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b152_adllf.sh (BAR_N2 ink_b152_adllf.sh:235, NOISE1 ink_b152_adllf.sh:234)"
+   },
+   "8K read_ms": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b152_adllf.sh (BAR_N2 ink_b152_adllf.sh:235, NOISE1 ink_b152_adllf.sh:234)"
+   },
+   "8K task": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b152_adllf.sh (BAR_N2 ink_b152_adllf.sh:235, NOISE1 ink_b152_adllf.sh:234)"
+   },
+   "N2 task": {
+    "const": 3.0,
+    "src": "ink_b152_adllf.sh (BAR_N2 ink_b152_adllf.sh:235, NOISE1 ink_b152_adllf.sh:234)"
+   }
+  },
+  "b145": {
+   "cost64k": {
+    "const": 4.0,
+    "src": "ink_b145_kvoc2_r2.sh (BARS ink_b145_kvoc2_r2.sh:389, NOISE ink_b145_kvoc2_r2.sh:388, ROWS ink_b145_kvoc2_r2.sh:703)"
+   },
+   "noloss8k": {
+    "const": 2.24,
+    "src": "ink_b145_kvoc2_r2.sh (BARS ink_b145_kvoc2_r2.sh:389, NOISE ink_b145_kvoc2_r2.sh:388, ROWS ink_b145_kvoc2_r2.sh:703)"
+   },
+   "nolossn2": {
+    "const": 3.0,
+    "src": "ink_b145_kvoc2_r2.sh (BARS ink_b145_kvoc2_r2.sh:389, NOISE ink_b145_kvoc2_r2.sh:388, ROWS ink_b145_kvoc2_r2.sh:703)"
+   }
+  },
+  "b133": {
+   "noloss64": {
+    "c_over_sqrt_n": 3.17,
+    "src": "ink_b133_e2arena2_r3.sh (NOISE1 ink_b133_e2arena2_r3.sh:193, ROWS ink_b133_e2arena2_r3.sh:430)"
+   },
+   "task64": {
+    "const": 2.5,
+    "src": "ink_b133_e2arena2_r3.sh (NOISE1 ink_b133_e2arena2_r3.sh:193, ROWS ink_b133_e2arena2_r3.sh:430)"
+   }
+  },
+  "confirm16": {
+   "tokstep8k": {
+    "base": 5.45,
+    "mean_min": 0.98,
+    "leg_min": 0.96,
+    "src": "ink_confirm_set16.sh:480 (V16_TOK_8K_GATE 5.450), :887 (0.98 mean, 0.96 each leg); an absolute bar, class N only (:60-61); no power row (not an addendum 4 row)"
+   }
+  }
+ },
+ "bars_note": "bars of the job families, copied from each job script by score.py --dump-bars (29 Nov, desk); the scorer reads the bar here, not in the job (RWR R1)",
+ "s789": {
+  "guard": {
+   "ready_max_s": 75,
+   "free_max_s": 60,
+   "min_av_kb": 6291456,
+   "requests": 10,
+   "src": "box ink_s789_conf.sh:69, :243"
+  },
+  "soak": {
+   "min_minutes": 30,
+   "min_av_kb": 6291456,
+   "flat_max_pct": 2.0,
+   "rss_growth_min_mib": 64.0,
+   "rss_growth_pct": 1.0,
+   "src": "box ink_s789_soak.sh:51, :213, :216, :229, :243"
+  },
+  "record": "a number of record comes from a valid class N block (spec item 8); a class T block is a sign only (exit 4); a measure pair (A B) has no same-side test: valid when both legs are one class N"
+ },
+ "rehearse": {
+  "timeout_factor": 1.5,
+  "src": "RWR R2; ruling addendum and brief: timeouts = 1.5 x the measured leg time"
+ },
+ "power": {
+  "runs": 5000,
+  "min_pass_pct": 80,
+  "max_false_loss_pct": 5,
+  "noise_pct": [
+   0.04,
+   0.8,
+   0.97,
+   1.0,
+   1.55,
+   1.62,
+   2.9
+  ],
+  "noise_src": "S of the re-scored 29 Nov records (rescore-a4 out/SUMMARY.md: b138 0.04 / 1.00, b143 0.80 / 0.97, b139oc2 1.55), the kit noise 1.62 (addendum 4 line 286) and the class T noise 2.9 (addendum 3 line 252)"
+ },
+ "oldfork": {
+  "ink": {
+   "noise_unit_pct": 2.24,
+   "c": 1.0,
+   "blocks_ref": 2,
+   "src": "b138 / b143 / b149 bar 2.24 = NOISE1 3.17 / sqrt 2 (b139_verify.py:33); bar(k blocks) = c x unit x sqrt(ref / k). JLMERGE 29 Nov: ref 2 (was 1): the false LOSS of a no-effect lever is P(Z > c x unit x sqrt(ref) / leg noise), so only ref and c set it; ref 1 gave 6.9 to 9.3 % at the leg noises 1.55 and 1.62 (score.power.md), ref 2 gives under 5 %. The job runs at least ref blocks a row"
+  },
+  "ds": {
+   "noise_unit_pct": 1.41,
+   "c": 1.2,
+   "blocks_ref": 3,
+   "src": "FOLD-29NOV-DS.md pass 2 (side-aware noise unit 1.41 %), FABLE-MODEL-OPTIMIZE.md rev 2 (the bar 1.2 x 1.41 = 1.69 %) [U: c 1.2 is read from the 1.7 % of the ruling]. JLMERGE 29 Nov: ref 3 (was 2): the bar 1.69 % is now the bar at 3 ABBA blocks; at 2 blocks the false LOSS was 5.1 % (over the 5 % limit of score.power, FIX-JLBOX hand-back); at 3 blocks it is under 5 % (score.power.md)"
+  },
+  "ds-step": {
+   "noise_unit_pct": 1.41,
+   "c": 1.2,
+   "blocks_ref": 3,
+   "a_record_ms": 45.53,
+   "a_tol_pct": 5.0,
+   "src": "ruling 84 (30 Nov): the plain step ms of the v1 sweep legs. A record = BASELINE-OLD-FORK.md:34 (median 45.53 ms, 15 legs, 3 jobs, FOLD-29NOV-DS.md pass 2). [E] The noise unit and c are those of the ds tok/s row (the same legs: no separate record of the step noise on the desk; the power rows, part ds-step, show the false LOSS at this unit). [E] a_tol_pct 5.0 is an estimate: the A legs of one job must reproduce the record, else NO DATA (another box state)."
+  },
+  "power_min_pass_pct": 90,
+  "power_noise_max_pct": 1.62,
+  "power_note": "JLMERGE 29 Nov: the power rows of the old-fork bars flag PASS < 90 % (not 80) and false LOSS > 5 %. The leg noises above power_noise_max_pct (class T, 2.9 %) are left out: a class T leg is NO DATA (exit 4) in an old-fork row (one_oldfork_rows cls_ok), never a LOSS",
+  "rule": "BASELINE-OLD-FORK.md (REDACTED 29 Nov 20:0x, Mo): each baseline row is a NOLOSS row against the old fork of the same job; LOSS = worse by the bar or more; GAIN = better by the bar or more; an expect-GAIN row that is only equal is REPORTED as no gain from the new lever (exit 0)"
+ }
+}

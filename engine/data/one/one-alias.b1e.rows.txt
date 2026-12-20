@@ -1,0 +1,9 @@
+FORM|one-alias-1
+# one-alias.b1e.rows.txt - the ALIAS rows of unit B1e (UB-T1, the exact lane and K/V prealloc of the elastic pool). ASD-STE100. Same form as one-alias.group1.rows.txt and one-alias.a3.rows.txt.
+# INT4 (Wave 12a) merges the rows into the alias table one-alias.txt. Both old names and one names are read in engine/src/inkling2/ink_pool_adapter.hpp (switch01_text); both names set with a different meaning = exit 2.
+# STRATA_ONE_PLACE_EXACT: 1 = the exact lane (the card computes a cold expert with its own kernels), 0 = the CPU lane; unset = the arming picks (exact when the host copy is pinned).
+ALIAS|STRATA_ONE_PLACE_EXACT|STRATA_INK_EXACT|1>1,0>0|ink
+# STRATA_ONE_PLACE_EXACT_GRAPH: 0 = the eager copy path of the exact lane (A/B), unset or 1 = the cold experts are staged inside the CUDA graph.
+ALIAS|STRATA_ONE_PLACE_EXACT_GRAPH|STRATA_INK_EXACT_GRAPH|1>1,0>0|ink
+# STRATA_ONE_KV_PREALLOC: 1 = map the global K/V of max_ctx at start-up (d5026839f + 52954a6a0), unset or 0 = lazy growth (parent).
+ALIAS|STRATA_ONE_KV_PREALLOC|STRATA_INK_KV_PREALLOC|1>1,0>0|ink

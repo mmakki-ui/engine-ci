@@ -1,0 +1,49 @@
+{
+ "form": "lane-map-1",
+ "note": "DATA of the lane mapper (lane_map.py, WP14, 29 Nov 2026, review W-B of REVIEW.wp6.md). It maps the output of the calibration to the 7 fields of STRATA_ONE_PAIR_LANE and to STRATA_ONE_LANE_BYTES. It is a separate file because calib_probes.json is byte-equal to the copy of the job library (test_wp11.sh:85): a change there waits for the library restage. A field with no producer gives NO VERDICT (rc 5): no default value.",
+ "reader": "engine/src/inkling2/ink_one_lane.h:55-60 (parse_rates: t_link, r_link, t_card, o_cpu, r_cpu, t_row, disk; ms, bytes a ms, ms, ms, bytes a ms, ms, ms); auto rule: core/one_lane.hpp auto_on",
+ "fields": [
+  {"name": "t_link", "unit": "ms", "producer": "existing probe key, route probe (CALIB_ROUTE_CMD, form of b129)", "pair_key": "pair.route.t_link_ms", "job_key": "route_t_link",
+   "red": "E8, E10 (d): no record on the desk (calib_probes.json route keys, 0 records)"},
+  {"name": "r_link", "unit": "bytes/ms", "producer": "existing probe: the PC file value pc.link.h2d.<kind>.mb128_gbps, the kind of the stage buffers from the verdict pc.verdict.stage_thp (YES = regthp, else alloc); or the pair key when a route probe gives it",
+   "pair_key": "pair.route.stage_copy_gbps", "pc_kind_verdict": "pc.verdict.stage_thp", "pc_key_yes": "pc.link.h2d.regthp.mb128_gbps", "pc_key_no": "pc.link.h2d.alloc.mb128_gbps", "scale": 1000000.0, "job_key": "route_rate_link",
+   "red": "E8 only when the PC file has no h2d record"},
+  {"name": "t_card", "unit": "ms", "producer": "existing probe key, route probe", "pair_key": "pair.route.t_card_ms", "job_key": "route_t_card",
+   "red": "E8, E10 (d): no record on the desk"},
+  {"name": "o_cpu", "unit": "ms", "producer": "NEW probe row: the cost of one doorbell ring of the CPU lane, measured by CALIB_ROUTE_CMD (calib_value row)", "pair_key": "pair.route.cpu_open_ms", "job_key": "route_cpu_open",
+   "red": "E8, E10 (d): no producer ran; the T10 aggregate holds the open cost inside r_cpu and t_row (cannot split it)"},
+  {"name": "r_cpu", "unit": "bytes/ms", "producer": "T10 records of a lane-ON write leg (parser t10): sum of host_ram_bytes.expert_body_cpu_doorbell / sum of cpu.ms; or the route probe key", "pair_key": "pair.route.cpu_gbps", "scale": 1000000.0, "job_key": "route_rate_cpu",
+   "red": "E8: needs T10 records of a lane-ON leg of this PC (real on the desk: b109, b116)"},
+  {"name": "t_row", "unit": "ms", "producer": "T10 records of a lane-ON write leg (parser t10): sum of cpu.ms / sum of t2_host picks", "pair_key": "pair.route.cpu_row_ms", "job_key": "route_cpu_row",
+   "red": "E8: as r_cpu"},
+  {"name": "disk", "unit": "ms", "producer": "existing probe: PC file pc.ssd.mbps.qd1 (machine_probe --ssd) with the body bytes: bytes / (MB/s x 1000)", "pc_key": "pc.ssd.mbps.qd1", "job_key": "route_disk",
+   "red": "E8: no PC file with an ssd row"}
+ ],
+ "bytes": {
+  "name": "STRATA_ONE_LANE_BYTES",
+  "producer": "manifest field: 3 x hidden_size x intermediate_size x bpw / 8, with the model file facts and the bits of the reference format of the engine (data below); the model file of the engine can give pair.lane.ref_bytes instead (the adapter measures the real tensor bytes)",
+  "model_keys": ["hidden_size", "intermediate_size"],
+  "matrices": 3,
+  "ref_format": {"ink": "sf4"},
+  "bpw": {"sf4": 4.5},
+  "tag": "E",
+  "source": "desk/inkling2/batch34/KT64-SPLIT.md:105 (one 4.48 MB SF4 body); 3 x 2304 x 1152 x 4.5 / 8 = 4478976 bytes (this file, lane_map_selftest check)",
+  "red": "E8, E9: the bpw 4.5 is [E] (it matches the 4.48 MB of KT64-SPLIT.md:105, not a read of the pack); the adapter must measure the tensor bytes"
+ },
+ "job_keys_old": {
+  "note": "the 5 probe names of the job one-calib-pair-ink-1 (desk/inkling2/EXIT/joblib/one/ink_one_job.sh:195) and the key each one reads",
+  "lane_rate_pcore": "pair.lane.<type>.<role>.P.t1.gbps  (type and role: --type, --role)",
+  "lane_rate_ecore": "pair.lane.<type>.<role>.E.t1.gbps  (type and role: --type, --role)",
+  "route_rate_link": "r_link",
+  "route_rate_cpu": "r_cpu",
+  "split_count": "pair.vsplit"
+ },
+ "pair_vsplit_key": "pair.vsplit",
+ "carried": [
+  {"key": "pair.kv_fmt_min_ctx", "value": "16385", "tag": "M", "source": "desk/inkling2/batch108/box/ink-b108kvc1-3.log:4 (mode 1, min_ctx 16385) and the v16 default of ink_e2.h:64 (INTEGRATION-REQUESTS row WP7 rev 2: the data row of INK_KVC1_MIN_CTX)", "red": "E10 (c): the value is the v16 record, not a calibration of this PC"}
+ ],
+ "owner_rows": [
+  {"key": "owner.pin_cap_gb", "value": "8", "unit": "GB", "source": "ink_e2.h:120 (kPinCapBytes = 8000000000LL); INTENT.md:203 (Mo, 23 Nov: at most 8 GB for all levers); wp4/HANDBACK.WP4.md item PROFILE ROW; one_params.hpp:285-288 reads it"},
+  {"key": "owner.min_avail_ram_gb", "value": "6.0", "unit": "GB", "source": "the literal that one_params.hpp held at 3114c10 (lines 344-348) and that da239e1 (U-B3a-3, B0-13) removed; DESIGN-QWEN4.md:366 (the PC file holds the row); one_params.hpp:356-359 reads it: absent with STRATA_ONE_STRICT=1 or STRATA_ONE_LANE=auto and a RAM row = exit 2"}
+ ]
+}

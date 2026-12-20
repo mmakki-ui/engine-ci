@@ -1,0 +1,34 @@
+# Stored 27-request replay trace for port form whole-image (2 slots, max_ctx=16384).
+# Source: gate-run6/q4-b3a-gate-6-20261210-135313/n2/n2.err (T7 ev=req and ink-pfx rung/choose/restore) and n2.requests.jsonl.
+# Note on rows 5, 6, 12, 21: old binary logged T7 ev=req (reuse=0) before [ink-pfx] ev=restore (pos=6656); source cites both T7+restore lines in n2.err.
+# Columns: REQ|id|http_n|slot|src|common|prompt_len|gen|pin|tail|expect_reused|measured|source
+FORM|whole-image|slots=2|max_ctx=16384|shared_len=6680|park_ram_mib=0|park_min=512
+REQ|1|1|0|S|6680|6775|16|0|0|0|1|STORED:gate-run6/n2/n2.err:89
+REQ|2|2|1|S|6680|6775|16|0|0|0|1|STORED:gate-run6/n2/n2.err:101
+REQ|3|3|0|P1|6774|6996|16|0|0|6774|1|STORED:gate-run6/n2/n2.err:206
+REQ|4|4|1|P2|6774|6996|16|0|0|6774|1|STORED:gate-run6/n2/n2.err:208
+REQ|5|5|0|S|6680|6792|43|0|0|6656|1|STORED:gate-run6/n2/n2.err:228+233
+REQ|6|6|1|S|6680|6860|41|0|0|6656|1|STORED:gate-run6/n2/n2.err:238+243
+REQ|7|7|1|P6|6859|6961|69|0|0|6859|1|STORED:gate-run6/n2/n2.err:258
+REQ|8|8|0|P5|6791|6993|102|0|0|6791|1|STORED:gate-run6/n2/n2.err:273
+REQ|9|9|1|C1|7029|9014|669|0|0|7029|1|STORED:gate-run6/n2/n2.err:286
+REQ|10|10|0|C0|7094|7725|863|0|0|7094|1|STORED:gate-run6/n2/n2.err:306
+REQ|11|11|1|P9|9013|9729|29|0|0|9013|1|STORED:gate-run6/n2/n2.err:331
+REQ|12|12|1|S|6680|6724|43|0|0|6656|1|STORED:gate-run6/n2/n2.err:347+350
+REQ|13|13|1|P12|6723|6922|69|0|0|6723|1|STORED:gate-run6/n2/n2.err:364
+REQ|14|14|1|C1|6990|7701|145|0|0|6990|1|STORED:gate-run6/n2/n2.err:379
+REQ|15|15|1|P14|7700|8168|107|0|0|7700|1|STORED:gate-run6/n2/n2.err:398
+REQ|16|16|1|P15|8167|8264|36|0|0|8167|1|STORED:gate-run6/n2/n2.err:412
+REQ|17|17|1|C1|8299|8330|61|0|0|8299|1|STORED:gate-run6/n2/n2.err:426
+REQ|18|18|0|P10|7724|8843|464|0|0|7724|1|STORED:gate-run6/n2/n2.err:440
+REQ|19|19|0|P18|8842|9346|144|0|0|8842|1|STORED:gate-run6/n2/n2.err:817
+REQ|20|20|0|P19|9345|9942|43|0|0|9345|1|STORED:gate-run6/n2/n2.err:916
+REQ|21|21|0|S|6680|6833|62|0|0|6656|1|STORED:gate-run6/n2/n2.err:975+978
+REQ|22|22|0|P21|6832|7620|37|0|0|6832|1|STORED:gate-run6/n2/n2.err:1014
+REQ|23|23|0|C0|7656|7935|667|0|0|7656|1|STORED:gate-run6/n2/n2.err:1042
+REQ|24|24|0|P23|7934|10069|39|0|0|7934|1|STORED:gate-run6/n2/n2.err:1503
+REQ|25|25|0|P24|10068|10662|73|0|0|10068|1|STORED:gate-run6/n2/n2.err:1544
+REQ|26|26|0|P25|10661|12156|207|0|0|10661|1|STORED:gate-run6/n2/n2.err:1615
+REQ|27|27|0|P26|12155|12794|88|0|0|12155|1|STORED:gate-run6/n2/n2.err:1733
+REQ|28|28|0|N|0|100|16|0|0|0|1|DESIGN:SPEED-GATE-KEEP-RULING-2.1.4-clear-slot
+REQ|29|29|0|S|6680|8300|16|0|0|6656|1|DESIGN:SPEED-GATE-KEEP-RULING-2.1.4-post-shared-start

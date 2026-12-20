@@ -1,0 +1,60 @@
+{
+ "name": "ds",
+ "label": "DeepSeek V4.1 Flash IQ2_XXS, lookup drafter",
+ "drafter": "lookup",
+ "layers": 40,
+ "layers_src": "[C] engine-model.json models.ds",
+ "top_k": 5,
+ "top_k_src": "[C] replay-ab.jsonl field topk = 5 (experts a word 5); emu-model-dsv41.json rates.lane experts_a_word 102.4 of 200 picks = 40 x 5",
+ "expert_mb": 8.57,
+ "expert_mb_src": "[C] emu-model-dsv41.json P-DS2: 8.57 MB a miss",
+ "model_bytes": 171000000000.0,
+ "model_bytes_src": "[C] engine-model.json models.ds: 171 GB",
+ "store_cap_bytes": 55000000000.0,
+ "store_cap_src": "[C] engine-model.json mechanisms host_ram: DeepSeek store cap 55 GB",
+ "kv_bytes_per_pos": null,
+ "kv_bytes_per_pos_src": "[U] MLA KV bytes a token not in a record read here; kv_on_host stays unknown",
+ "card_slots": 1,
+ "card_slots_src": "[C] engine-model.json mechanisms scheduler: DeepSeek 1 slot",
+ "lane": {
+  "ms_per_expert": 0.287,
+  "ms_per_miss": 2.33,
+  "src": "[C] emu-model-dsv41.json rates.lane"
+ },
+ "dims": {
+  "Coder": {
+   "ctx": 16384,
+   "sessions": 1,
+   "metric": "tok_s"
+  },
+  "111K": {
+   "ctx": 111000,
+   "sessions": 1,
+   "metric": "read_tok_s"
+  },
+  "plain step": {
+   "ctx": 8192,
+   "sessions": 1,
+   "metric": "step_ms"
+  },
+  "sessions": {
+   "ctx": 16384,
+   "sessions": 2,
+   "metric": "tok_s_session"
+  }
+ },
+ "dims_src": "[C] FABLE-PLAN-2040.md:14.7 row 7 (Coder sets, plain-step window, read at 111K, two-session window). The ctx of Coder, plain step and sessions is [U]; no fact rule of DeepSeek reads it (experts_on_host and disk_reads depend on the model bytes only)",
+ "tok_step_prior": {
+  "kind": "lookup",
+  "lo": 1.1,
+  "hi": 1.6,
+  "src": "[C] dsv41-final-dim-1.log WINDOW rows: 1.14 to 1.53 tokens a step"
+ },
+ "adopted_set": "/data/apps/inkling2/one-lev/set-candidates/adopted-set.dsv41.v10.one4.env",
+ "picks_off_card_prior": {
+  "lo": 60,
+  "mid": 102.4,
+  "hi": 160
+ },
+ "picks_off_card_src": "[U] prior band; blind onboard has no pick profile. 102.4 is the measured value of PROBE-MAP.md:41-44 and is NOT used as the mid in the blind run (see emu_opt.py blind_ds)"
+}

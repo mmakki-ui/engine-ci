@@ -1,0 +1,18 @@
+{
+  "folder": "/data/apps/qwen4/kit-hs-sup-r0",
+  "item": "E7",
+  "type": "probe",
+  "card": "yes",
+  "step": "M.2",
+  "script": "/data/apps/qwen4/kit-hs-sup-r0/job-hs-sup.sh",
+  "measure": "read",
+  "name": "hs-sup-5",
+  "pred": "/data/apps/qwen4/kit-hs-sup-r0/hs-sup-5.pred.jsonl#pred:hs-sup-5:1",
+  "args": [
+    "hs-sup-5",
+    "swap-sup.json",
+    "d9047eee6c4fabd0"
+  ],
+  "timeout": 1800,
+  "text": "HS-KIT-SUP Job 5 supervisor switch Qwen4 to Inkling2 to Qwen4 via terminal/serve/server.py; card min 3 to 4 [E] per HOTSWAP-DESIGN-F2-15dec.md section 6.2"
+}

@@ -1,0 +1,37 @@
+# one-j7.txt - LD4 (FABLE-PLAN-2040 19.12 LD4): the DATA of the exit check J7 (one GGUF load). ASD-STE100.
+# Form "one-j7-1": J7|<key>|<value>|<source>. "#" starts a comment line. Nothing here runs: it is the data that the job script and the
+# scorer read. No queue line, no card job. A row marked OWED names work that is not a data file (it is not done here).
+FORM|one-j7-1
+# ---- the job that exists (mode j7 of ink_one_job.sh)
+J7|job.name|ink-exit-j7-1|desk joblib-p16-cand/one/ink-exit-j7-1.fields.json:10
+J7|job.mode|j7|desk joblib-p16-cand/one/ink-exit-j7-1.fields.json:12-16
+J7|job.lib_pin|e047313d62215bc6|desk joblib-p16-cand/one/ink-exit-j7-1.fields.json:12-16
+J7|job.timeout_s|6380|desk joblib-p16-cand/one/ink-exit-j7-1.fields.json:18
+J7|job.package|strata-one-v1 (default J7_PKG)|desk exec/d6/one/ink_one_job.sh:105
+J7|job.ctx|16384 (job header) - the plan form is 8K + 64K|desk exec/d6/one/ink_one_job.sh:12
+J7|job.legs|17 legs, 850 s|desk joblib/README.md:222
+# ---- the file of record
+J7|gguf.file|/data/models/gguf/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf|desk exec/d6/one/ink_one_job.sh:105
+J7|gguf.bytes|11425259648|box: ls -l /data/models/gguf, 5 Dec 2026
+J7|gguf.alt.IQ3_XXS|10608205952|box: ls -l /data/models/gguf, 5 Dec 2026
+J7|gguf.alt.IQ2_S|8975863424|box: ls -l /data/models/gguf, 5 Dec 2026
+J7|gguf.alt.Q2_K_XL|9792516224|box: ls -l /data/models/gguf, 5 Dec 2026
+J7|deepseek.gguf|none in /data/models/gguf (grep of deepseek, ds4, v4: no row); the DeepSeek pack path is not read - unverified|box: ls /data/models/gguf, 5 Dec 2026
+# ---- switches (the sides of the job; verbatim)
+J7|sw.gguf|INK_FAMILY=1 INK_E2_GGUF=1 INK_E2_TIERED=1|desk exec/d6/one/ink_one_job.sh:108
+J7|sw.L|INK_LBX=1|desk exec/d6/one/ink_one_job.sh:108
+J7|sw.T|INK_LBX=1 INK_LBX_TC=1|desk exec/d6/one/ink_one_job.sh:108
+J7|sw.U|INK_LBX=1 INK_LBX_TC=1 INK_UQK=1|desk exec/d6/one/ink_one_job.sh:108
+J7|sw.D|INK_LBX=1 INK_LBX_TC=1 INK_DF2G=1 INK_TAP_VISITS=5,23,41,48|desk exec/d6/one/ink_one_job.sh:108
+J7|sw.lane|STRATA_ONE_UQK=1 STRATA_ONE_LANE=auto STRATA_ONE_ROUTE=cpu|desk exec/d6/one/ink_one_job.sh:106
+J7|sw.lowbit|STRATA_ONE_UQK=1 STRATA_ONE_LOWBIT=count:100|desk exec/d6/one/ink_one_job.sh:107
+# ---- rows that LD4 adds for the loader units (data for LD1, LD2, LD3; the job script does not read them yet)
+J7|ld.place|STRATA_ONE_PLACE=1 on the GGUF file, 8K and 64K; the fact m.container=gguf must hold in the STATE line|SCOPE-B-LEVER-MAP.md:96
+J7|ld.release|STRATA_ONE_LOAD_RELEASE=1 against unset, same file: the RSS peak of the load is the check; no timed leg|LEVER-LEDGER.md:396
+J7|ld.release.parent|unset = no release (parent path of this tree); the answer key must be equal|LEVER-LEDGER.md:396
+J7|ld.release.class|A (the key is equal)|LEVER-LEDGER.md:396
+J7|ld.rss.line|the RSS line of the GGUF load: peak RSS in MiB from /proc/self/status VmHWM at the end of the load|unverified (the line name is not read in the tree)
+J7|ld.second.caller|DeepSeek GGUF load reads STRATA_ONE_LOAD_RELEASE through LD3; no DeepSeek file on the box in /data/models/gguf|MERGED RULE 19.12.10 item 1
+# ---- OWED (not data files)
+J7|owed.64k|the 64K block of mode j7 is not in ink_one_job.sh (its ctx is 16384); the job script is not a data file|desk exec/d6/one/ink_one_job.sh:12
+J7|owed.release_legs|the legs ld.place and ld.release need a script change (a new file name, never a write over a shared job script: plan 19.3 step 2)|FABLE-PLAN-2040.md:1105

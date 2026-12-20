@@ -1,0 +1,75 @@
+name: Engine units
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: engine-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ${{ matrix.group == 'winjob' && 'windows-2025' || startsWith(matrix.group, 'host') && 'ubuntu-26.04' || 'ubuntu-24.04' }}
+    timeout-minutes: ${{ startsWith(matrix.group, 'build-') && 180 || 35 }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        group: ["winjob", "build-ink", "build-ds", "build-q4", "cuda01", "cuda02", "pyserve1", "pyserve2", "pyserve3", "pyserve4", "pytools", "integrity", "host01", "host02", "host03", "host04", "host05", "host06", "host07", "host08"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - if: startsWith(matrix.group, 'host')
+        run: |
+          g++ --version
+          test "$(g++ -dumpversion)" = 15
+      - uses: actions/setup-python@v5
+        if: startsWith(matrix.group, 'py') || matrix.group == 'winjob'
+        with:
+          python-version: '3.14'
+      - if: startsWith(matrix.group, 'py')
+        run: >-
+          python3 -m pip install --index-url https://pypi.org/simple --only-binary=:all: regex==2026.9.10 pytest==8.4.2 pillow==12.0.0 numpy==2.3.5 jinja2==3.1.6 pyyaml==6.0.3 requests tqdm==4.67.1 jsonschema==4.25.1 anthropic==0.75.0
+      - if: matrix.group == 'winjob'
+        run: >-
+          python -m pip install --only-binary=:all: pytest==8.4.2 psutil==7.1.3
+      - if: matrix.group == 'pyserve1' || matrix.group == 'pyserve4'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund puppeteer-core@24.31.0
+          echo "WEBTEST_MODULES=$RUNNER_TEMP/browser" >> "$GITHUB_ENV"
+          curl --fail --silent --show-error --location --retry 3 -o "$RUNNER_TEMP/chrome.zip" https://storage.googleapis.com/chrome-for-testing-public/142.0.7444.175/linux64/chrome-linux64.zip
+          echo "855d228f4918b9e21b059a3ab6785a2217489dc570d220d73c4fa667c83b4582  $RUNNER_TEMP/chrome.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP/browser"
+          echo "CHROME_BIN=$RUNNER_TEMP/browser/chrome-linux64/chrome" >> "$GITHUB_ENV"
+      - if: startsWith(matrix.group, 'cuda') || startsWith(matrix.group, 'build-')
+        run: |
+          curl -fsSL --retry 3 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb -o /tmp/key.deb
+          echo 'd2a6b11c096396d868758b86dab1823b25e14d70333f1dfa74da5ddaf6a06dba  /tmp/key.deb' | sha256sum -c -
+          sudo dpkg -i /tmp/key.deb
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cuda-nvcc-13-0 cuda-cudart-dev-13-0 cuda-driver-dev-13-0 cuda-cccl-13-0 libcublas-dev-13-0
+      - if: startsWith(matrix.group, 'pyserve')
+        run: python3 ci/fonts.py
+      - name: Run each unit and retain all verdicts
+        env:
+          RECEIPTS: ${{ runner.temp }}/receipts.jsonl
+          UNIT_GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then python ci/unit.py "$UNIT_GROUP"; else python3 ci/unit.py "$UNIT_GROUP"; fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipts-${{ matrix.group }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipts.jsonl
+          if-no-files-found: error
+          retention-days: 2
+
+      - if: success() && startsWith(matrix.group, 'build-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: linked-${{ matrix.group }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/linked/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

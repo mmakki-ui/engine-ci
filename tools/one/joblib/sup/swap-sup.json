@@ -1,0 +1,215 @@
+{
+  "form": "hs-sup-1",
+  "sup_form": "hs-sup-1",
+  "job_id": "hs-sup-5",
+  "family": "qwen4+inkling2",
+  "mode": "sup-switch",
+  "note": "DATA for HS-KIT-SUP (Job 5: Qwen4 -> Inkling2 -> Qwen4 via terminal/serve/server.py). Governed by PLAN-BENCH-16dec.md M.2 (:851), HOTSWAP-DESIGN-F2-15dec.md section 6.2 (:332), and HOTSWAP-F2-AMEND-15dec.md. Calls tools/one/joblib/one/one_swap_driver.py.",
+  "card_min_est": "3 to 4 min (ESTIMATE: 3 loads + 3 short HTTP streams; HOTSWAP-DESIGN-F2-15dec.md:332, PLAN-BENCH-16dec.md:851)",
+  "root": "/data/apps/inkling2",
+  "engine": {
+    "proc": "strata-inkling",
+    "bin": "{root}/build/ink-one-y-int17cl/strata-inkling",
+    "build_pass": "{root}/build/ink-one-y-int17cl/build-pass.json",
+    "args": [
+      "--serve",
+      "--native",
+      "{file:sq15}",
+      "--parallel",
+      "1",
+      "--max-context",
+      "32768"
+    ],
+    "env": [
+      "INK_SWAP=1",
+      "INK_SWAP_MODEL=1",
+      "INK_TRACE=1",
+      "STRATA_ONE_TRACE=1",
+      "STRATA_ONE_MODEL={root}/build/ink-one-y-int17cl/ink.model-facts.txt",
+      "STRATA_ONE_PROFILE={root}/build/ink-one-y-int17cl/one-profile.txt",
+      "STRATA_ONE_PAIR={root}/build/ink-one-y-int17cl/pair-msi-stealth16-a1vig-ink.txt"
+    ],
+    "set": {
+      "file": "{job}/set-candidates/adopted-set.inkling2.v17.env",
+      "version": 17,
+      "pkg": "ink-one-v2",
+      "sha16": "ccf929727a29880e",
+      "prefixes": [
+        "INK_",
+        "STRATA_ONE_"
+      ]
+    },
+    "ready_s": 600,
+    "drafter": true,
+    "src": "BOX-E7 ink-one-y-int17cl (BOX-E4-r0.md:30) and swap-ink-int17cl.json:6-41"
+  },
+  "files": {
+    "sq15": {
+      "path": "/data/apps/inkling2-REDACTED/Inkling-2-Mini-SQ-15.strata",
+      "sha256": "2ea32eed533afba257e2cbee7b073dc2c3da80fe55d1d2d794779b5498e30737",
+      "src": "swap-ink-int17cl.json:43-47"
+    },
+    "q4_s1": {
+      "path": "/data/models/gguf/Qwen4-35B-A3B-GSQ-RCO/Q3_K/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf",
+      "sha256": "9dfb9b4696d471f16497e8053fd209550858f3dd64ebee7e2572a6e76cfc54f5",
+      "src": "strata-jobs.json:49"
+    },
+    "q4_s2": {
+      "path": "/data/models/gguf/Qwen4-35B-A3B-GSQ-RCO/Q3_K/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00002-of-00002.gguf",
+      "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+      "src": "strata-jobs.json:50"
+    }
+  },
+  "sets": {
+    "b1": {
+      "dir": "{root}/replay/ink-rt8k-v1",
+      "split": "measure",
+      "manifest_sha256": "71d608563458edfbbd970695fa5c4ff071a5307a95160b87c963c0493882fb86",
+      "src": "swap-ink-int17cl.json:64-70"
+    }
+  },
+  "pc": {
+    "dir": "{root}/pc",
+    "glob": "pc-*.txt",
+    "rows": []
+  },
+  "qwen4": {
+    "tag": "qwen4-one-y-int17c",
+    "pkg": "/data/apps/one-engine/e4-q4/pkg/qwen4-one-y-int17c",
+    "bin": "/data/apps/one-engine/e4-q4/pkg/qwen4-one-y-int17c/strata-qwen4",
+    "build_pass": "/data/apps/one-engine/e4-q4/pkg/qwen4-one-y-int17c/build-pass.json",
+    "bin_sha256": "33ee52b3566c1d896581770a53f2f5131d025e93f45870993e019d152e37928c",
+    "facts": "/data/apps/one-engine/e4-q4/pkg/qwen4-one-y-int17c/qwen4.model-facts.txt",
+    "profile": "/data/apps/one-engine/e4-q4/q4/src/engine/data/one/one-profile.txt",
+    "pair": "/data/apps/one-engine/e4-q4/q4/src/engine/data/one/pair-msi-stealth16-a1vig-q4.txt",
+    "tokenizer": "/data/apps/qwen4/strata-0232/grid/data/packs/qwen4-35b-a3b-gsq-rco-q3_k/tokenizer",
+    "model_id": "qwen4-35b-a3b-q3k",
+    "family": "qwen4",
+    "arch": "qwen4exp",
+    "ld_library_path": "/data/apps/cuda-13.0/lib64",
+    "extra_args": [
+      "--serve",
+      "--model",
+      "/data/models/gguf/Qwen4-35B-A3B-GSQ-RCO/Q3_K/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf",
+      "--model",
+      "/data/models/gguf/Qwen4-35B-A3B-GSQ-RCO/Q3_K/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00002-of-00002.gguf",
+      "--model-facts",
+      "/data/apps/one-engine/e4-q4/pkg/qwen4-one-y-int17c/qwen4.model-facts.txt",
+      "--max-slots",
+      "1",
+      "--max-context",
+      "4096"
+    ],
+    "env": {
+      "STRATA_NO_PRESET": "1",
+      "STRATA_ONE_PROFILE": "/data/apps/one-engine/e4-q4/q4/src/engine/data/one/one-profile.txt",
+      "STRATA_ONE_PAIR": "/data/apps/one-engine/e4-q4/q4/src/engine/data/one/pair-msi-stealth16-a1vig-q4.txt",
+      "STRATA_ONE_PC": "msi-stealth16-a1vig",
+      "STRATA_ONE_LANE": "off"
+    },
+    "sampling": {
+      "temperature": 0.0
+    },
+    "files": [
+      {
+        "name": "q4_s1",
+        "path": "/data/models/gguf/Qwen4-35B-A3B-GSQ-RCO/Q3_K/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf",
+        "sha256": "9dfb9b4696d471f16497e8053fd209550858f3dd64ebee7e2572a6e76cfc54f5"
+      },
+      {
+        "name": "q4_s2",
+        "path": "/data/models/gguf/Qwen4-35B-A3B-GSQ-RCO/Q3_K/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00002-of-00002.gguf",
+        "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+      }
+    ],
+    "src": "BOX-E4-r0.md:28; s3_pkg.sh:74-86; u0q4-rows.json:38,55; strata-jobs.json:49-50; server.py:4465-4469,9097-9181"
+  },
+  "inkling2": {
+    "tag": "ink-one-y-int17cl",
+    "pkg": "/data/apps/inkling2/build/ink-one-y-int17cl",
+    "bin": "{root}/build/ink-one-y-int17cl/strata-inkling",
+    "bin_sha256": "b6bdc95995e3316ced0eb5dd323755dbb0ec01f2eacb50839f7a650d25de122e",
+    "bin_sha256_src": "box rehearse.json:3 (BOX-E4-r0.md:30 and e7_end.out:13 dropped '3' at offset 24)",
+    "facts": "{root}/build/ink-one-y-int17cl/ink.model-facts.txt",
+    "profile": "{root}/build/ink-one-y-int17cl/one-profile.txt",
+    "pair": "{root}/build/ink-one-y-int17cl/pair-msi-stealth16-a1vig-ink.txt",
+    "model_id": "inkling2-sq15",
+    "family": "inkling2",
+    "arch": "inkling2_loop",
+    "enable_thinking": false,
+    "extra_args": [
+      "--serve",
+      "--native",
+      "/data/apps/inkling2-REDACTED/Inkling-2-Mini-SQ-15.strata",
+      "--parallel",
+      "1",
+      "--max-context",
+      "32768"
+    ],
+    "env": {
+      "STRATA_NO_PRESET": "1",
+      "STRATA_ONE_MODEL": "{root}/build/ink-one-y-int17cl/ink.model-facts.txt",
+      "STRATA_ONE_PROFILE": "{root}/build/ink-one-y-int17cl/one-profile.txt",
+      "STRATA_ONE_PAIR": "{root}/build/ink-one-y-int17cl/pair-msi-stealth16-a1vig-ink.txt",
+      "STRATA_ONE_TRACE": "1"
+    },
+    "files": [
+      {
+        "name": "sq15",
+        "path": "/data/apps/inkling2-REDACTED/Inkling-2-Mini-SQ-15.strata",
+        "sha256": "2ea32eed533afba257e2cbee7b073dc2c3da80fe55d1d2d794779b5498e30737"
+      }
+    ],
+    "src": "BOX-E4-r0.md:30; swap-ink-int17cl.json:8-47"
+  },
+  "pc_state": {
+    "env_file": "{job}/set-candidates/adopted-set.inkling2.v17.env",
+    "rows": []
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18421,
+    "queue_beat_expect": 1,
+    "ready_timeout_s": 180,
+    "swap_timeout_s": 180,
+    "req_timeout_s": 180,
+    "req1_max_tokens": 96,
+    "req2_max_tokens": 32,
+    "req3_max_tokens": 96,
+    "req1_prompt": "Think step by step and list 5 prime numbers cleanly.",
+    "req2_prompt": "Reply with the single word OK.",
+    "req3_prompt": "Think carefully and state what 7 * 8 equals."
+  },
+  "job5_pass_rows": [
+    {
+      "id": "REQ1_UNCUT",
+      "src": "HOTSWAP-DESIGN-F2-15dec.md:332",
+      "rule": "Request 1 finishes uncut on Qwen4 with thinking ON"
+    },
+    {
+      "id": "SWAP1_B2_INK",
+      "src": "HOTSWAP-DESIGN-F2-15dec.md:332; HOTSWAP-F2-AMEND-15dec.md:107-125",
+      "rule": "POST /v1/admin/swap-model replaces process Qwen4 -> Inkling2 cleanly"
+    },
+    {
+      "id": "REQ2_KEEPALIVE_INK",
+      "src": "HOTSWAP-DESIGN-F2-15dec.md:332; server.py:422,7960-8010",
+      "rule": "Request 2 stays connected via SSE keepalives during drain/swap and completes on Inkling2 with enable_thinking=False"
+    },
+    {
+      "id": "SWAP2_B2_Q4",
+      "src": "HOTSWAP-DESIGN-F2-15dec.md:332; HOTSWAP-F2-AMEND-15dec.md:107-143",
+      "rule": "POST /v1/admin/swap-model replaces process Inkling2 -> Qwen4 cleanly with both shards verified"
+    },
+    {
+      "id": "REQ3_THINK_RELOADED",
+      "src": "HOTSWAP-DESIGN-F2-15dec.md:332; BOX-E7-r0.md:62",
+      "rule": "Request 3 completes on reloaded Qwen4 with <think>/</think> or reasoning_content reloaded"
+    },
+    {
+      "id": "ZERO_LEAKED_PROCS",
+      "src": "HOTSWAP-DESIGN-F2-15dec.md:332",
+      "rule": "Zero leaked server or GPU engine child processes after clean shutdown"
+    }
+  ]
+}

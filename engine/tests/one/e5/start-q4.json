@@ -1,0 +1,50 @@
+{
+  "engine": {
+    "env_fixed": {
+      "STRATA_ONE_PC": "/data/apps/inkling2/pc/pc-msi-stealth16-a1vig.txt",
+      "STRATA_ONE_LANE": "off"
+    },
+    "pair_add": {
+      "pair.kv.range_mib": "704"
+    }
+  },
+  "modes": {
+    "SMOKE6": {
+      "legs": [
+        {
+          "name": "T3",
+          "pair": {},
+          "env": {
+            "STRATA_ONE_TRACE": "@LEG@/trace"
+          }
+        },
+        {
+          "name": "T3A",
+          "pair": {
+            "pair.pool.init_mib": "6144"
+          },
+          "env": {
+            "STRATA_ONE_TRACE": "@LEG@/trace",
+            "STRATA_ONE_STORE": "1"
+          }
+        },
+        {
+          "name": "T9A",
+          "pair": {},
+          "env": {
+            "STRATA_ONE_TRACE": "@LEG@/trace",
+            "STRATA_ONE_DRAFTER": "mtp-q4"
+          }
+        },
+        {
+          "name": "T9B",
+          "pair": {},
+          "env": {
+            "STRATA_ONE_TRACE": "@LEG@/trace",
+            "STRATA_ONE_DRAFTER": "mtp-q4,lookup"
+          }
+        }
+      ]
+    }
+  }
+}

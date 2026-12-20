@@ -1,0 +1,302 @@
+{
+ "form": "one-calib-1",
+ "note": "DATA: the probe table of the calibration jobs. No PC or model name is in one_calib.py. A probe has sources (first source with data wins; newest file by name), and the keys it must give. A key with no value is written as NOVERDICT, never as a default.",
+ "power_readers": {
+  "cooler_boost": "/sys/devices/platform/msi-ec/cooler_boost"
+ },
+ "pc_key": {
+  "vendor_alias": {
+   "Micro-Star International Co., Ltd.": "msi"
+  },
+  "drop_words": [
+   "ai",
+   "studio",
+   "laptop"
+  ]
+ },
+ "bands": [
+  {
+   "match": "pc.link.",
+   "rel": 0.05
+  },
+  {
+   "match": "pc.ram.",
+   "rel": 0.15
+  },
+  {
+   "match": "pc.ssd.",
+   "rel": 0.1
+  },
+  {
+   "match": "pair.lane.",
+   "rel": 0.15
+  },
+  {
+   "match": "pair.route.",
+   "rel": 0.15
+  }
+ ],
+ "band_default_rel": 0.1,
+ "band_skip": [
+  "pc.cpu.core_kind.",
+  "pc.host."
+ ],
+ "probes": {
+  "facts": {
+   "sources": [
+    {
+     "glob": "machine-*.jsonl",
+     "parser": "machine_facts"
+    }
+   ],
+   "keys": [
+    "pc.cpu.model",
+    "pc.cpu.threads",
+    "pc.cpu.governor",
+    "pc.mem.total_gb",
+    "pc.mem.thp",
+    "pc.gpu.0.vram_mib",
+    "pc.power.cpu_governor"
+   ]
+  },
+  "ram": {
+   "sources": [
+    {
+     "glob": "machine-*.jsonl",
+     "parser": "machine_ram",
+     "guard": "machine_free"
+    }
+   ],
+   "prefixes": [
+    {
+     "prefix": "pc.ram.copy_gbps.t",
+     "min": 2
+    }
+   ]
+  },
+  "ssd": {
+   "sources": [
+    {
+     "glob": "machine-*.jsonl",
+     "parser": "machine_ssd",
+     "guard": "machine_free"
+    }
+   ],
+   "prefixes": [
+    {
+     "prefix": "pc.ssd.mbps.qd",
+     "min": 2
+    }
+   ]
+  },
+  "h2d": {
+   "sources": [
+    {
+     "glob": "machine-*.jsonl",
+     "parser": "machine_h2d",
+     "guard": "machine_free"
+    },
+    {
+     "glob": "*.pcie.log",
+     "parser": "pcie_text"
+    }
+   ],
+   "keys": [
+    "pc.link.h2d.alloc.mb128_gbps",
+    "pc.link.h2d.reg4k.mb128_gbps",
+    "pc.link.h2d.regthp.mb128_gbps",
+    "pc.link.d2h.alloc.mb128_gbps"
+   ]
+  },
+  "gpu_cc": {
+   "sources": [
+    {
+     "glob": "calib-gpu_cc-*.jsonl",
+     "parser": "calib_value"
+    }
+   ],
+   "keys": [
+    "pc.gpu.0.cc"
+   ]
+  },
+  "free_2m": {
+   "sources": [
+    {
+     "glob": "calib-free_2m-*.jsonl",
+     "parser": "calib_value"
+    }
+   ],
+   "keys": [
+    "pc.mem.free_2m_blocks"
+   ]
+  },
+  "power": {
+   "sources": [
+    {
+     "glob": "calib-power-*.jsonl",
+     "parser": "calib_value"
+    }
+   ],
+   "keys": [
+    "pc.power.cooler_boost",
+    "pc.power.gpu_clock_lock"
+   ]
+  },
+  "direct_dma": {
+   "sources": [
+    {
+     "glob": "calib-ab-direct_dma-*.jsonl",
+     "parser": "calib_ab"
+    },
+    {
+     "glob": "read-profile*.jsonl",
+     "parser": "read_profile"
+    }
+   ],
+   "keys": [
+    "pc.verdict.direct_dma"
+   ],
+   "switch": "STRATA_ONE_STAGE",
+   "arms": {
+    "on": "dma",
+    "off": "off"
+   },
+   "record_switch": "DS4_DIRECT_DMA"
+  },
+  "io_pcores": {
+   "sources": [
+    {
+     "glob": "calib-ab-io_pcores-*.jsonl",
+     "parser": "calib_ab"
+    },
+    {
+     "glob": "read-profile*.jsonl",
+     "parser": "read_profile"
+    }
+   ],
+   "keys": [
+    "pc.verdict.io_pcores"
+   ],
+   "switch": "STRATA_ONE_STAGE",
+   "arms": {
+    "on": "pcores",
+    "off": "off"
+   },
+   "record_switch": "DS4_IO_PCORES"
+  },
+  "v_stage_thp": {
+   "derive": {
+    "key": "pc.verdict.stage_thp",
+    "num": "pc.link.h2d.regthp.mb128_gbps",
+    "den": "pc.link.h2d.alloc.mb128_gbps",
+    "rule": "ratio_ge",
+    "ratio": 1.15,
+    "yes": "YES",
+    "no": "NO"
+   }
+  },
+  "lane": {
+   "sources": [
+    {
+     "glob": "*lanebench*.jsonl",
+     "parser": "lane_kern2"
+    }
+   ],
+   "prefixes": [
+    {
+     "prefix": "pair.lane.",
+     "min": 2
+    }
+   ]
+  },
+  "lane_rb": {
+   "note": "U-LANE-ROWS (16 Dec 2026): the 2 rows of the job size of the CPU lane. The records come from tools/one/calib/lane/lane_rb_bench.cpp (kind lane_rb, file lanebench-*.jsonl; CALIB_LANE_CMD of one_calib.sh runs tools/one/calib/lane/lane_rb_cmd.sh). Rule of p_lane_rb: the candidates that every type pair holds; the least sum of ms over the type pairs; a tie goes to the least rb. 'plain' = the keys that are also written as plain rows 'key value' (the form that the engine loader strata_oc_load_kv reads). Only the pair tags that name this probe in modes.pair.tags use it.",
+   "sources": [
+    {
+     "glob": "*lanebench*.jsonl",
+     "parser": "lane_rb"
+    }
+   ],
+   "keys": [
+    "pair.lane.rb_gu",
+    "pair.lane.rb_dn"
+   ],
+   "plain": [
+    "pair.lane.rb_gu",
+    "pair.lane.rb_dn"
+   ]
+  },
+  "route": {
+   "sources": [
+    {
+     "glob": "calib-route-*.jsonl",
+     "parser": "calib_value"
+    }
+   ],
+   "keys": [
+    "pair.route.t_link_ms",
+    "pair.route.t_card_ms",
+    "pair.route.stage_copy_gbps",
+    "pair.route.cpu_open_ms",
+    "pair.lane.ref_bytes"
+   ]
+  },
+  "split": {
+   "sources": [
+    {
+     "glob": "calib-split-*.jsonl",
+     "parser": "calib_value"
+    }
+   ],
+   "keys": [
+    "pair.vsplit"
+   ]
+  }
+ },
+ "precondition": {
+  "note": "the calibration runs only on a free box. min_avail_frac 0.65 is [E]: real records give 0.96 and 0.74 (free) and 0.17 (loaded, 213614); no record lies between 0.17 and 0.74, so the edge has no data (RED). max_load1 1.0 is [E]: no record holds a load average (0 real cases). Only 1 free record (222325) holds ram values.",
+  "min_avail_frac": 0.65,
+  "max_load1": 1.0,
+  "min_cpu_idle_frac": 0.90,
+  "idle_note": "[E] INSTANT check (REDACTED 23:3x, box facts 23:36): the CPU idle fraction over 2 s from /proc/stat; the 1-minute load average stays above 1.0 for about 3 min after an engine job and refused card lines 3 times. The load average decides only when /proc/stat is not readable. 0.90 has no record of a free box (RED)."
+ },
+ "ab": {
+  "note": "A/B verdict of a switch: the legs are ABBA on one read job; on = the switch set to 1. YES only when the mean read_ms gain is at least gain_rel and every on rep is faster than every off rep. gain_rel is [E] (no record of record sets it).",
+  "min_reps": 2,
+  "gain_rel": 0.03
+ },
+ "modes": {
+  "pc": {
+   "file": "pc",
+   "probes": [
+    "facts",
+    "ram",
+    "ssd",
+    "h2d",
+    "gpu_cc",
+    "free_2m",
+    "power",
+    "direct_dma",
+    "io_pcores",
+    "v_stage_thp"
+   ]
+  },
+  "pair": {
+   "file": "pair",
+   "probes": [
+    "lane",
+    "route",
+    "split"
+   ],
+   "tags": {
+    "q4": [
+     "lane_rb",
+     "route",
+     "split"
+    ]
+   }
+  }
+ },
+ "ab_env_note": "AXIS 1: the probe legs set the CORE switch STRATA_ONE_STAGE (the alias rows of wp2/one-alias.rows.wp2.txt, keys DS4_DIRECT_DMA and DS4_IO_PCORES, map them to it), so one probe runs on every engine that has the core. The value of each arm (arms) is [U]: the value map of STRATA_ONE_STAGE per old switch is owed by WP4 (the alias rows hold '-'). record_switch is the OLD name that the real records of the DeepSeek engine hold (read-profile.jsonl); the parser read_profile reads those rows.",
+ "power_note": "The PC file also holds plain rows 'power.<name> <value>' (cooler_boost, cpu_governor, gpu_clock_lock): the form jl_pc_state of the job library reads (WP11 HANDBACK.wp11.md item 6). cpu_governor comes from the machine record; cooler_boost and gpu_clock_lock come from the host-profile/fans-max state the job reads (REBASE-V16-CHECKLIST.md item 17). A row with no record is NOVERDICT and has no plain row."
+}

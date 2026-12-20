@@ -1,0 +1,174 @@
+# retire-list.tsv - the retire list of FABLE-CONSOLIDATION-BUILD-PLAN.md section 1.6 as data. WP12, 29 Nov 2026. ASD-STE100.
+# Read by clean_check.py retire. Form: ID|KIND|ITEM|CHECK|ARG|REPLACED_BY
+# CHECK absent-glob : ARG = globs (";" between them) relative to the product tree root; DONE when no file matches.
+# CHECK absent-text : ARG = GLOB::TEXT; DONE when TEXT is in no file that the glob matches.
+# CHECK manifest    : the item is outside the product tree (box, desk copy) or a code range; DONE only by a row of the archive manifest
+#                     (ID|archive path|sha256) whose file exists with that sha. A retired item moves to an archive folder; no record,
+#                     result folder or GOAL-GAP row is deleted. A delete needs the word of Mo.
+# Sources of the rows: plan 1.6 lines 168-179 [C]. The plan names 5 core files in OC; WP0 found 7 [C] wp0/HANDBACK.wp0.md item 4: the glob takes all.
+R01|trees|The separate DeepSeek fork as a build source|manifest|-|one/p1
+R02|trees|desk\f1-continuation\src|manifest|-|one/p1
+R03|trees|the desk V16 copy|manifest|-|one/p1
+R04|trees|box build trees onecore1 to 3, b139 oc2 and oc3, lanev50one|manifest|-|one/p1
+R05|trees|scratch OC and DSO|manifest|-|one/p1
+R06|duplicate core files|engine/src/inkling2/core/one_*.hpp|absent-glob|engine/src/inkling2/core/one_*.hpp|engine/src/one/core/
+R07|duplicate core files|src/dsv41/core/one_*.hpp|absent-glob|engine/src/dsv41/core/one_*.hpp;src/dsv41/core/one_*.hpp|engine/src/one/core/
+R08|second forms of one function|ink_lkp.h as a second lookup form|absent-text|engine/src/inkling2/ink_lkp.h::unordered_map|engine/src/one/core/one_lookup.hpp (U-B3a-2: ink_lkp.h is a shell over the core port; the own table type is gone)
+R09|second forms of one function|the Inkling2 own worker pool (std::thread workers of cuda/ink_hybrid.cuh start_workers)|absent-text|engine/src/inkling2/cuda/ink_hybrid.cuh::workers.emplace_back|engine/src/one/core/one_lane_pool.hpp class Pool, and one_lane_env.hpp default_threads (U-B3a-2)
+R10|second forms of one function|the two huge-page allocators (the Inkling2 raw huge-page mmap)|absent-text|engine/src/inkling2/cuda/*::MAP_HUGETLB|engine/src/one/core/one_huge.hpp one_huge_alloc (U-B3a-2)
+R11|second forms of one function|route constants 0.55 / 0.65 / 6, cuda/ink_hybrid.cuh (host expert share)|absent-text|engine/src/inkling2/cuda/ink_hybrid.cuh::0.65 : 0.55|engine/src/one/core/one_place.hpp one_route_parent_share (U-B3a-2)
+R12|patch copies|CORE1 v1, v2; CORE2 v1; CORE3 v1; the CORE4 and CORE5 drafts|absent-glob|**/patch_one_CORE1.py;**/patch_one_CORE1.v2.py;**/patch_one_CORE2.py;**/patch_one_CORE3.py;**/patch_one_CORE4.py;**/patch_one_CORE5.py|the stack list of WP0
+R13|patch copies|the .before-* files of wf29-one/b139|absent-glob|**/*.before-*|the stack list of WP0
+R14|job scripts|the 22 hand copies of the job method; the 38 scripts with clock text|manifest|-|tools/one/joblib
+R15|job scripts|stage143c.sh, stage144b.sh, stage153.sh, rescore_a4.py, patch_add*.py|absent-glob|**/stage143c.sh;**/stage144b.sh;**/stage153.sh;**/rescore_a4.py;**/patch_add*.py|tools/one/joblib
+R16|emulator|the store s1-converge/gap26|absent-glob|**/s1-converge/gap26|tools/one/emu
+R17|emulator|the lane wf29-emu and the two versions of parts26.py|manifest|-|tools/one/emu
+R18|dead rows|INK_HC2DL and INK_HC2DL2 leave set v17|absent-text|kg/adopted-set.inkling2.env::INK_HC2DL|-
+R19|method|the profile one-profile.v16.txt|absent-glob|engine/data/one/one-profile.v16.txt|engine/data/one/one-profile.txt
+R20|method|FO v2|absent-glob|docs/one/FRAMEWORK-OPERATION.v2.md|docs/one/FRAMEWORK-OPERATION.md (v3)
+H5-D5|data result|ledger row D5 (DOMAIN drafter data): result NO-CHOICE, HELD, no code|manifest|-|archive/retire/H5-D5.txt
+H5-RD2B-BODY|code body|the core body one_read_plan of row RD2b: no source in any tree|manifest|-|archive/retire/H5-RD2B-BODY.txt
+H5-NAMES|stand-in names|INK_DRL, INK_DNTC2, INK_DENSET2: patch stems, real switches INK_DRAFT_LOOPS, INK_DNTC_VERIFY, INK_DENSET_BF16|manifest|-|archive/retire/H5-NAMES.txt
+#
+# The rows of "one engine": rows R3 and R4 of engine/tests/one/e5/ONE.sh (EXECUTION-PLAN.md section 1.1; unit X-ROWS, 14 Dec 2026).
+# Form: "#ONE|" and then the 6 fields of the line above. R3 = a second body of a core mechanism in a family folder. R4 = an old loop or an old main.
+# The "#" keeps them out of the run "retire --root TREE" with no --only: 2 host tests need exit 0 from that run (state_groups_e4_test,
+# oldname_factfault_cs3_test). ONE.sh takes the "#ONE|" lines into a list of its own and gives it to "retire --list". A row leaves only with
+# its body, or by the word of Mo at X-DELETE. A row with REPLACED_BY "none in core today: move ..." needs the move into the core first.
+# Rows DS-070 and INK-029 to 033 (14 Dec 2026, unit X-MERGE): the name rule fix of the ruling ONE-MOVES section 6.2 and the class of its candidates.
+# Row DS-071 (14 Dec 2026, unit MERGE3; finding F1 of reviews/GRAPH-NEON-r0.md): the text is the CUDA call, so a new name of the cache does not close the row.
+#ONE|E5-R3-Q4-001|graph|second graph switch, no caller (e1/C1.md:102) [qwen4/qwen4_graph.hpp:17]|absent-text|engine/src/qwen4/**/*::inline bool graph_from_env(|none: dead code; core graph switch is in one/core/one_graph_host_env.hpp
+#ONE|E5-R3-Q4-002|lane+stage|second mover body (ESC-Q-EXP section 6 D6 to D9: the whole class goes) [qwen4/qwen4_moe_mover.hpp:103]|absent-text|engine/src/qwen4/**/*::class ExpertMover|one/core/one_mover.hpp
+#ONE|E5-R3-Q4-003|drafter-port|drafter port and chain loop of the old scheduler [qwen4/qwen4_mtp.cuh:344]|absent-text|engine/src/qwen4/**/*::class Qwen4MtpPort {|one/opt/one_chain.hpp
+#ONE|E5-R3-Q4-004|state|builds its own STATE record text [qwen4/qwen4_ple.hpp:172]|absent-text|engine/src/qwen4/**/*::inline std::string state_json(|one/core/one_state.hpp (strata_one_state_group_via/_num/_str)
+#ONE|E5-R3-Q4-005|scheduler|data of the old scheduler [qwen4/qwen4_sched_batch.hpp:54]|absent-text|engine/src/qwen4/**/*::struct SchedCfg {|one/core/one_sched.hpp
+#ONE|E5-R3-Q4-006|scheduler|data of the old scheduler [qwen4/qwen4_sched_batch.hpp:514]|absent-text|engine/src/qwen4/**/*::struct SchedStats {|one/core/one_sched.hpp
+#ONE|E5-R3-Q4-007|scheduler|second serve loop (server on Qwen4Sched) [qwen4/qwen4_sched_batch.hpp:757]|absent-text|engine/src/qwen4/**/*::class Qwen4SchedServer :|one/core/one_serve.hpp
+#ONE|E5-R3-Q4-008|state|state of the old T record writer (design page section 4, K7) [qwen4/qwen4_trace.hpp:62]|absent-text|engine/src/qwen4/**/*::struct State {|one/core/one_trace.hpp
+#ONE|E5-R3-Q4-009|graph|second graph capture, no call in src (e1/C1.md:102) [qwen4/qwen4_trunk.cu:199]|absent-text|engine/src/qwen4/**/*::void* capture_trunk_graph(|none: dead code
+#ONE|E5-R3-Q4-010|state|builds its own STATE record text [qwen4/qwen4_trunk.cuh:247]|absent-text|engine/src/qwen4/**/*::inline std::string head_mem_state_json(|one/core/one_state.hpp (strata_one_state_group_via/_num/_str)
+#ONE|E5-R3-DS-001|drafter-port|copy of the suffix drafter (file header: Strata's own suffix drafter as a new class) [dsv41/ds4_ctx_agree.hpp:21]|absent-text|engine/src/dsv41/**/*::class SuffixDrafterAgree {|one/core/one_lookup.hpp (drafter port)
+#ONE|E5-R3-DS-002|stage|zero-copy expert staging of its own [dsv41/ds4_kernels.cu:2533]|absent-text|engine/src/dsv41/**/*::void zc_stage(|one/core/one_dev_stage.cuh + one_stage_ring.hpp
+#ONE|E5-R3-DS-003|trace|switches of the second lane trace [dsv41/ds4_lane40.hpp:55]|absent-text|engine/src/dsv41/ds4_lane40.hpp::inline int trace_steps(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-004|trace|switches of the second lane trace [dsv41/ds4_lane40.hpp:59]|absent-text|engine/src/dsv41/ds4_lane40.hpp::inline int trace_skip(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-005|trace|record store of the second lane trace [dsv41/ds4_lane40.hpp:180]|absent-text|engine/src/dsv41/ds4_lane40.hpp::struct Trace {|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-006|lend|cache of the lent room [dsv41/ds4_model.cu:1892]|absent-text|engine/src/dsv41/**/*::struct LendCache {|none: delete in unit U11 (withdrawn cache, no move into the core: the host expert cache is one/core/one_store.hpp; ruling ESC-EVE-14dec section 2)
+#ONE|E5-R3-DS-007|stage|second stage buffer path (parent halloc and THP when the core mode is unset) [dsv41/ds4_model.cu:5314]|absent-text|engine/src/dsv41/**/*::bool stage_alloc(|one/core/one_dev_stage.cuh + one_stage_ring.hpp
+#ONE|E5-R3-DS-008|lane|lane placement and times file [dsv41/ds4_model.cu:7491]|absent-text|engine/src/dsv41/**/*::std::string lane_file(|one/core/one_lane.hpp
+#ONE|E5-R3-DS-009|lane|lane placement and times file [dsv41/ds4_model.cu:7867]|absent-text|engine/src/dsv41/**/*::bool cpu_lane_fits_ram(|one/core/one_lane.hpp
+#ONE|E5-R3-DS-010|lane|CPU lane thread tuning of its own [dsv41/ds4_model.cu:8308]|absent-text|engine/src/dsv41/**/*::struct LaneCfg {|one/core/one_lane.hpp
+#ONE|E5-R3-DS-011|lane|CPU lane thread tuning of its own [dsv41/ds4_model.cu:8313]|absent-text|engine/src/dsv41/**/*::std::vector<LaneCfg> lane_cfgs(|one/core/one_lane.hpp
+#ONE|E5-R3-DS-012|lane|CPU lane thread tuning of its own [dsv41/ds4_model.cu:8423]|absent-text|engine/src/dsv41/**/*::void tune_lane(|one/core/one_lane.hpp
+#ONE|E5-R3-DS-013|trace|second lane trace [dsv41/ds4_model.cu:10130]|absent-text|engine/src/dsv41/**/*::bool lane40_round(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-014|trace|second lane trace [dsv41/ds4_model.cu:10172]|absent-text|engine/src/dsv41/**/*::void lane40_setup(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-015|trace|second lane trace [dsv41/ds4_model.cu:10185]|absent-text|engine/src/dsv41/**/*::void lane40_begin(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-016|trace|second lane trace [dsv41/ds4_model.cu:10194]|absent-text|engine/src/dsv41/**/*::void lane40_end(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-017|trace|second lane trace [dsv41/ds4_model.cu:10198]|absent-text|engine/src/dsv41/**/*::void lane40_published(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-018|lane|CPU lane driver with the stream split [dsv41/ds4_model.cu:12435]|absent-text|engine/src/dsv41/**/*::void serve_lane(|one/core/one_lane.hpp + one_lane_pool.hpp
+#ONE|E5-R3-DS-019|lane|stream lane of its own [dsv41/ds4_model.cu:12776]|absent-text|engine/src/dsv41/**/*::struct LaneDev {|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-020|lane|stream lane of its own [dsv41/ds4_model.cu:12795]|absent-text|engine/src/dsv41/**/*::struct LaneRetime {|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-021|lane|stream lane of its own [dsv41/ds4_model.cu:12805]|absent-text|engine/src/dsv41/**/*::struct LaneAB {|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-022|lane|stream lane of its own [dsv41/ds4_model.cu:12811]|absent-text|engine/src/dsv41/**/*::struct LaneCls {|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-023|lane|stream lane of its own [dsv41/ds4_model.cu:12835]|absent-text|engine/src/dsv41/**/*::struct LaneJob {|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-024|lane|stream lane of its own [dsv41/ds4_model.cu:12853]|absent-text|engine/src/dsv41/**/*::struct LaneTake {|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-025|lane|stream lane of its own [dsv41/ds4_model.cu:12873]|absent-text|engine/src/dsv41/**/*::int lane_class(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-026|lane|stream lane of its own [dsv41/ds4_model.cu:12875]|absent-text|engine/src/dsv41/**/*::static bool lane_layer_ok(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-027|lane|stream lane of its own [dsv41/ds4_model.cu:12878]|absent-text|engine/src/dsv41/**/*::std::string lane_fmt(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-028|lane|stream lane of its own [dsv41/ds4_model.cu:12882]|absent-text|engine/src/dsv41/**/*::std::string lane_dev_key(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-029|lane|stream lane of its own [dsv41/ds4_model.cu:12895]|absent-text|engine/src/dsv41/**/*::void lane_put(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-030|lane|stream lane of its own [dsv41/ds4_model.cu:12905]|absent-text|engine/src/dsv41/**/*::bool lane_alloc(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-031|lane|stream lane of its own (frees its staging slots) [dsv41/ds4_model.cu:12949]|absent-text|engine/src/dsv41/**/*::void lane_free(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-032|lane|stream lane of its own [dsv41/ds4_model.cu:12963]|absent-text|engine/src/dsv41/**/*::void lane_copy(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-033|lane|stream lane of its own [dsv41/ds4_model.cu:13003]|absent-text|engine/src/dsv41/**/*::pcie::Mats lane_mats(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-034|lane|stream lane of its own [dsv41/ds4_model.cu:13013]|absent-text|engine/src/dsv41/**/*::void lane_go(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-035|lane|stream lane of its own [dsv41/ds4_model.cu:13031]|absent-text|engine/src/dsv41/**/*::unsigned lane_wait(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-036|lane|stream lane of its own [dsv41/ds4_model.cu:13038]|absent-text|engine/src/dsv41/**/*::void lane_publish(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-037|lane|stream lane of its own [dsv41/ds4_model.cu:13059]|absent-text|engine/src/dsv41/**/*::bool lane_warm(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-038|lane|stream lane of its own [dsv41/ds4_model.cu:13068]|absent-text|engine/src/dsv41/**/*::void lane_take(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-039|lane|stream lane of its own [dsv41/ds4_model.cu:13176]|absent-text|engine/src/dsv41/**/*::void lane_take_win(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-040|lane|stream lane of its own [dsv41/ds4_model.cu:13267]|absent-text|engine/src/dsv41/**/*::void lane_answer(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-041|lane|stream lane of its own [dsv41/ds4_model.cu:13279]|absent-text|engine/src/dsv41/**/*::void lane_ab(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-042|lane|stream lane of its own [dsv41/ds4_model.cu:13391]|absent-text|engine/src/dsv41/**/*::void lane_note(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-043|lane|stream lane of its own [dsv41/ds4_model.cu:13419]|absent-text|engine/src/dsv41/**/*::std::string lane_vals(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-044|lane|stream lane of its own [dsv41/ds4_model.cu:13431]|absent-text|engine/src/dsv41/**/*::double lane_cpu_ms(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-045|lane|stream lane of its own [dsv41/ds4_model.cu:13453]|absent-text|engine/src/dsv41/**/*::struct LaneGpu {|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-046|lane|stream lane of its own [dsv41/ds4_model.cu:13460]|absent-text|engine/src/dsv41/**/*::bool lane_pull_cal(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-047|lane|stream lane of its own [dsv41/ds4_model.cu:13476]|absent-text|engine/src/dsv41/**/*::double lane_stream_ms(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-048|lane|stream lane of its own [dsv41/ds4_model.cu:13491]|absent-text|engine/src/dsv41/**/*::double lane_gpu_ms(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-049|lane|stream lane of its own [dsv41/ds4_model.cu:13530]|absent-text|engine/src/dsv41/**/*::bool lane_time(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-050|lane|stream lane of its own [dsv41/ds4_model.cu:13581]|absent-text|engine/src/dsv41/**/*::void lane_setup(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-051|lane|stream lane of its own [dsv41/ds4_model.cu:13592]|absent-text|engine/src/dsv41/**/*::void lane_setup_gpus(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-052|lane|stream lane of its own [dsv41/ds4_model.cu:13808]|absent-text|engine/src/dsv41/**/*::void lane_check(|none in core today: move the stream lane (pull split) into the core first
+#ONE|E5-R3-DS-053|lend|its own lend of the expert room [dsv41/ds4_model.cu:16006]|absent-text|engine/src/dsv41/**/*::bool vision_lend(|one/core/one_lend.hpp
+#ONE|E5-R3-DS-054|trace|lane profile counters of its own [dsv41/ds4_model.cu:19010]|absent-text|engine/src/dsv41/**/*::void lp_take_lane(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-DS-055|trace|entry of the second trace writers [dsv41/ds4_model.cu:19981]|absent-text|engine/src/dsv41/**/*::void Model::read_trace_request(|one/core/one_trace.hpp
+#ONE|E5-R3-DS-056|trace|entry of the second trace writers [dsv41/ds4_model.cu:19991]|absent-text|engine/src/dsv41/**/*::int Model::trace_t_mask(|one/core/one_trace.hpp
+#ONE|E5-R3-DS-057|trace|entry of the second trace writers [dsv41/ds4_model.cu:19992]|absent-text|engine/src/dsv41/**/*::std::string Model::trace_t_clock_kv(|one/core/one_trace.hpp
+#ONE|E5-R3-DS-058|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:85]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::struct Dims {|one/core/one_mover.hpp
+#ONE|E5-R3-DS-059|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:86]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::inline strata::one::HeatLayout heat_layout(|one/core/one_mover.hpp
+#ONE|E5-R3-DS-060|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:96]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::struct KvStream {|one/core/one_mover.hpp
+#ONE|E5-R3-DS-061|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:97]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::struct KvShape {|one/core/one_mover.hpp
+#ONE|E5-R3-DS-062|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:99]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::inline uint64_t kv_bytes(|one/core/one_mover.hpp
+#ONE|E5-R3-DS-063|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:108]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::inline int64_t chunks_for(|one/core/one_mover.hpp
+#ONE|E5-R3-DS-064|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:141]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::inline bool init_pool(|one/core/one_mover.hpp
+#ONE|E5-R3-DS-065|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:150]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::inline void feed_routing(|one/core/one_mover.hpp
+#ONE|E5-R3-DS-066|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:154]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::inline int64_t grow_for_kv(|one/core/one_mover.hpp
+#ONE|E5-R3-DS-067|_one_ file|copy of a mover body that was lifted into the core [dsv41/ds4_one_pool.hpp:161]|absent-text|engine/src/dsv41/ds4_one_pool.hpp::inline int64_t return_to_pool(|one/core/one_mover.hpp
+#ONE|E5-R3-DS-068|trace|second trace writer (read path) [dsv41/ds4_read_trace.hpp:140]|absent-text|engine/src/dsv41/ds4_read_trace.hpp::struct Trace {|one/core/one_trace.hpp
+#ONE|E5-R3-DS-069|trace|second trace writer (sidecar) [dsv41/ds4_trace_t.hpp:147]|absent-text|engine/src/dsv41/**/*::inline void lane_clock_sidecar(|one/core/one_trace.hpp
+#ONE|E5-R3-DS-070|drafter-port|second DSpark port object [dsv41/ds4_family.hpp:434]|absent-text|engine/src/dsv41/**/*::class Drafter {|none in core today: move first (one object one/opt/one_dspark.hpp, unit DRAFT)
+#ONE|E5-R3-DS-071|graph|CUDA graph cache of its own (lever 2a DS4_ATTN_GRAPH: AgExec, AgKey, ag_run) [dsv41/ds4_model.cu:16210]|absent-text|engine/src/dsv41/**/*::cudaGraphInstantiate(|none in core today: move the refill by cudaGraphExecUpdate into one/core/one_graph_cache.hpp first
+#ONE|E5-R3-INK-001|lend|lend of the stage buffers with no core ledger [inkling2/cuda/ink_d2pf.cuh:161]|absent-text|engine/src/inkling2/**/*::void lend_back(|one/core/one_lend.hpp
+#ONE|E5-R3-INK-002|graph+state|CUDA graph capture of its own [inkling2/cuda/ink_df2gr.cuh:150]|absent-text|engine/src/inkling2/**/*::struct GraphState {|none in core today: move the CUDA graph cache into the core first
+#ONE|E5-R3-INK-003|graph|CUDA graph cache of its own [inkling2/cuda/ink_e2.cuh:530]|absent-text|engine/src/inkling2/**/*::void clear_graphs(|none in core today: move the CUDA graph cache into the core first
+#ONE|E5-R3-INK-004|stage+state|in-graph expert staging of its own [inkling2/cuda/ink_hybrid.cuh:1047]|absent-text|engine/src/inkling2/**/*::struct InkStageState {|none in core today: move first (core stage: one/core/one_dev_stage.cuh + one_stage_ring.hpp)
+#ONE|E5-R3-INK-005|stage|in-graph expert staging of its own [inkling2/cuda/ink_hybrid.cuh:1054]|absent-text|engine/src/inkling2/**/*::__global__ void __launch_bounds__(32) k_ink_stage_plan(|none in core today: move first (core stage: one/core/one_dev_stage.cuh + one_stage_ring.hpp)
+#ONE|E5-R3-INK-006|stage|in-graph expert staging of its own [inkling2/cuda/ink_hybrid.cuh:1088]|absent-text|engine/src/inkling2/**/*::__global__ void __launch_bounds__(256) k_ink_stage_copy(|none in core today: move first (core stage: one/core/one_dev_stage.cuh + one_stage_ring.hpp)
+#ONE|E5-R3-INK-007|stage|in-graph expert staging of its own [inkling2/cuda/ink_hybrid.cuh:1113]|absent-text|engine/src/inkling2/**/*::__global__ void __launch_bounds__(32) k_ink_stage_restore(|none in core today: move first (core stage: one/core/one_dev_stage.cuh + one_stage_ring.hpp)
+#ONE|E5-R3-INK-008|stage|prefill staging buffers of its own [inkling2/cuda/ink_hybrid.cuh:2010]|absent-text|engine/src/inkling2/**/*::static size_t pf_stage_size(|one/core/one_dev_stage.cuh + one_stage_ring.hpp
+#ONE|E5-R3-INK-009|stage|prefill staging buffers of its own [inkling2/cuda/ink_hybrid.cuh:2017]|absent-text|engine/src/inkling2/**/*::bool alloc_pf_stage(|one/core/one_dev_stage.cuh + one_stage_ring.hpp
+#ONE|E5-R3-INK-010|trace|lane counters of its own trace [inkling2/cuda/ink_hybrid_gh.cuh:41]|absent-text|engine/src/inkling2/**/*::inline void lane_trace(|one/trace/one_trace_lane.hpp
+#ONE|E5-R3-INK-011|graph|CUDA graph cache of its own [inkling2/cuda/ink_runner.cuh:2664]|absent-text|engine/src/inkling2/**/*::struct GraphKey {|none in core today: move the CUDA graph cache into the core first
+#ONE|E5-R3-INK-012|graph|CUDA graph cache of its own [inkling2/cuda/ink_runner.cuh:2675]|absent-text|engine/src/inkling2/**/*::struct GraphEntry {|none in core today: move the CUDA graph cache into the core first
+#ONE|E5-R3-INK-013|graph|CUDA graph cache of its own [inkling2/cuda/ink_runner.cuh:2683]|absent-text|engine/src/inkling2/**/*::int prune_graphs_above(|none in core today: move the CUDA graph cache into the core first
+#ONE|E5-R3-INK-014|graph|CUDA graph cache of its own [inkling2/cuda/ink_runner.cuh:3940]|absent-text|engine/src/inkling2/**/*::void drop_all_graphs(|none in core today: move the CUDA graph cache into the core first
+#ONE|E5-R3-INK-015|trace|kernel trace marker of its own [inkling2/cuda/ink_trace_mark.cu:9]|absent-text|engine/src/inkling2/**/*::__global__ void k_ink_trace_mark(|none in core today: move first (core trace: one/core/one_trace.hpp)
+#ONE|E5-R3-INK-016|trace|kernel trace marker of its own [inkling2/cuda/ink_trace_mark.cu:11]|absent-text|engine/src/inkling2/**/*::void ink_trace_mark_launch(|none in core today: move first (core trace: one/core/one_trace.hpp)
+#ONE|E5-R3-INK-017|kv-pool|second KV pool (HIP backend) [inkling2/hip/ink_hip_backend.hip.cpp:224]|absent-text|engine/src/inkling2/**/*::struct VisitKvPool {|one/core/one_kv.hpp + one_session_mem.hpp
+#ONE|E5-R3-INK-018|graph|graph cache (HIP backend) [inkling2/hip/ink_hip_backend.hip.cpp:5227]|absent-text|engine/src/inkling2/**/*::void invalidate_graph(|none in core today: move the CUDA graph cache into the core first
+#ONE|E5-R3-INK-019|stage|prefill staging (HIP backend) [inkling2/hip/ink_hip_hybrid.hpp:366]|absent-text|engine/src/inkling2/**/*::bool stage_prefill_async(|one/core/one_dev_stage.cuh + one_stage_ring.hpp
+#ONE|E5-R3-INK-020|stage|prefill staging (HIP backend) [inkling2/hip/ink_hip_hybrid.hpp:377]|absent-text|engine/src/inkling2/**/*::const uint8_t* wait_prefill_stage(|one/core/one_dev_stage.cuh + one_stage_ring.hpp
+#ONE|E5-R3-INK-021|state|second declaration of the parked state type [inkling2/ink_backend.h:107]|absent-text|engine/src/inkling2/**/*::struct ParkedState {|one/core/one_serve_keep.hpp (serve::ParkedState)
+#ONE|E5-R3-INK-022|reserve|second pinned memory ledger (the #else branch) [inkling2/ink_e2.h:715]|absent-text|engine/src/inkling2/**/*::compare_exchange_weak(cur, cur + bytes)|one/core/one_huge.hpp (one_pin_reserve)
+#ONE|E5-R3-INK-023|_one_ file|park store of the old loop (core one_serve_keep.hpp:75 says it was lifted from here) [inkling2/ink_one_conv.h:51]|absent-text|engine/src/inkling2/ink_one_conv.h::struct Parked {|one/core/one_serve_keep.hpp (ParkStore)
+#ONE|E5-R3-INK-024|_one_ file|park store of the old loop (core one_serve_keep.hpp:75 says it was lifted from here) [inkling2/ink_one_conv.h:58]|absent-text|engine/src/inkling2/ink_one_conv.h::struct Config {|one/core/one_serve_keep.hpp (ParkStore)
+#ONE|E5-R3-INK-025|_one_ file|park store of the old loop (core one_serve_keep.hpp:75 says it was lifted from here) [inkling2/ink_one_conv.h:66]|absent-text|engine/src/inkling2/ink_one_conv.h::class Store {|one/core/one_serve_keep.hpp (ParkStore)
+#ONE|E5-R3-INK-026|drafter-port|second DFlash2 port object (SME section 2.4 row df2_bind_slot: call O/one_df2.hpp) [inkling2/ink_one_dr.h:247]|absent-text|engine/src/inkling2/**/*::struct Port {|one/opt/one_df2.hpp (core builds a chain; the tree form moves into the core first: SME 3.9 rule 4)
+#ONE|E5-R3-INK-027|state|serial slice scheduler state of the old loop [inkling2/ink_trace.h:1125]|absent-text|engine/src/inkling2/**/*::struct DpsSerState {|one/core/one_sched.hpp (one_main.cpp rows pair.sched.ser)
+#ONE|E5-R3-INK-028|state|serial slice scheduler state of the old loop [inkling2/ink_trace.h:1133]|absent-text|engine/src/inkling2/**/*::inline DpsSerState& dpsser_state(|one/core/one_sched.hpp (one_main.cpp rows pair.sched.ser)
+#ONE|E5-R3-INK-029|lane+stage|second mover body: demote and promote of the slab mover [inkling2/cuda/ink_e2.cuh:34]|absent-text|engine/src/inkling2/**/*::struct InkE2 {|one/core/one_mover.hpp (unit HOST-I)
+#ONE|E5-R3-INK-030|kv-pool|own paged KV of one slot [inkling2/ink_batch.h:157]|absent-text|engine/src/inkling2/**/*::struct SlotKvPages {|one/core/one_session_mem.hpp (unit HOST-I)
+#ONE|E5-R3-INK-031|drafter-port|second DSpark port object [inkling2/ink_one_dr.h:637]|absent-text|engine/src/inkling2/**/*::struct DSpark {|none in core today: move first (one object one/opt/one_dspark.hpp, unit DRAFT)
+#ONE|E5-R3-INK-032|lane|second CPU worker pool for RAM experts (HIP backend) [inkling2/hip/ink_hip_hybrid.hpp:30]|absent-text|engine/src/inkling2/**/*::class HybridCpuExpertPool {|one/core/one_lane.hpp + one_lane_pool.hpp (class Pool; the CUDA side calls it: cuda/ink_hybrid.cuh:28)
+#ONE|E5-R3-INK-033|lane|second CPU worker pool: the NUMA doorbell pool of the EP backend [inkling2/hybrid_doorbell.cu:604]|absent-text|engine/src/inkling2/**/*::bool start_doorbell_pool(const DoorbellPoolConfig& cfg) {|one/core/one_lane.hpp + one_lane_pool.hpp
+#ONE|E5-R3-INK-034|pool|Inkling2 gets and frees its expert slabs with cudaMalloc and cudaFree, not from the core pool; the core has a second mover form for them (unit INK-POOL) [inkling2/cuda/ink_e2.cuh:630]|absent-text|engine/src/inkling2/**/*::cudaMalloc(&p, s.bytes)|one/core/one_vmm_pool.hpp + one/core/one_mover.hpp (one mover form; the slab form of the core leaves)
+#ONE|E5-R3-INK-035|graph|CUDA graph instantiate of its own in DSpark [inkling2/cuda/ink_dspark.cuh:2514,2567]|absent-text|engine/src/inkling2/cuda/ink_dspark.cuh::cudaGraphInstantiate(|one/core/one_graph_cache.hpp (Replay<CudaApi>, unit I-17)
+#ONE|E5-R4-01|scheduler|Qwen4 old scheduler and server (plan row)|absent-text|engine/src/qwen4/**/*::class Qwen4Sched|one/core/one_sched.hpp + one_serve.hpp
+#ONE|E5-R4-02|kv-pool|Qwen4 old KV pool (plan row)|absent-text|engine/src/qwen4/**/*::class Qwen4KvPool|one/core/one_kv.hpp + one_session_mem.hpp
+#ONE|E5-R4-03|old-loop|Qwen4 old HTTP loop (plan row)|absent-text|engine/src/qwen4/**/*::qwen4_http_serve|src/one/one_main.cpp
+#ONE|E5-R4-04|old-main|Qwen4 old main (plan row)|absent-text|engine/src/qwen4/**/*::int main(|src/one/one_main.cpp
+#ONE|E5-R4-05|old-loop|DeepSeek old serve loop (plan row)|absent-text|engine/src/dsv41/ds4_main.cpp::int serve(strata::ds4::Model|one/core/one_serve.hpp
+#ONE|E5-R4-06|old-loop|Inkling2 build switch with default old (plan row)|absent-text|engine/src/inkling2/CMakeLists.txt::INK_ONE_BIN|src/one/one_main.cpp
+#ONE|E5-R4-07|old-loop|Inkling2 old serve loop (ink_serve.h)|absent-text|engine/src/inkling2/**/*::int run_serve_loop(|one/core/one_serve.hpp
+#ONE|E5-R4-08|old-main|Inkling2 family main; Mo decides for modes that are not serve|absent-text|engine/src/inkling2/ink_main.cpp::int main(|src/one/one_main.cpp
+#ONE|E5-R4-09|old-main|DeepSeek family main; Mo decides for modes that are not serve|absent-text|engine/src/dsv41/ds4_main.cpp::int main(|src/one/one_main.cpp
+#ONE|E5-R4-10|old-main|SYCL backend main; Mo decides|absent-text|engine/src/inkling2/sycl/ink_sy_main.cpp::int main(|src/one/one_main.cpp
+#ONE|E5-R4-11|old-main|Metal backend main; Mo decides|absent-text|engine/src/inkling2/metal/ink_metal_main.cpp::int main(|src/one/one_main.cpp
+#ONE|E5-R4-12|old-main|standalone CUDA runner main; Mo decides|absent-text|engine/src/inkling2/cuda/ink_cuda_main.cu::int main(|src/one/one_main.cpp
+#ONE|E5-R4-DS-SETTLE|old-loop|DeepSeek old serve loop idle settle thread [cdcec14f:dsv41/ds4_main.cpp:1442-1451]|absent-text|engine/src/dsv41/ds4_main.cpp::settle_start|one/core/one_serve.hpp + one/opt/one_settle.hpp; test: engine/tests/one/e2/SETTLE.sh
+R-KEEP-DS-PFX|old-loop|DeepSeek old loop shared-start store (prefix_keep/prefix_find; Ruling AL.3, AK.2 row B; test: engine/tests/one/e2/REUSE-PARITY.sh)|absent-text|engine/src/dsv41/ds4_main.cpp::prefix_keep|engine/src/one/core/one_park.hpp (ParkStore::keep_shared/adopt_shared) + one_serve_keep.hpp (Keep::bind_park_share)
+R-KEEP-DS-SLOT|old-loop|DeepSeek old loop conversation slot store and family ckpt fallback (Ruling AL.3, AN.2 item 3, AK.2 row B; tests: engine/tests/one/e2/REUSE-PARITY.sh, e5/FIX-DSINK.sh)|absent-text|engine/src/dsv41/ds4_one_seam.hpp::ckpt_min_prompt = pcfg.min_tokens|engine/src/one/core/one_park.hpp (ParkStore) + engine/data/one/pair-msi-stealth16-a1vig-ds.txt
+R-KEEP-INK-PFX|second forms of one function|Inkling2 family shared-start store (ink_one_seam.h PfxShare; Ruling AL.3, AL.4 stage 4; test: engine/tests/one/e2/REUSE-PARITY.sh)|absent-text|engine/src/inkling2/ink_one_seam.h::class PfxShare|engine/src/one/core/one_park.hpp (ParkStore::keep_shared/adopt_shared) + one_serve_keep.hpp (Keep::bind_park_share)
+R-KEEP-INK-PFX-CHOOSE|second forms of one function|Inkling2 family prefix choose/holds helpers (ink_one_pfx.h; Ruling AL.3, AL.4 stage 4; test: engine/tests/one/e2/REUSE-PARITY.sh)|absent-text|engine/src/inkling2/ink_one_pfx.h::inline int choose(|engine/src/one/core/one_park.hpp (ParkStore::adopt_shared via core/one_prefix.hpp)
+R-INK-SWAPDR|old-loop|Inkling2 private swap [93e07966:engine/src/inkling2/ink_swapdr.h]|manifest|-|engine/src/one/core/one_proto.hpp (parse_swap_cmd) + one_serve_keep.hpp (Keep::pre)
+R-INK-SWAPMOD|old-loop|Inkling2 private swap [93e07966:engine/src/inkling2/ink_swapmod.h]|manifest|-|engine/src/one/core/one_proto.hpp (parse_swap_cmd) + one_serve_keep.hpp (Keep::pre)

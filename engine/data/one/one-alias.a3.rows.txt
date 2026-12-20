@@ -1,0 +1,5 @@
+FORM|one-alias-1
+# one-alias.a3.rows.txt - the ALIAS row of unit A3 (AOT2, graph host nodes). ASD-STE100. Fable ruling x5/A3/FABLE-RULING.md condition 3 (FABLE-PLAN-2040 19.12.3 point 2).
+# Same form as engine/data/one/one-alias.group1.rows.txt (INT1, commit 0a6e2e9). U8c merges the rows into the alias table one-alias.txt.
+# The switch is new: it has no legacy name, so the map is "-" (a record row, as STRATA_ONE_CUDA_LAZY). The switch stays unset by default (unset = parent).
+ALIAS|STRATA_ONE_GRAPH_HOST|-|-|*

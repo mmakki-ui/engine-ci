@@ -1,0 +1,7 @@
+# one-levers.inkpool17.rows.txt - the register row of unit INKPOOL17 (Fable ruling FABLE-INKRESTORE-0700-RULING.md section 3 item 4). DATA, not code. ASD-STE100.
+# Staged here for the merge into engine/data/one/one-levers.txt (the register is on branch one/u-reg, not on one/cfix-base). Form of the row: see the header of one-levers.txt.
+# The lever: the heat order of the expert pool. The standalone pool of Inkling2 starts with pack_key_order (ink_runner.cuh, heat().init). The core pool starts every key at the same heat
+# (core/one_mover.hpp init_pool: an empty order, prior 0.5). The core start takes a prior for each key, but one_main has no source for it: the family port has no call that gives it.
+# A new port call would be new behavior. So the lever is a candidate: its verdict is pilot work with a card measure (Inkling2 K16_SLOT_POOL kit, long context and N=2).
+FORM|one-levers-1
+LEVER|heat_order|D|C|core/one_mover.hpp|-|-|one_mover|LE|card|exact|ink|CANDIDATE

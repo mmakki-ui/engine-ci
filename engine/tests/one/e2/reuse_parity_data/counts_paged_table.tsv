@@ -1,0 +1,21 @@
+# Adopted per-request reuse counts for port form paged-table (form_paged_table.tsv, 18 requests).
+# Governing ruling: SPEED-GATE-KEEP-RULING.md section 2 part 1 (standing gate count record).
+# Columns: CNT|id|rung_saves|ckpt_saves|restores|parks|unparks|reused_tokens
+CNT|1|0|0|0|0|0|0
+CNT|2|0|2|0|0|0|0
+CNT|3|0|0|0|0|0|0
+CNT|4|0|0|0|0|0|0
+CNT|5|0|0|0|0|0|0
+CNT|6|0|2|0|0|0|0
+CNT|7|2|4|0|0|0|0
+CNT|8|0|3|2|0|0|512
+CNT|9|0|3|2|0|0|512
+CNT|10|0|2|1|0|0|512
+CNT|11|0|2|1|0|0|512
+CNT|12|0|2|1|0|0|512
+CNT|13|0|3|2|0|0|512
+CNT|14|0|3|2|0|0|512
+CNT|15|1|4|2|0|0|256
+CNT|16|0|2|1|0|0|599
+CNT|17|1|4|0|0|0|751
+CNT|18|0|2|1|0|0|839

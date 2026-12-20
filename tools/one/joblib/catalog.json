@@ -1,0 +1,3754 @@
+{
+ "kind": "reuse-catalog",
+ "version": 1,
+ "made_at": "2026-11-29",
+ "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+ "vocab": {
+  "switch_prefixes": [
+   "INK_",
+   "DS4_",
+   "STRATA_"
+  ],
+  "axis2_words": [
+   "format kernel",
+   "tensor format",
+   "format id",
+   "dot rows",
+   "manifest field"
+  ],
+  "counter_alias": {
+   "exp_host": [
+    "exp_host",
+    "t2_host",
+    "host_experts"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "F-PLACE-TIERS",
+   "function": "Choose which experts stay on the card and move slabs between card, host RAM and SSD while a run goes on.",
+   "aliases": [
+    "cold experts",
+    "cold order",
+    "cold slabs",
+    "demote",
+    "demoted slabs",
+    "ds4_cache",
+    "ds4_cache_lru",
+    "ds4_lend_cache",
+    "expert cache",
+    "expert offload",
+    "expert placement",
+    "expert tier",
+    "expert tiering",
+    "off card experts",
+    "off-card experts",
+    "offloading experts",
+    "tier manager",
+    "which experts stay on the card"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card VRAM, host RAM",
+   "operation": "place",
+   "switches": [
+    "--expert-profile",
+    "--vram-experts",
+    "INK_E2",
+    "INK_E2AUTO",
+    "INK_E2_TIERED"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:6378-6393",
+     "switch": "--expert-profile --vram-experts",
+     "state": "adopted set v9 (frozen pool, no move in a run)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_e2_plan.hpp:115,134,269,314",
+     "switch": "INK_E2",
+     "state": "adopted set v1",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_e2.cuh:39-40,399,419",
+     "switch": "INK_E2AUTO",
+     "state": "adopted set v6",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "core/placement.hpp:12-31",
+     "switch": "INK_E2_TIERED",
+     "state": "unverified",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "E2 at long context: task 336.3 -> 145.7 s = -56.7 %",
+     "job": "ink-s789-measure-6",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A8"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "layers",
+    "experts",
+    "kInkPhysLayers",
+    "kInkExperts"
+   ],
+   "base": [
+    {
+     "switch": "INK_E2",
+     "value": "1",
+     "pc_dependent": false
+    },
+    {
+     "switch": "INK_E2_PIN",
+     "value": "1",
+     "pc_dependent": false
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:85-98 (R1); desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A8,D-S7",
+   "records": [
+    {
+     "name": "DS4_CACHE_LRU",
+     "set": "x4/levers.json:row 15",
+     "state": "rejected",
+     "source": "docs/CALIBRATION-SUITE-BRIEF.md:70",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_CACHE",
+     "set": "x4/levers.json:row 16",
+     "state": "candidate",
+     "source": null,
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_LEND_CACHE",
+     "set": "x4/levers.json:row 43",
+     "state": "withdrawn",
+     "source": "build-work/LEVER-5-READ-FIX.md, LEVER-5-READ-FIX-SPEED-PREDICTION.json; docs/knowledge/deepseek-speed-2026-11-20.md (07:26-07:55 entries)",
+     "side": "dsv41"
+    },
+    {
+     "name": "more card hits (lend prefill VRAM, decayed-frequency area)",
+     "set": "x4/levers.json:row 50",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    },
+    {
+     "name": "lend-cache pool making 0.3-5.5 s once an engine run (A3: the pool at load)",
+     "set": "x4/levers.json:row 61",
+     "state": "withdrawn",
+     "source": "PILOT-PLAN.md v2 section 6; knowledge 07:51-08:15",
+     "side": "dsv41"
+    },
+    {
+     "name": "expert-cache settle after a chunked read",
+     "set": "x4/levers.json:row 69",
+     "state": "candidate",
+     "source": "build-work/emulator-v1/e123-census.json (sha16 6b8705d4133f02ee), stored-trace census; REDACTED 13:2x",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-PLACE-SHARE",
+   "function": "Set the share of experts the card holds from free VRAM, and the cost rule of the KV card part against the experts moved off the card.",
+   "aliases": [
+    "card kv cap",
+    "card kv part",
+    "card part",
+    "demoted to make room",
+    "e2 plan rule",
+    "e2plan",
+    "gpu_expert_share",
+    "kv against slabs",
+    "kv card part",
+    "plan rule",
+    "share of experts the cards hold",
+    "share of the experts the card holds",
+    "slabs demoted",
+    "vram experts"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card VRAM",
+   "operation": "place",
+   "switches": [
+    "--vram-experts",
+    "INK_E2PLAN"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:4173-4189",
+     "switch": "--vram-experts",
+     "state": "adopted set v9 (load-time share)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_e2_plan.hpp:269",
+     "switch": "INK_E2PLAN",
+     "state": "FIX (plan = placeholder KV first, bytes only)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "batch42/E2PLAN-MODEL.md:6-50",
+     "switch": "-",
+     "state": "FIX (cost model, no switch)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "best KV card cap 16384: task -11.5 % (ratio 2.7) or -8.4 % (ratio 5.0)",
+     "job": "ink-b42e2plan-1",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:21 (EPM table)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "layers",
+    "experts"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:85-98 (R1)",
+   "records": [
+    {
+     "name": "E2PLAN (the E2 plan rule: card KV part against demoted expert slabs) and the cost of tier-1 picks",
+     "set": "GOAL-GAP.json:levers[24]",
+     "state": "FIX (rule 18, robustness): sized by the 64K trace (lane KVS, batch34/KT64-SPLIT.",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-ROUTE-SPLIT",
+   "function": "Choose the route of each off-card pick from measured costs of this PC: CPU compute, PCIe read in place, or stage copy.",
+   "aliases": [
+    "cold pick",
+    "cost of an off-card pick",
+    "cost of tier-1 picks",
+    "ds4_stream",
+    "off-card pick",
+    "pcie split",
+    "pick cost",
+    "pick split",
+    "read in place",
+    "route of a cold pick",
+    "route of an off-card pick",
+    "stage copy",
+    "three ways for an off-card pick",
+    "tier 1 pick",
+    "tier 1 picks",
+    "tier-1 pick",
+    "tier-1 picks"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "PCIe, CPU cores, card VRAM",
+   "operation": "place",
+   "switches": [
+    "DS4_LANE_CAL",
+    "DS4_PICK_MIN",
+    "DS4_STREAM",
+    "DS4_STREAM_FORCE",
+    "DS4_ZC",
+    "INK_E2_PIN",
+    "INK_T1STAGE",
+    "STRATA_INK_DEC_PCIE_SHARE"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_pcie.hpp:21-48",
+     "switch": "DS4_STREAM DS4_STREAM_FORCE DS4_LANE_CAL",
+     "state": "OFF in set v9 (no gain on Gen4 x8)",
+     "note": ""
+    },
+    {
+     "side": "dsv41",
+     "file": "ds4_pick_rule.hpp:1-22",
+     "switch": "DS4_PICK_MIN",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:6082",
+     "switch": "DS4_ZC",
+     "state": "rejected",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:992,1435",
+     "switch": "STRATA_INK_DEC_PCIE_SHARE",
+     "state": "bench only",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:1227-1250",
+     "switch": "INK_T1STAGE",
+     "state": "adopted set v12",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_e2.h:9-12",
+     "switch": "INK_E2_PIN",
+     "state": "adopted set v1",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "T1STAGE: 64K read -18.0 %",
+     "job": "ink-adopt-set12-2",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:36 (R2)"
+    }
+   ],
+   "negative": [
+    {
+     "text": "DS4_STREAM=1: no gain on the Gen4 x8 link, answers drift",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:31 (LV 4)"
+    }
+   ],
+   "manifest_keys": [
+    "top-k pick count (5 or 6 DeepSeek, 8 Inkling2)"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:100-114 (R2)",
+   "records": [
+    {
+     "name": "DS4_STREAM",
+     "set": "x4/levers.json:row 4",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:193",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-PLACE-PROFILE",
+   "function": "Read the pick profile file that orders experts by use.",
+   "aliases": [
+    "expert profile",
+    "expert-profile",
+    "pick profile",
+    "profile file"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "host RAM",
+   "operation": "place",
+   "switches": [
+    "--expert-profile",
+    "INK_E2_PROFILE"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_experts_rule.hpp:52-63",
+     "switch": "--expert-profile",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_e2.h:13-15,98-115",
+     "switch": "INK_E2_PROFILE",
+     "state": "adopted set v1",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "layers",
+    "experts"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:116-125 (R3)",
+   "records": []
+  },
+  {
+   "id": "F-MEM-STORE",
+   "function": "Keep a RAM copy (store or arena) of the off-card experts and size it against free memory.",
+   "aliases": [
+    "arena size",
+    "ds4_store_gb",
+    "e2arena",
+    "expert store",
+    "ram copy",
+    "ram experts",
+    "ram store",
+    "ssd cache",
+    "ssd tier",
+    "store checksums",
+    "store size",
+    "store slot"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "host RAM, SSD",
+   "operation": "place",
+   "switches": [
+    "DS4_COPY_GB",
+    "DS4_COPY_HUGETLB",
+    "DS4_COPY_NUMA",
+    "DS4_STORE_GB",
+    "DS4_STORE_SUMS",
+    "INK_E2",
+    "INK_E2_ARENA"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_store.hpp:1-16",
+     "switch": "DS4_STORE_GB DS4_STORE_SUMS",
+     "state": "adopted set v9 (55 GB)",
+     "note": ""
+    },
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:6689-6721",
+     "switch": "DS4_COPY_GB DS4_COPY_HUGETLB DS4_COPY_NUMA",
+     "state": "unverified",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_runner.cuh:811-866",
+     "switch": "INK_E2",
+     "state": "adopted set v1",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "core/expert_store.hpp:1-3,27",
+     "switch": "-",
+     "state": "built",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "kvexp/b133/patch_ink_E2ARENA.v2.py:2,9,93",
+     "switch": "INK_E2_ARENA",
+     "state": "FIX (22 of 23 gates)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "DS4_STORE_GB 55: Mo's adoption; 58 not adopted (+0.2 % smallest round)",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:60 (LV 31)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "expert body sizes",
+    "expert count"
+   ],
+   "base": [
+    {
+     "switch": "DS4_STORE_GB",
+     "value": "55",
+     "pc_dependent": true
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:131-141 (R4)",
+   "records": [
+    {
+     "name": "ssd-policy",
+     "set": "x4/levers.json:row 18",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:78",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_STORE_GB",
+     "set": "x4/levers.json:row 31",
+     "state": "not-adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:330, 333-334, 350",
+     "side": "dsv41"
+    },
+    {
+     "name": "hide SSD misses (lookahead reads, aligned layout)",
+     "set": "x4/levers.json:row 48",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    },
+    {
+     "name": "SSD tier layout; pre-staging during tool runs",
+     "set": "x4/levers.json:row 59",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    },
+    {
+     "name": "store checksums off",
+     "set": "x4/levers.json:row 66",
+     "state": "adopted-unchecked",
+     "source": "kg/adopted-set.env v1+; kg/levers.json DS4_ROWS27; hazard and fix from /data/apps/build-dsv41/build-work/batch1/d6-x-iq1m-x-layout-DESIGN.md (v2, sha16 b42d320e7689b9bd); REDACTED 14:4x",
+     "side": "dsv41"
+    },
+    {
+     "name": "store slot padding",
+     "set": "x4/levers.json:row 74",
+     "state": "candidate",
+     "source": "PILOT-PLAN v4 0A.2 'New: store slot padding'; corrected from /data/apps/build-dsv41/build-work/batch1/d6-x-iq1m-x-layout-DESIGN.md (v2, sha16 b42d320e7689b9bd); REDACTED 14:4x",
+     "side": "dsv41"
+    },
+    {
+     "name": "E2ARENA (arena sized to the need; wf29-kvexp, b119)",
+     "set": "GOAL-GAP.json:levers[80]",
+     "state": "FIX (rule 18), v2 measured 29 Nov: ink-b133e2arena2-1 (04:11:34-04:39:11, exit 1",
+     "source": "desk/inkling2/batch119/box/ink-b119e2arena-1.log",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-MEM-PIN",
+   "function": "Pin host memory on 2 MB pages with a fail-soft order (2 MB, THP, pinned 4 KB, pageable).",
+   "aliases": [
+    "2 mb pages",
+    "ds4_stage_thp",
+    "ds4_store_thp",
+    "e2pin-thp",
+    "huge pages",
+    "hugepages",
+    "pin ledger",
+    "pin-4k",
+    "pinned arena",
+    "pinned memory",
+    "stage thp",
+    "thp"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "host RAM",
+   "operation": "pin",
+   "switches": [
+    "DS4_COPY_HUGETLB",
+    "DS4_COPY_PIN",
+    "DS4_STAGE_THP",
+    "DS4_STORE_THP",
+    "INK_E2_PIN",
+    "INK_E2_PIN4K"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:5060,5101-5115",
+     "switch": "DS4_STAGE_THP",
+     "state": "adopted-unchecked (task -12.2 %)",
+     "note": ""
+    },
+    {
+     "side": "dsv41",
+     "file": "ds4_experts_rule.hpp:192-203",
+     "switch": "DS4_COPY_PIN DS4_COPY_HUGETLB DS4_STORE_THP",
+     "state": "unverified",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:1017-1060",
+     "switch": "INK_E2_PIN",
+     "state": "adopted set v1 (fails hard to standby)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "kvexp/b133/patch_ink_E2ARENA.v2.py:104,254-266",
+     "switch": "INK_E2_PIN4K",
+     "state": "FIX",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "DS4_STAGE_THP: task -12.2 % mean, read 88-104 -> 115-135 tok/s",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:74 (LV 38)"
+    }
+   ],
+   "negative": [
+    {
+     "text": "E2PIN-THP: 2,204 to 2,562 of 2,993 blocks, E2 goes to standby",
+     "job": "ink-b112pfdet-2",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:77"
+    }
+   ],
+   "manifest_keys": [],
+   "base": [
+    {
+     "switch": "DS4_STAGE_THP",
+     "value": "1",
+     "pc_dependent": true
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:143-157 (R5)",
+   "records": [
+    {
+     "name": "DS4_STORE_THP",
+     "set": "x4/levers.json:row 14",
+     "state": "testing",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:239",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_STAGE_THP",
+     "set": "x4/levers.json:row 38",
+     "state": "adopted-unchecked",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md (01:00 entry); build-work/LANE-V39A-COPY-PATH.md; strata-dsv41 branch lane/v39a",
+     "side": "dsv41"
+    },
+    {
+     "name": "E2PIN-THP (E2 pinned host arena needs all 2,993 x 2 MB transparent huge pages; standby when not)",
+     "set": "GOAL-GAP.json:levers[75]",
+     "state": "FAULT FOUND 21:4x (ink-b112pfdet-2 .err, all 9 legs read for 4): \"[ink-e2] stand",
+     "source": "/data/apps/inkling2/results/ink-b112pfdet-2/ink-b112pfdet-2-20261128-205346/*.err",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-STAGE-RING",
+   "function": "Provide stage buffers and rings for streamed experts and prompts, with their room check.",
+   "aliases": [
+    "direct dma",
+    "dma stage",
+    "prompt ring",
+    "stage buffer",
+    "stage buffers",
+    "stage engine",
+    "staging ring",
+    "t1r1",
+    "t1stage"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card VRAM, PCIe",
+   "operation": "copy",
+   "switches": [
+    "DS4_RING_MB",
+    "INK_T1STAGE"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_experts_rule.hpp:149-171",
+     "switch": "DS4_RING_MB",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:1227-1250",
+     "switch": "INK_T1STAGE",
+     "state": "adopted set v12",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:1605,2087-2109",
+     "switch": "-",
+     "state": "tier-2 path",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [
+    {
+     "text": "DS4_DIRECT_DMA: +7 % read time, failed its gate",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:249 (LV 54)"
+    }
+   ],
+   "manifest_keys": [
+    "kT1sMaxPairs (compiled)"
+   ],
+   "base": [
+    {
+     "switch": "INK_T1STAGE",
+     "value": "1",
+     "pc_dependent": false
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:158-171 (R6)",
+   "records": [
+    {
+     "name": "T1STAGE (INK_T1STAGE=1: stage the 64K tier-1 picks)",
+     "set": "GOAL-GAP.json:levers[51]",
+     "state": "adopted v12 (06:15:21)",
+     "source": "RAW60:109753 (first verify of ctx), :109775, :110188 (Fable: ctx ACCEPT_WITH_FIXES), :110259, :110596; desk/inkling2/batch87/ink_b87_ctx64.sh:2, :31",
+     "side": "inkling2"
+    },
+    {
+     "name": "T1R1 v2 (b126, wf29-lr)",
+     "set": "GOAL-GAP.json:levers[88]",
+     "state": "FAIL exit 1 29 Nov 11:45:53 (NOLOSS64 task + read; class N 1638 MHz; NULL_m 1.05",
+     "source": "box queue.log 11:45:53",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-LEND-ROOM",
+   "function": "Lend idle card buffers to the experts and KV.",
+   "aliases": [
+    "ds4_ring_lend",
+    "free unused card buffers",
+    "freemem",
+    "lend idle card",
+    "lend room",
+    "ring lend"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card VRAM",
+   "operation": "place",
+   "switches": [
+    "DS4_RING_LEND",
+    "INK_FREEMEM",
+    "INK_PROMO"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:4434,6352-6356",
+     "switch": "DS4_RING_LEND",
+     "state": "adopted set v9 (+4.1 %)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_trace.h:1260",
+     "switch": "INK_FREEMEM INK_PROMO",
+     "state": "adopted set v11",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "DS4_RING_LEND +4.1 % tok/s",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:90 (LV 9)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [
+    {
+     "switch": "INK_FREEMEM",
+     "value": "1",
+     "pc_dependent": false
+    }
+   ],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A8",
+   "records": [
+    {
+     "name": "DS4_RING_LEND",
+     "set": "x4/levers.json:row 10",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:228-229, 239, 440",
+     "side": "dsv41"
+    },
+    {
+     "name": "FREEMEM (free unused card buffers)",
+     "set": "GOAL-GAP.json:levers[46]",
+     "state": "ADOPTED in set v11 02:28:15 (gate ink-adopt-set11-2 PASS 02:25:57; dec:state-INK",
+     "source": "batch78; SYNC:11, :12",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-RESERVE-VRAM",
+   "function": "Keep a fixed card reserve for the CUDA context and the KV.",
+   "aliases": [
+    "card reserve",
+    "card room kept free",
+    "floor mib",
+    "reserve-mib",
+    "vram reserve"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card VRAM",
+   "operation": "place",
+   "switches": [
+    "INK_E2_FLOOR_MIB",
+    "reserve-mib"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "SETS=reserve-mib=200",
+     "switch": "reserve-mib",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_e2.h:23,71-74",
+     "switch": "INK_E2_FLOOR_MIB",
+     "state": "adopted set v1",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [
+    {
+     "switch": "reserve-mib",
+     "value": "200",
+     "pc_dependent": true
+    }
+   ],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-S4",
+   "records": [
+    {
+     "name": "reserve-mib",
+     "set": "x4/levers.json:row 9",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:239, 440",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-KV-PLACE",
+   "function": "Place KV rows on the card or the host and share the card KV between sessions.",
+   "aliases": [
+    "attsh",
+    "host kv rows",
+    "kv cache share",
+    "kv on the card",
+    "kv place",
+    "kv rows on the host",
+    "kv share",
+    "kvoc",
+    "kvoc2"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card VRAM, host RAM",
+   "operation": "place",
+   "switches": [
+    "INK_KVOC",
+    "INK_KVT"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "ink_trace.h:962",
+     "switch": "INK_KVT",
+     "state": "adopted set v6",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "batch93",
+     "switch": "INK_KVOC",
+     "state": "REBUILD (KVOC2 robustness PASS)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "KVT v2: long task +3.45 %, +3.54 %; 8K +0.67 %",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A11"
+    }
+   ],
+   "negative": [
+    {
+     "text": "KVOC2 gave no gain (+0.39 % at 64K)",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "wf29-kvexp/p1.txt:3"
+    }
+   ],
+   "manifest_keys": [
+    "kv head sizes"
+   ],
+   "base": [
+    {
+     "switch": "INK_KVT",
+     "value": "1",
+     "pc_dependent": false
+    }
+   ],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A11",
+   "records": [
+    {
+     "name": "KVT v2",
+     "set": "GOAL-GAP.json:levers[10]",
+     "state": "measured gain; in set v6",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "ATTSH",
+     "set": "GOAL-GAP.json:levers[40]",
+     "state": "LOST (ink-b68attsh-1 22:44:41, base v8; all gates valid: identity_off, repeats, ",
+     "source": "lane NEON007 / PXC",
+     "side": "inkling2"
+    },
+    {
+     "name": "KVOC",
+     "set": "GOAL-GAP.json:levers[43]",
+     "state": "CLOSED: superseded by KVOC2 (b145) (E7 rank, desk/inkling2/E7-FIX-RANK.md, 29 No",
+     "source": "lane NEON007 / PXC",
+     "side": "inkling2"
+    },
+    {
+     "name": "PXC",
+     "set": "GOAL-GAP.json:levers[44]",
+     "state": "lane PXC (batch77): pass-reuse card cache of off-card experts",
+     "source": "lane NEON007 / PXC",
+     "side": "inkling2"
+    },
+    {
+     "name": "KVOC2 (INK_KVOC=1 v2)",
+     "set": "GOAL-GAP.json:levers[57]",
+     "state": "REBUILD on v16 = b145 (rank 2): v16 still has 64K host KV (rp/64k-b1: kv_host 51",
+     "source": "batch93",
+     "side": "inkling2"
+    },
+    {
+     "name": "KVOC2 robustness rows (INK_KVOC=1, ink-b107kvoc2-1)",
+     "set": "GOAL-GAP.json:levers[65]",
+     "state": "ROBUSTNESS PASS (rule 18): 64K host KV rows 50 -> 0 (max_host_rows 17804 -> 0, h",
+     "source": "box batch107/ink-b107kvoc2-1.log, kvseen.txt; desk gap26/data/box28/ink-b107kvoc2-1/",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-LANE-POOL",
+   "function": "Run a CPU worker pool with a claim ticket so that no late worker takes a job of a newer batch.",
+   "aliases": [
+    "cpuk",
+    "job claim",
+    "thread pool",
+    "wake-up",
+    "worker pool"
+   ],
+   "family_aliases": [
+    "cpu lane",
+    "cpu kernel",
+    "cpuk",
+    "cpulane_bench",
+    "host experts",
+    "host expert",
+    "cpu experts",
+    "cpu expert",
+    "cpu path",
+    "cpu pool",
+    "experts that are not on the card",
+    "cold or host experts"
+   ],
+   "axis_class": 1,
+   "resource": "CPU cores",
+   "operation": "compute",
+   "switches": [
+    "DS4_LANE_SPIN_US",
+    "DS4_LANE_WAIT",
+    "INK_CPUK"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_pool.hpp:3-6",
+     "switch": "-",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "dsv41",
+     "file": "ds4_pool.hpp:44-63",
+     "switch": "DS4_LANE_WAIT DS4_LANE_SPIN_US",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:1466-1530",
+     "switch": "INK_CPUK",
+     "state": "FIX (lost-wakeup race found)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "identity gates PASS on every lane package",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:170 (PR:72)"
+    }
+   ],
+   "negative": [
+    {
+     "text": "CPUK v2 and v3 repeat FAIL: the noise is not in the CPU pool",
+     "job": "ink-b109cpukv2-1,ink-b116cpukv3-1",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:107"
+    }
+   ],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:166-179 (R13)",
+   "records": [
+    {
+     "name": "CPUK (one CPU expert kernel in the shared core, for cold and host experts)",
+     "set": "GOAL-GAP.json:levers[23]",
+     "state": "FIX (rule 18, robustness): Mo 27 Nov ~08:55: \"add the cpu kernel to the gap list",
+     "source": "desk/inkling2/model-map/BOTTOM-UP-CHECK.md:65-78; desk/inkling2/PROBE-MAP.md:12,40-46",
+     "side": "inkling2"
+    },
+    {
+     "name": "CPUK v2 (INK_CPUK=1, ink-b109cpukv2-1)",
+     "set": "GOAL-GAP.json:levers[69]",
+     "state": "FIX (rule 18): the PARENT forced tier-2 CPU path is not repeatable (repeat_CPU F",
+     "source": "box batch109/ink-b109cpukv2-1.log",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-LANE-JOBS",
+   "function": "Split the rows of one expert over the pool threads as jobs, with tail jobs.",
+   "aliases": [
+    "batching of several picks",
+    "ds4_lane_skip",
+    "row chunks",
+    "rows a job",
+    "split of one expert over threads",
+    "tail jobs"
+   ],
+   "family_aliases": [
+    "cpu lane",
+    "cpu kernel",
+    "cpuk",
+    "cpulane_bench",
+    "host experts",
+    "host expert",
+    "cpu experts",
+    "cpu expert",
+    "cpu path",
+    "cpu pool",
+    "experts that are not on the card",
+    "cold or host experts"
+   ],
+   "axis_class": 1,
+   "resource": "CPU cores",
+   "operation": "compute",
+   "switches": [
+    "DS4_LANE_LPE",
+    "DS4_LANE_TAIL",
+    "INK_CPUK"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_lane_jobs.hpp:25-31",
+     "switch": "DS4_LANE_TAIL DS4_LANE_LPE",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "kvexp/patch_ink_CPUK.v3.py:373,424",
+     "switch": "INK_CPUK",
+     "state": "FIX",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "lane balanced, straggler gap 0.02 ms",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:172 (LV 45)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:172 (R13)",
+   "records": [
+    {
+     "name": "DS4_LANE_SKIP",
+     "set": "x4/levers.json:row 21",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:116-117",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-LANE-WAIT",
+   "function": "Let the card wait for the CPU answer with a stream value wait, not a polling kernel.",
+   "aliases": [
+    "card idle wait",
+    "card wait",
+    "card waits",
+    "doorbell",
+    "ds4_gpu_wait",
+    "gpu wait",
+    "hand-over with the card",
+    "wait for the cpu lane",
+    "waits for the cpu",
+    "what waits for what"
+   ],
+   "family_aliases": [
+    "cpu lane",
+    "cpu kernel",
+    "cpuk",
+    "cpulane_bench",
+    "host experts",
+    "host expert",
+    "cpu experts",
+    "cpu expert",
+    "cpu path",
+    "cpu pool",
+    "experts that are not on the card",
+    "cold or host experts"
+   ],
+   "axis_class": 1,
+   "resource": "card, CPU cores, power",
+   "operation": "wait",
+   "switches": [
+    "DS4_GPU_WAIT",
+    "INK_CPUK"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:10226-10236",
+     "switch": "DS4_GPU_WAIT",
+     "state": "adopted set v9 (+17 %)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:871,925-940",
+     "switch": "INK_CPUK",
+     "state": "FIX (fence faults of CPUK v2)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "DS4_GPU_WAIT value: +17 % against the polling kernel (power cause)",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:210 (LV 7)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "kInkHidden (compiled)"
+   ],
+   "base": [
+    {
+     "switch": "DS4_GPU_WAIT",
+     "value": "value",
+     "pc_dependent": true
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:206-216 (R16)",
+   "records": [
+    {
+     "name": "DS4_GPU_WAIT",
+     "set": "x4/levers.json:row 7",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:209, 239",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_GPU_WAIT",
+     "set": "x4/levers.json:row 8",
+     "state": "candidate",
+     "source": null,
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-LANE-PREP",
+   "function": "Quantize the activation once a call on the pool, off the critical path.",
+   "aliases": [
+    "activation quant",
+    "ds4_prep_overlap",
+    "hidden row",
+    "prep overlap",
+    "quantize once",
+    "quantize the activation"
+   ],
+   "family_aliases": [
+    "cpu lane",
+    "cpu kernel",
+    "cpuk",
+    "cpulane_bench",
+    "host experts",
+    "host expert",
+    "cpu experts",
+    "cpu expert",
+    "cpu path",
+    "cpu pool",
+    "experts that are not on the card",
+    "cold or host experts"
+   ],
+   "axis_class": 1,
+   "resource": "CPU cores",
+   "operation": "compute",
+   "switches": [
+    "DS4_PREP_OVERLAP",
+    "DS4_PREP_SEED",
+    "INK_CPUK"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:1284-1295,9000",
+     "switch": "DS4_PREP_OVERLAP",
+     "state": "adopted-unchecked (-1.42 ms a word)",
+     "note": ""
+    },
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:9045",
+     "switch": "DS4_PREP_SEED",
+     "state": "prep_quant_rows",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:265,629,675,764,821",
+     "switch": "INK_CPUK",
+     "state": "unverified (once a pick)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "PREP_OVERLAP own share -1.42 ms a plain word",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:159 (LV 41)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "quant block (Q8_K 256 or Q8_1 G64)"
+   ],
+   "base": [
+    {
+     "switch": "DS4_PREP_OVERLAP",
+     "value": "1",
+     "pc_dependent": false
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:155-164 (R12)",
+   "records": [
+    {
+     "name": "DS4_PREP_OVERLAP",
+     "set": "x4/levers.json:row 41",
+     "state": "adopted-unchecked",
+     "source": "build-work/LEVER-V47B-PREDICTION.md; docs/knowledge/deepseek-speed-2026-11-20.md (06:10 entry)",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-LANE-THREADS",
+   "function": "Choose the thread and core set of the lane by a timed test on this PC.",
+   "aliases": [
+    "core plan",
+    "cpu threads",
+    "cpu-threads",
+    "e cores",
+    "p cores",
+    "pinning",
+    "strata_ds4_cpu_lane",
+    "thread and core plan",
+    "thread plan",
+    "thread set"
+   ],
+   "family_aliases": [
+    "cpu lane",
+    "cpu kernel",
+    "cpuk",
+    "cpulane_bench",
+    "host experts",
+    "host expert",
+    "cpu experts",
+    "cpu expert",
+    "cpu path",
+    "cpu pool",
+    "experts that are not on the card",
+    "cold or host experts"
+   ],
+   "axis_class": 1,
+   "resource": "CPU cores",
+   "operation": "schedule",
+   "switches": [
+    "--cpu-threads",
+    "STRATA_DS4_CPU_LANE",
+    "STRATA_DS4_LANE_FREE"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:7739-7826",
+     "switch": "--cpu-threads STRATA_DS4_CPU_LANE STRATA_DS4_LANE_FREE",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:1433",
+     "switch": "--cpu-threads",
+     "state": "adopted set v1 (fixed min(16, hw/2))",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "pcores +26.4 % slower; cpu-threads 12/14/20 no gain; SMT no gain",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:185 (PR:29,40; LV 19,20)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [
+    {
+     "switch": "--cpu-threads",
+     "value": "",
+     "pc_dependent": true
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:181-191 (R14)",
+   "records": [
+    {
+     "name": "cpu-threads",
+     "set": "x4/levers.json:row 19",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:78",
+     "side": "dsv41"
+    },
+    {
+     "name": "STRATA_DS4_CPU_LANE",
+     "set": "x4/levers.json:row 20",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:210",
+     "side": "dsv41"
+    },
+    {
+     "name": "lane work split by core speed; helper threads off lane cores",
+     "set": "x4/levers.json:row 45",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-LANE-PARITY",
+   "function": "Pick the CPU kernel by core kind and check it against the reference rows at first use.",
+   "aliases": [
+    "kernel choice by core kind",
+    "kernel parity",
+    "parity check"
+   ],
+   "family_aliases": [
+    "cpu lane",
+    "cpu kernel",
+    "cpuk",
+    "cpulane_bench",
+    "host experts",
+    "host expert",
+    "cpu experts",
+    "cpu expert",
+    "cpu path",
+    "cpu pool",
+    "experts that are not on the card",
+    "cold or host experts"
+   ],
+   "axis_class": 1,
+   "resource": "CPU cores",
+   "operation": "compute",
+   "switches": [
+    "DS4_LANE_KERN2_SEED"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_gg_cpu.cpp:634-641,654,753",
+     "switch": "DS4_LANE_KERN2_SEED",
+     "state": "adopted set v9",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:145-153 (R11)",
+   "records": [
+    {
+     "name": "kernel parity against ik_llama.cpp kernels",
+     "set": "x4/levers.json:row 46",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-LANE-REPEAT",
+   "function": "Keep the CPU path bit-equal for each run and each thread count.",
+   "aliases": [
+    "bit-equal",
+    "repeat of the cpu path",
+    "repeatability fault",
+    "same bits each run"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "CPU cores",
+   "operation": "compute",
+   "switches": [
+    "INK_CPUK"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_lane_jobs.hpp:1-3",
+     "switch": "-",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "kvexp/patch_ink_CPUK.v3.py:16-34,345",
+     "switch": "INK_CPUK",
+     "state": "FIX",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:193-202 (R15)",
+   "records": []
+  },
+  {
+   "id": "F-LANE-OVERLAP",
+   "function": "Overlap lane work with the card (down after gate/up, early down, L3 prefetch).",
+   "aliases": [
+    "down early",
+    "ds4_lane_dep",
+    "l3 prefetch",
+    "lane dep",
+    "lane overlap"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "CPU cores, card",
+   "operation": "schedule",
+   "switches": [
+    "DS4_DOWN_EARLY",
+    "DS4_LANE_DEP",
+    "STRATA_L3_PF"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:9494-9496",
+     "switch": "DS4_LANE_DEP DS4_DOWN_EARLY",
+     "state": "deferred",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:1001",
+     "switch": "STRATA_L3_PF",
+     "state": "unverified",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [
+    {
+     "text": "LANE_DEP deferred by Mo: one X2 round, no gain",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:222 (PR:33)"
+    }
+   ],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:218-225 (R17)",
+   "records": [
+    {
+     "name": "DS4_LANE_DEP",
+     "set": "x4/levers.json:row 24",
+     "state": "candidate",
+     "source": null,
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-PREFETCH-GUESS",
+   "function": "Guess and prefetch off-card experts ahead of the layer.",
+   "aliases": [
+    "ds4_ahead",
+    "guess prefetch",
+    "idle-link prefetch",
+    "lend cache",
+    "lookahead reads",
+    "next layer prefetch"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "PCIe, SSD",
+   "operation": "copy",
+   "switches": [
+    "DS4_AHEAD",
+    "DS4_LEND_CACHE",
+    "INK_PXC"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:9340-9344",
+     "switch": "DS4_AHEAD DS4_LEND_CACHE",
+     "state": "rejected or withdrawn",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "wf29-kvexp/PXC-NOTES.md:5-14",
+     "switch": "INK_PXC",
+     "state": "LOST",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [
+    {
+     "text": "AHEAD -2.3 %; STREAM -3.6 %; LEND_CACHE rolled back; PXC +4.4 ms a step loss",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "both",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:246 (R22)"
+    }
+   ],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:246 (R22)",
+   "records": [
+    {
+     "name": "DS4_AHEAD",
+     "set": "x4/levers.json:row 32",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:316-317, 325, 350",
+     "side": "dsv41"
+    },
+    {
+     "name": "idle-link prefetch of predicted lane experts",
+     "set": "x4/levers.json:row 47",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-TRACE",
+   "function": "Write always-on traces of flow, IO, VRAM, lane and tier events.",
+   "aliases": [
+    "always-on trace",
+    "lane trace",
+    "measure-thermal",
+    "t10 trace",
+    "t9 trace",
+    "trace module",
+    "trace points"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "all",
+   "operation": "trace",
+   "switches": [
+    "DS4_PROF",
+    "INK_TRACE"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "ink_e2.h:195-219",
+     "switch": "INK_TRACE",
+     "state": "adopted set (every set)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "trace cost -0.6 %",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:233"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [
+    {
+     "switch": "INK_TRACE",
+     "value": "1",
+     "pc_dependent": false
+    }
+   ],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:229-237 (R18)",
+   "records": [
+    {
+     "name": "always-on trace: flow stats",
+     "set": "x4/levers.json:row 63",
+     "state": "adopted-unchecked",
+     "source": "kg/adopted-set.env v2+ (e81c277, ce99967)",
+     "side": "dsv41"
+    },
+    {
+     "name": "always-on trace: io stats",
+     "set": "x4/levers.json:row 64",
+     "state": "adopted-unchecked",
+     "source": "kg/adopted-set.env v2+ (e81c277, ce99967)",
+     "side": "dsv41"
+    },
+    {
+     "name": "always-on trace: VRAM trace",
+     "set": "x4/levers.json:row 65",
+     "state": "adopted-unchecked",
+     "source": "kg/adopted-set.env v2+ (e81c277, ce99967)",
+     "side": "dsv41"
+    },
+    {
+     "name": "TRACE (one trace module in the shared core, with the CPU lane traces, for Inkling2, the main engine and DeepSeek)",
+     "set": "GOAL-GAP.json:levers[27]",
+     "state": "Mo 27 Nov ~10:47: \"We need to add all the lane traces to our engine\". Lane REB: ",
+     "source": "desk/inkling2/batch44/BIGTRACE-SPLIT.md; NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "MEASURE-THERMAL (the leg form: equal clock state for A and B)",
+     "set": "GOAL-GAP.json:levers[52]",
+     "state": "CLOSED: the fix (the equal-clock leg form) is in use in every gate (E7 rank, des",
+     "source": "RAW60:110348 (r1 leg rows), :110395 (GPU rows and r2 leg rows), :110462, :110528, :110625",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-SCHED-MULTI",
+   "function": "Schedule several sessions: interleave, forest verify, host-image slot save.",
+   "aliases": [
+    "dps-ser",
+    "ds4_interleave",
+    "forest",
+    "interleave",
+    "msf2",
+    "msf2_e2zero",
+    "multi-session",
+    "multisession",
+    "session schedule",
+    "session slot",
+    "slot save"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card, host RAM",
+   "operation": "schedule",
+   "switches": [
+    "DS4_INTERLEAVE",
+    "INK_DF2MS",
+    "INK_DPSSER",
+    "INK_MSF",
+    "INK_MSF2",
+    "INK_MSFE2"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:494-495",
+     "switch": "DS4_INTERLEAVE",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_serve.h:450-452",
+     "switch": "INK_DPSSER INK_MSF INK_MSFE2 INK_MSF2 INK_DF2MS",
+     "state": "adopted set v15",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "DPSSER: 2 sessions 179.8 -> 69.3 s",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A2"
+    },
+    {
+     "text": "v15 N4 task -18.28 %",
+     "job": "ink-adopt-set15-1",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A13"
+    }
+   ],
+   "negative": [
+    {
+     "text": "ILV (interleave) NO GAIN: N2 task +3.4 %",
+     "job": "ink-b110ilv-1",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A1"
+    }
+   ],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:5.2 row 1",
+   "records": [
+    {
+     "name": "DS4_INTERLEAVE",
+     "set": "x4/levers.json:row 39",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md (22:10 entry)",
+     "side": "dsv41"
+    },
+    {
+     "name": "DPS-SER v2",
+     "set": "GOAL-GAP.json:levers[11]",
+     "state": "measured gain; in set v6",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "MSF2_E2ZERO (ink-b141msf2z-2, multi-session)",
+     "set": "GOAL-GAP.json:levers[18]",
+     "state": "FAIL exit 1 11:34:06 with VALID class N gates (fans max; NULL 0.55-1.24 %): a re",
+     "source": "box /data/apps/inkling2/batch141/ink-b141msf2z-2.log (ROW / VERDICT G7 lines), read 11:3x",
+     "side": "inkling2"
+    },
+    {
+     "name": "MS-3 (shared prefix KV + one batch for all sessions)",
+     "set": "GOAL-GAP.json:levers[20]",
+     "state": "Mo 27 Nov ~09:00: \"for multisession we should make it work with draft on\". Lane ",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "MSF forest K=2 on the v8 DF2 chain",
+     "set": "GOAL-GAP.json:levers[45]",
+     "state": "FIX (SR 18, robustness; corrected 28 Nov 12:4x from my LOST): ink-b97msf-1 had n",
+     "source": "SYNC:10; RAW60:107016, :109753 (first verify of msfe2), :109775 (unit finding), :110188 (Fable: msfe2 ACCEPT_WITH_FIXES), :110259, :110319, :110596",
+     "side": "inkling2"
+    },
+    {
+     "name": "MSF2 (INK_MSF2=1: multisession forest on DFlash2, K 2 / K 4; INK_MSF2_KV=0 INK_MSF2_MAXM=8 = strict form)",
+     "set": "GOAL-GAP.json:levers[64]",
+     "state": "FIX (rule 18): the strict form f2a-n2 gives other answers (13 equal / 10 differ)",
+     "source": "box batch102/ink-b102msf2-1.log; desk gap26/data/box28/ink-b102msf2-1/",
+     "side": "inkling2"
+    },
+    {
+     "name": "ILV (interleave of sessions, ink-b110ilv-1)",
+     "set": "GOAL-GAP.json:levers[71]",
+     "state": "NO GAIN measured (valid legs, answers equal): N2 task +3.4 %; read x3, write a s",
+     "source": "box batch110/ink-b110ilv-1.log (ended 16:40:26)",
+     "side": "inkling2"
+    },
+    {
+     "name": "MSF2 v2 (ink-b106msf2-2)",
+     "set": "GOAL-GAP.json:levers[72]",
+     "state": "CLASS B GAIN measured (N2 -5.2 %, N4 -9.1 % task); needs a v15 class B gate on t",
+     "source": "box batch106/ink-b106msf2-2.log (ended 17:06:45); desk gap26/data/box28/",
+     "side": "inkling2"
+    },
+    {
+     "name": "MSF2 CHUNK MATCH (serve step = runner chunk under E2ZERO)",
+     "set": "GOAL-GAP.json:levers[97]",
+     "state": "OPEN, not built: idea from the b153 builder 29 Nov 12:2x",
+     "source": "wf29-ms/b153 report: ink_serve.h:450-452, ink_cuda_backend.cu:1013-1018 (v16 tree 81c4c4e9)",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-PREFIX-STORE",
+   "function": "Keep a shared prefix KV image for requests with a common start.",
+   "aliases": [
+    "prefix cache",
+    "prefix kv",
+    "prefix store",
+    "radix prefix",
+    "shared prefix",
+    "shared starts"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card VRAM, host RAM",
+   "operation": "place",
+   "switches": [
+    "INK_PFX",
+    "STRATA_DS4_PREFIX_KEEP"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "STRATA_DS4_PREFIX_KEEP",
+     "switch": "STRATA_DS4_PREFIX_KEEP",
+     "state": "adopted-unchecked",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "core/one_prefix.hpp",
+     "switch": "INK_PFX",
+     "state": "adopted set v8",
+     "note": ""
+    },
+    {
+     "side": "core",
+     "file": "core/one_prefix.hpp",
+     "switch": "-",
+     "state": "built (CORE2)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "PFX 8K read 1859 -> 5204 tok/s, task -33.1 %",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A1"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [
+    {
+     "switch": "INK_PFX",
+     "value": "1",
+     "pc_dependent": false
+    }
+   ],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A1,D-S6",
+   "records": [
+    {
+     "name": "stop history re-reads (raw-id splice)",
+     "set": "x4/levers.json:row 57",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-POWER-CLOCK",
+   "function": "Hold CPU power limits, Dynamic Boost, fans and clock state for each run.",
+   "aliases": [
+    "clock state",
+    "dynamic boost",
+    "iommu",
+    "pl1",
+    "pl4",
+    "power limit"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "CPU, card",
+   "operation": "power",
+   "switches": [],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "levers.json:2,27,28",
+     "switch": "PL4 PL1",
+     "state": "adopted (PL4 120 W)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_job_lib",
+     "switch": "jl_fans_max",
+     "state": "in the job library",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "PL4 50 -> 120 W: +29 % on the CPU lane",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A19"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A19",
+   "records": [
+    {
+     "name": "PL4",
+     "set": "x4/levers.json:row 2",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:191, 239",
+     "side": "dsv41"
+    },
+    {
+     "name": "PL1",
+     "set": "x4/levers.json:row 27",
+     "state": "candidate",
+     "source": null,
+     "side": "dsv41"
+    },
+    {
+     "name": "Dynamic Boost",
+     "set": "x4/levers.json:row 28",
+     "state": "candidate",
+     "source": null,
+     "side": "dsv41"
+    },
+    {
+     "name": "system A/Bs (huge pages for the store, energy preference, spin-then-park)",
+     "set": "x4/levers.json:row 53",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    },
+    {
+     "name": "IOMMU passthrough for the card",
+     "set": "x4/levers.json:row 56",
+     "state": "proposed",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-DRAFT-LOOKUP",
+   "function": "Offer lookup (n-gram) draft tokens beside the model drafter.",
+   "aliases": [
+    "context draft",
+    "ctxdraft",
+    "ds4_ctxdraft",
+    "ds4_ctxdraft_policy",
+    "ds4_ctxdraft_probe",
+    "ds4_ctxdraft_shadow",
+    "lookup drafter",
+    "lookup offer",
+    "n-gram drafter"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "CPU",
+   "operation": "draft",
+   "switches": [
+    "DS4_CTXDRAFT",
+    "DS4_CTXDRAFT_POLICY",
+    "INK_LKP",
+    "INK_LKPF"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu",
+     "switch": "DS4_CTXDRAFT DS4_CTXDRAFT_POLICY",
+     "state": "adopted set v9",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_lkp",
+     "switch": "INK_LKP INK_LKPF",
+     "state": "FIX (LKPF)",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "CTXDRAFT policy +1.7 to +5.5 % gen",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A11"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A11",
+   "records": [
+    {
+     "name": "DS4_CTXDRAFT",
+     "set": "x4/levers.json:row 33",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:325, 437-438, 442-444, 453; docs/LANE-V31-REVIEW.md",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_CTXDRAFT_POLICY",
+     "set": "x4/levers.json:row 34",
+     "state": "adopted",
+     "source": "docs/PLAN-NIGHT-2026-11-19.md:149-150; docs/LANE-V31-REVIEW.md (Options POLICY and AGREE, N-5)",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_CTXDRAFT_PROBE",
+     "set": "x4/levers.json:row 36",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md (20:30 entry); build-work/patch_lanev37.py",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_CTXDRAFT_SHADOW",
+     "set": "x4/levers.json:row 37",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md (23:13 entry); build-work/patch_lanev37b.py",
+     "side": "dsv41"
+    },
+    {
+     "name": "continuation re-read after a client stop (merges the read-stall row, K4)",
+     "set": "x4/levers.json:row 72",
+     "state": "candidate",
+     "source": "tools/results/leg-guards-20261122-134454.json (sha16 37fe1e995ef4047d; legs[].K4.stall_requests[].cause), the robustness helper via the REDACTED 13:5x; F1-F3, the non-fix, the open question and the test from the robustness helper's report via the REDACTED 14:0x",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-ATTN-SPLITK-COUNT",
+   "function": "Choose the split-K count of the long-context attention from a PC pair calibration.",
+   "aliases": [
+    "attention split",
+    "attn_split",
+    "ds4_attn_split",
+    "split-k count",
+    "vsplit"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card SMs",
+   "operation": "schedule",
+   "switches": [
+    "DS4_ATTN_SPLIT",
+    "INK_VSPLIT"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu",
+     "switch": "DS4_ATTN_SPLIT",
+     "state": "adopted-unchecked (+4.0 %)",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "ink_cuda.cuh",
+     "switch": "INK_VSPLIT",
+     "state": "adopted set v14",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "ATTN_SPLIT +4.0 % median",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A15"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [
+    {
+     "switch": "INK_VSPLIT",
+     "value": "1",
+     "pc_dependent": true
+    }
+   ],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A15",
+   "records": [
+    {
+     "name": "DS4_ATTN_SPLIT",
+     "set": "x4/levers.json:row 25",
+     "state": "adopted-unchecked",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:321, 352-353, 369-372",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-IO-COPYPATH",
+   "function": "Choose the prompt copy path (direct DMA, IO threads on P-cores).",
+   "aliases": [
+    "copy path",
+    "direct dma off",
+    "io pcores",
+    "io threads"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "PCIe, CPU cores",
+   "operation": "copy",
+   "switches": [
+    "DS4_DIRECT_DMA",
+    "DS4_IO_PCORES"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:5118-5128,5038",
+     "switch": "DS4_IO_PCORES DS4_DIRECT_DMA",
+     "state": "0 in set v9",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [
+    {
+     "text": "IO_PCORES no gain; DIRECT_DMA failed its gate",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:249"
+    }
+   ],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:249 (R25)",
+   "records": [
+    {
+     "name": "copy path: direct DMA",
+     "set": "x4/levers.json:row 54",
+     "state": "rejected",
+     "source": "PILOT-PLAN.md v2 section 6; knowledge 23:57",
+     "side": "dsv41"
+    },
+    {
+     "name": "copy path: io threads on P-cores",
+     "set": "x4/levers.json:row 55",
+     "state": "rejected",
+     "source": "PILOT-PLAN.md v2 section 6; knowledge 23:57",
+     "side": "dsv41"
+    },
+    {
+     "name": "per-expert CPU / card split for reads (lane-v39b)",
+     "set": "x4/levers.json:row 58",
+     "state": "gated",
+     "source": "PILOT-PLAN.md v2 section 6; PLAN-NIGHT:224",
+     "side": "dsv41"
+    },
+    {
+     "name": "long read copy rate 0.58 of the link (one 6K read)",
+     "set": "x4/levers.json:row 60",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6; cause: build-work/emulator-v1/e123-census.json (sha16 6b8705d4133f02ee), stored-trace census; REDACTED 13:2x",
+     "side": "dsv41"
+    },
+    {
+     "name": "copy path: direct DMA off",
+     "set": "x4/levers.json:row 67",
+     "state": "adopted-unchecked",
+     "source": "kg/adopted-set.env v1+",
+     "side": "dsv41"
+    },
+    {
+     "name": "copy path: io threads on P-cores off",
+     "set": "x4/levers.json:row 68",
+     "state": "adopted-unchecked",
+     "source": "kg/adopted-set.env v1+",
+     "side": "dsv41"
+    },
+    {
+     "name": "short-read path, windows of 16 (reads under 96 tokens)",
+     "set": "x4/levers.json:row 71",
+     "state": "candidate",
+     "source": "build-work/emulator-v1 (emulator helper, 12:3x); size from build-work/emulator-v1/e123-census.json (sha16 6b8705d4133f02ee), stored-trace census; REDACTED 13:2x",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-ENGINE-LIFECYCLE",
+   "function": "Start, stop and hot swap an engine session; leave clean on a CUDA fault.",
+   "aliases": [
+    "ckexit",
+    "clean exit",
+    "engine start",
+    "hot model swap",
+    "hot swap",
+    "onecore2",
+    "swapdr",
+    "swapmod"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "host RAM, card",
+   "operation": "schedule",
+   "switches": [
+    "INK_CKEXIT",
+    "INK_SWAP",
+    "INK_SWAP_MODEL"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_cuda.cuh:32-44",
+     "switch": "INK_CKEXIT INK_SWAP INK_SWAP_MODEL",
+     "state": "CKEXIT in set v16",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [
+    {
+     "text": "SWAPMOD segfault",
+     "job": "ink-b142swapmod-2",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "GOAL-GAP lever SWAPMOD hot model swap"
+    }
+   ],
+   "manifest_keys": [],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A5",
+   "records": [
+    {
+     "name": "engine start a session",
+     "set": "x4/levers.json:row 70",
+     "state": "candidate",
+     "source": "build-work/emulator-v1/e123-census.json (sha16 6b8705d4133f02ee), stored-trace census; REDACTED 13:2x; the 41.6 GB label corrected from /data/apps/build-dsv41/build-work/batch1/d6-x-iq1m-x-layout-DESIGN.md (v2, sha16 b42d320e7689b9bd); REDACTED 14:4x",
+     "side": "dsv41"
+    },
+    {
+     "name": "SWAPMOD hot model swap (ink-b142swapmod-2)",
+     "set": "GOAL-GAP.json:levers[19]",
+     "state": "DEFECT 11:18:05: strata-inkling SEGFAULT in SWAP3 (SQ-15 -> IQ3_S) during swap-l",
+     "source": "box journalctl -k 11:18:05 (read 11:4x); /data/apps/inkling2/batch142/ink-b142swapmod-2.log; revc claude-063",
+     "side": "inkling2"
+    },
+    {
+     "name": "SWAPDR (b136, wf29-swap)",
+     "set": "GOAL-GAP.json:levers[87]",
+     "state": "FIX: ink-b136swapdr-2 FAULT exit 5 (driver never closed engine stdin, rc 124); b",
+     "source": "TRACKER C1",
+     "side": "inkling2"
+    },
+    {
+     "name": "ONECORE2 / ONECORE3 (b139, one engine)",
+     "set": "GOAL-GAP.json:levers[90]",
+     "state": "oc2 addendum 4 re-score NOLOSS PASS (S8 EQ +0.66 %); oc3 NO DATA (S8 blocks inva",
+     "source": "TRACKER C4; rescore-a4/out",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-ENGINE-CORE",
+   "function": "Hold the shared core: one tree for the AXIS 1 functions, adapters for the models.",
+   "aliases": [
+    "core tree",
+    "one engine tree",
+    "one-engine tree",
+    "onecore"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "all",
+   "operation": "schedule",
+   "switches": [],
+   "impl": [
+    {
+     "side": "core",
+     "file": "core/placement.hpp",
+     "switch": "-",
+     "state": "built (CORE1, CORE2)",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [],
+   "source": "INT:211; OER:236",
+   "records": [
+    {
+     "name": "engine architecture v2 steps 4-6 (role table, copy-queue soundness and pins, VramArena)",
+     "set": "x4/levers.json:row 62",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-KERN-FMT-SF4",
+   "function": "SF4 / MX8 format kernels for expert rows (CPU and card).",
+   "aliases": [
+    "format sf4",
+    "moe-4",
+    "moebin",
+    "mx8 rows",
+    "pfws",
+    "sf4 expert",
+    "sf4 format",
+    "sf4 kernel",
+    "sf4 rows",
+    "sf4-pdxs",
+    "sf4m8",
+    "sf4zs",
+    "sk-2",
+    "skm8",
+    "skrp",
+    "skva"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "CPU, card",
+   "operation": "compute",
+   "switches": [
+    "INK_CPUK",
+    "INK_OT5",
+    "INK_RL1",
+    "INK_SF4PD",
+    "INK_SKC"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:184,587-698",
+     "switch": "INK_OT5 INK_RL1 INK_SF4PD INK_SKC INK_CPUK",
+     "state": "adopted set v2",
+     "note": ""
+    },
+    {
+     "side": "inkling2",
+     "file": "batch39/patch_ink_CPUK.py:112",
+     "switch": "INK_CPUK",
+     "state": "FIX",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "CPUK bench x6.2 (SF4, 1 pick)",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:106"
+    }
+   ],
+   "negative": [
+    {
+     "text": "SF4ZS LOST, SF4M8 LOST",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "GOAL-GAP SF4ZS"
+    }
+   ],
+   "manifest_keys": [
+    "tensor_format=sf4",
+    "kInkHidden",
+    "kInkInter"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:101-111 (R7)",
+   "records": [
+    {
+     "name": "SK-2",
+     "set": "GOAL-GAP.json:levers[1]",
+     "state": "closed: SK-2 rejected, rule 3 (PILOT-EXIT-26NOV.md:28); SK-3 rejected 2 times (P",
+     "source": "PILOT-EXIT-26NOV.md:28, :34; NIGHT-LOG-27NOV.md:5, :7; wf28/sk3/DESIGN.md:22-26",
+     "side": "inkling2"
+    },
+    {
+     "name": "MOE-4 (SF4Q8X)",
+     "set": "GOAL-GAP.json:levers[3]",
+     "state": "rejected by a KL quality gate inside the pilot; its speed row is not read (JSONL",
+     "source": "PILOT-EXIT-26NOV.md:22",
+     "side": "inkling2"
+    },
+    {
+     "name": "J10 (SK-ST, HC2P-OCC, RMF, DT3-B)",
+     "set": "GOAL-GAP.json:levers[4]",
+     "state": "rejected",
+     "source": "PILOT-EXIT-26NOV.md:21",
+     "side": "inkling2"
+    },
+    {
+     "name": "SF4-PDXS + MCLIFF + F32SPLIT",
+     "set": "GOAL-GAP.json:levers[5]",
+     "state": "rejected",
+     "source": "PILOT-EXIT-26NOV.md:25",
+     "side": "inkling2"
+    },
+    {
+     "name": "J11 HGO",
+     "set": "GOAL-GAP.json:levers[6]",
+     "state": "closed: at most 0.30 ms a step",
+     "source": "PILOT-EXIT-26NOV.md:30",
+     "side": "inkling2"
+    },
+    {
+     "name": "PFWS (INK_PF_MOE_WS=1, weight-split read kernels)",
+     "set": "GOAL-GAP.json:levers[30]",
+     "state": "CLOSED: predicted 8K task -0.31 % [-0.47, -0.10] is below the 1.8 % off / ref sp",
+     "source": "kgink/gains-latest.txt; batch60",
+     "side": "inkling2"
+    },
+    {
+     "name": "SF4ZS (INK_SF4ZS, Neon WRITE-MOE rank 1)",
+     "set": "GOAL-GAP.json:levers[34]",
+     "state": "LOST (ink-b64sf4zs-1 21:17:43): answers equal; ms a token -0.21 %, task +0.05 %;",
+     "source": "batch64",
+     "side": "inkling2"
+    },
+    {
+     "name": "SKRP (S_K plane repack, Neon WRITE-MOE rank 2)",
+     "set": "GOAL-GAP.json:levers[35]",
+     "state": "CLOSED: 0 gain [E] (S_K is bound by its DRAM share; SK-A made gu_sk +12.5 % slow",
+     "source": "batch66/NOTES-SKRP.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "MOEBIN (Neon WRITE-MOE rank 3)",
+     "set": "GOAL-GAP.json:levers[36]",
+     "state": "v2 NO GAIN (ink-b65moebin-2 22:34:18, base v8): class A, all 5 gates PASS; step ",
+     "source": "batch65",
+     "side": "inkling2"
+    },
+    {
+     "name": "SKM8 (INK_SKM8=1: S_K decode at MAX_M 8 for 5 <= M <= 32)",
+     "set": "GOAL-GAP.json:levers[48]",
+     "state": "OUT of the stack: answers differ (07be4e860041d2b3 against 380a955da28f9bab) in ",
+     "source": "RAW60:110348 (r1 legs), :110395 (r2 legs and GPU rows), :110259 (prep87); wf28/sk3/DESIGN.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "SF4M8 (INK_SF4M8=1: SF4 decode at MAX_M 8; needs the SF4ZS row)",
+     "set": "GOAL-GAP.json:levers[49]",
+     "state": "LOST v1 (ink-b87g8k-3 ended 28 Nov 03:54:09: +2.1 to +2.4 % ms a token in 3 of 3",
+     "source": "RAW60:110259, :110319, :110395, :110528; wf28/sf4/DESIGN.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "SKVA (INK_SKVA=1, wf29-up171, batch113)",
+     "set": "GOAL-GAP.json:levers[76]",
+     "state": "FIX: v2 (CKEXIT _Exit + capture-safe refusal + SLAB1, REVC-7 GO) staged 00:10 (p",
+     "source": "raw/desk/inkling2/batch113/box/a1-skva.err, a2-skva.err",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-KERN-FMT-SK",
+   "function": "S_K (S3_K, S4_K, S6_K) format kernels for expert rows and heads.",
+   "aliases": [
+    "format s_k",
+    "s3_k",
+    "s4_k",
+    "s_k expert",
+    "s_k kernel",
+    "s_k rows",
+    "skva"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "CPU, card",
+   "operation": "compute",
+   "switches": [
+    "INK_HC2",
+    "INK_SKC",
+    "INK_SKVA"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_hybrid.cuh:587-698",
+     "switch": "INK_SKC INK_SKVA INK_HC2",
+     "state": "adopted set v2",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "tensor_format=s_k"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:101-111 (R7)",
+   "records": []
+  },
+  {
+   "id": "F-KERN-FMT-IQ",
+   "function": "IQ1_M / IQ2_XS / IQ2_XXS / IQ3_S CPU rows of GGUF packs.",
+   "aliases": [
+    "ds4_lane_kern2",
+    "ds4_rows26",
+    "ds4_rows27",
+    "iq1_m",
+    "iq1_m rows",
+    "iq2_xs",
+    "iq2_xs rows",
+    "iq3_s rows",
+    "lane_kern2",
+    "rows26",
+    "rows27"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "CPU",
+   "operation": "compute",
+   "switches": [
+    "DS4_IQ_AVX2",
+    "DS4_IQ_OWN",
+    "DS4_LANE_KERN2",
+    "DS4_ROWS26",
+    "DS4_ROWS27"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_rows26.hpp:1-12;ds4_gg_cpu.cpp:616-632",
+     "switch": "DS4_ROWS26 DS4_ROWS27 DS4_LANE_KERN2 DS4_IQ_OWN DS4_IQ_AVX2",
+     "state": "adopted set v9",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "ROWS26 +5.8 % on the replay bar; LANE_KERN2 plain step -7.75 %",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:117-119"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "tensor_format=iq1_m,iq2_xs,iq3_s"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:113-133 (R8, R9)",
+   "records": [
+    {
+     "name": "package",
+     "set": "x4/levers.json:row 1",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:190, 239",
+     "side": "dsv41"
+    },
+    {
+     "name": "package",
+     "set": "x4/levers.json:row 3",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:192",
+     "side": "dsv41"
+    },
+    {
+     "name": "package",
+     "set": "x4/levers.json:row 5",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:194",
+     "side": "dsv41"
+    },
+    {
+     "name": "package",
+     "set": "x4/levers.json:row 6",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:196, 239",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_ROWS26",
+     "set": "x4/levers.json:row 22",
+     "state": "adopted-unchecked",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:264-265, 277-278, 304-305, 348-350",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_ROWS26",
+     "set": "x4/levers.json:row 23",
+     "state": "n/a (a noise-floor job, not a lever)",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:277-278",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_ROWS27",
+     "set": "x4/levers.json:row 29",
+     "state": "adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md (19:40 and 19:50 entries)",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_LANE_KERN2",
+     "set": "x4/levers.json:row 42",
+     "state": "adopted-unchecked",
+     "source": "build-work/LEVER-V47B-PREDICTION.md; docs/knowledge/deepseek-speed-2026-11-20.md (06:10 entry)",
+     "side": "dsv41"
+    },
+    {
+     "name": "IQ1_M x-layout of the store's lane rows (DS4_LANE_X hot set)",
+     "set": "x4/levers.json:row 73",
+     "state": "listed (V13), not in batch 1",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d6-x-iq1m-x-layout-DESIGN.md (v2, sha16 b42d320e7689b9bd); REDACTED 14:4x",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-KERN-FMT-MXFP4",
+   "function": "MXFP4 expert rows with a measured vector tier.",
+   "aliases": [
+    "mx_tier",
+    "mxfp4",
+    "mxfp4 rows"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "CPU",
+   "operation": "compute",
+   "switches": [
+    "DS4_MX_PF",
+    "DS4_MX_TIER"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_gguf_cpu.cpp:1-3,260-275",
+     "switch": "DS4_MX_TIER DS4_MX_PF",
+     "state": "unverified",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "tensor_format=mxfp4"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:135-143 (R10)",
+   "records": []
+  },
+  {
+   "id": "F-KERN-FMT-DENSE",
+   "function": "Dense tensor kernels (BF16, Q8_ROW, F32 GEMV).",
+   "aliases": [
+    "bf16 dense",
+    "dense gemv",
+    "dense tensor kernel",
+    "denset2",
+    "dn-tc2",
+    "f32 gemv",
+    "normq8",
+    "q8_row",
+    "q8occ"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card",
+   "operation": "compute",
+   "switches": [
+    "INK_DENSET",
+    "INK_DNTC",
+    "INK_DNTC_VERIFY",
+    "INK_F32T",
+    "INK_MXG",
+    "INK_Q8L",
+    "INK_Q8OCC"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_cuda.cuh",
+     "switch": "INK_F32T INK_MXG INK_Q8L INK_DNTC INK_DNTC_VERIFY INK_DENSET INK_Q8OCC",
+     "state": "adopted set v2-v9",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "DNTC 8K task +2.42 %",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A23"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "tensor_format=bf16,q8_row,f32"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A14-A27",
+   "records": [
+    {
+     "name": "DN-TC2",
+     "set": "GOAL-GAP.json:levers[0]",
+     "state": "measured gain; in set v3 since about 22:46 (JSONL 62693)",
+     "source": "PILOT-EXIT-26NOV.md:24",
+     "side": "inkling2"
+    },
+    {
+     "name": "DENSET2",
+     "set": "GOAL-GAP.json:levers[9]",
+     "state": "measured ink-b19g-1 (2026-11-27T00:33:49-05:00): HIT against the kit row(s)",
+     "source": "lever_batch.py cycle; result summary.json of ink-b19g-1",
+     "side": "inkling2"
+    },
+    {
+     "name": "Q8OCC",
+     "set": "GOAL-GAP.json:levers[41]",
+     "state": "ADOPTED in set v9 22:46:58 (gate ink-adopt-set9-1 PASS 22:37:23; dec:state-INK_Q",
+     "source": "lane NEON007 / PXC",
+     "side": "inkling2"
+    },
+    {
+     "name": "DSPA",
+     "set": "GOAL-GAP.json:levers[42]",
+     "state": "CLOSED: there is no DSpark in v16 (Mo's SQ-15 + DFlash2 focus) (E7 rank, desk/in",
+     "source": "lane NEON007 / PXC",
+     "side": "inkling2"
+    },
+    {
+     "name": "NORMQ8 (INK_NORMQ8=1)",
+     "set": "GOAL-GAP.json:levers[54]",
+     "state": "NOT ADOPTED (no gain): ink-b96all3-1 a4-nq8gr (with DF2GR) 8.046 vs off mean 8.2",
+     "source": "batch94",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-KERN-FMT-HEAD",
+   "function": "Head GEMV kernels (S6_K head, drafter head).",
+   "aliases": [
+    "ctrl16",
+    "ctrlf",
+    "drafter head",
+    "hc2 head",
+    "hc2-dl2",
+    "hc2p2",
+    "hc2pocc",
+    "hc2tc",
+    "head gemv",
+    "s6_k head"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card",
+   "operation": "compute",
+   "switches": [
+    "INK_CTRL16",
+    "INK_HC2",
+    "INK_HC2D",
+    "INK_HC2DL",
+    "INK_HC2DL2",
+    "INK_HC2P"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_cuda.cuh",
+     "switch": "INK_HC2 INK_HC2D INK_HC2DL INK_HC2DL2 INK_HC2P INK_CTRL16",
+     "state": "adopted set v2-v14",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "head tensor_format",
+    "vocab size"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A15-A17",
+   "records": [
+    {
+     "name": "HC2-DL2",
+     "set": "GOAL-GAP.json:levers[2]",
+     "state": "measured gain; in set v3 since about 22:46 (JSONL 62693)",
+     "source": "PILOT-EXIT-26NOV.md:29",
+     "side": "inkling2"
+    },
+    {
+     "name": "CTRLF (Neon WRITE-REST rank 4, class A part)",
+     "set": "GOAL-GAP.json:levers[38]",
+     "state": "LOST (ink-b72ctrlf-1 21:41:50): answers equal; ms a token +0.65 %, task +0.52 %",
+     "source": "batch72",
+     "side": "inkling2"
+    },
+    {
+     "name": "HC2P2 / RTBIN (Neon WRITE-REST ranks 5, 6)",
+     "set": "GOAL-GAP.json:levers[39]",
+     "state": "STOPPED by lane WREST: premises wrong (hc2p already 2 CTAs an SM; route parts co",
+     "source": "lane WREST report",
+     "side": "inkling2"
+    },
+    {
+     "name": "CTRL16 (INK_CTRL16=1)",
+     "set": "GOAL-GAP.json:levers[55]",
+     "state": "ADOPTED in set v14 (28 Nov 15:51:53, gate ink-adopt-set14-3, PKG ink-b105stk-v1;",
+     "source": "batch94",
+     "side": "inkling2"
+    },
+    {
+     "name": "HC2POCC (INK_HC2POCC=1 alone, class A; RANK-V13 DR-2)",
+     "set": "GOAL-GAP.json:levers[59]",
+     "state": "NOT ADOPTED (slower; not LOST: no gate rows): ink-b99knobs-1 (12:44:40-12:54:17,",
+     "source": "box batch99/ink-b99knobs-1.log, env.gpu",
+     "side": "inkling2"
+    },
+    {
+     "name": "HC2TC (ink-b132hc2tc-2)",
+     "set": "GOAL-GAP.json:levers[89]",
+     "state": "NOLOSS PASS 29 Nov 06:3x (exit 0): 8K eq-clk -0.54 % under noise (bar -1.58 %); ",
+     "source": "TRACKER A1",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-KERN-GGUF",
+   "function": "Native GGUF card kernels (LBX, LBXTC, UQK) for lower-bit expert types.",
+   "aliases": [
+    "gguf drafter",
+    "gguf iq3_s",
+    "gguf kernel",
+    "lbx",
+    "lbxtc",
+    "uqk"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card",
+   "operation": "compute",
+   "switches": [],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "ink_gguf_loader.h:2,1004",
+     "switch": "-",
+     "state": "measured, not adopted",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "gguf tensor types"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A17",
+   "records": [
+    {
+     "name": "UQK (GGUF IQ3_S, ink-b138uqk-2)",
+     "set": "GOAL-GAP.json:levers[17]",
+     "state": "NOLOSS PASS 09:41:08 (job exit 0): no gain, no loss; the first job with fans max",
+     "source": "box /data/apps/inkling2/batch138/ink-b138uqk-2.log (ROWS / speed lines), read 09:4x",
+     "side": "inkling2"
+    },
+    {
+     "name": "LBX (card kernel for lower-bit GGUF expert types IQ1/IQ2/IQ3_S; the GSQ-RCO quants)",
+     "set": "GOAL-GAP.json:levers[25]",
+     "state": "Mo 27 Nov ~09:37: \"Yes download now and start the work on the kernel and new ggu",
+     "source": "huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF (read 27 Nov); ink_moe_cuda.cuh ink_gguf_has_gpu_kernel",
+     "side": "inkling2"
+    },
+    {
+     "name": "LBXTC (native GGUF kernels on tensor cores)",
+     "set": "GOAL-GAP.json:levers[32]",
+     "state": "measured ink-b58lbxtc-1 (ended 19:24:50, exit 0, coverage PASS): GGUF IQ3_S path",
+     "source": "batch58",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-KERN-ATTN",
+   "function": "Attention kernels for one attention form (GQA split-K, TC attention, MLA, window KV).",
+   "aliases": [
+    "atpf",
+    "attention kernel",
+    "ds4_sparse2",
+    "fg3",
+    "mla kernel",
+    "relf",
+    "sparse attention",
+    "tc_attn",
+    "tcattn",
+    "vsplit",
+    "window kv"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card",
+   "operation": "compute",
+   "switches": [
+    "DS4_KVW_FUSE",
+    "DS4_SPARSE2",
+    "INK_TCATTN",
+    "INK_VSPLIT"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "cuda/ink_cuda.cuh",
+     "switch": "INK_TCATTN INK_VSPLIT",
+     "state": "adopted set v14, v16",
+     "note": ""
+    },
+    {
+     "side": "dsv41",
+     "file": "ds4_kernels.cu",
+     "switch": "DS4_SPARSE2 DS4_KVW_FUSE",
+     "state": "candidate",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "attention meta (heads, K axis)"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A15",
+   "records": [
+    {
+     "name": "DS4_SPARSE2",
+     "set": "x4/levers.json:row 26",
+     "state": "candidate",
+     "source": null,
+     "side": "dsv41"
+    },
+    {
+     "name": "window-KV kernel: ring_to_ext + kv finish + ext_to_ring in one kernel (DS4_KVW_FUSE=1)",
+     "set": "x4/levers.json:row 79",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "stack candidate: window KV",
+     "set": "x4/levers.json:row 82",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "FG3 (BF16 attention prefill, mode 3, INK_FG)",
+     "set": "GOAL-GAP.json:levers[28]",
+     "state": "LOST: ink-b52fg3-2 (18:03:42, on v7): answers changed (class C) and the drafter ",
+     "source": "results/ink-b52fg3-2/ink-b52fg3-2-20261127-175808/checks.txt",
+     "side": "inkling2"
+    },
+    {
+     "name": "ATPF (INK_ATPF=1: attention with the next key FP16 words in flight)",
+     "set": "GOAL-GAP.json:levers[58]",
+     "state": "MEASURE as a row of b140 (rank 4; ATPF v2 written, selftest 48 / 0 ATTN.md:252, ",
+     "source": "box batch91/ink-b91g8k-1.log, env.gpu",
+     "side": "inkling2"
+    },
+    {
+     "name": "VSPLIT (INK_VSPLIT=1, class B; RANK-V13 AT-3)",
+     "set": "GOAL-GAP.json:levers[60]",
+     "state": "ADOPTED in set v14 (28 Nov 15:51:53, gate ink-adopt-set14-3, PKG ink-b105stk-v1;",
+     "source": "box batch99/ink-b99knobs-1.log, env.gpu",
+     "side": "inkling2"
+    },
+    {
+     "name": "TC_ATTN (INK_TC_ATTN, upstream attention port, batch117 wf29-up171)",
+     "set": "GOAL-GAP.json:levers[78]",
+     "state": "ADOPTED in set v16 (29 Nov 01:51:56; gate ink-adopt-set16-1 CHECK set16 PASS 5 /",
+     "source": "/data/apps/inkling2/batch117/ink-b117tc-1.log",
+     "side": "inkling2"
+    },
+    {
+     "name": "RELF v2 and PFATTN on v16 (attention, after TC_ATTN)",
+     "set": "GOAL-GAP.json:levers[83]",
+     "state": "CLOSED 29 Nov 03:5x: RELF v1 undoes TC_ATTN (hook before the TCATTN dispatch wit",
+     "source": "/redacted/or-work/wf29-attn/.acp/answers/011.md; /redacted/or-work/wf29-read/.acp/answers/008.md; /redacted/or-work/wf29-moe/b140/tcattn-check-b140.out",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-KERN-MOE-CARD",
+   "function": "DeepSeek card MoE kernels and fusions (card28A, down early, tail fuse, XQ producer).",
+   "aliases": [
+    "card kernel fusion",
+    "card28a",
+    "ds4_attn_graph",
+    "ds4_card28a",
+    "ds4_iq_persist",
+    "ds4_mlp",
+    "ds4_mv2_auto",
+    "kernel fusion",
+    "moe down",
+    "tail fuse",
+    "xq prod"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card",
+   "operation": "compute",
+   "switches": [
+    "DS4_CARD28A",
+    "DS4_DOWN_EARLY",
+    "DS4_TAIL_FUSE",
+    "DS4_XQ_PROD"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_kernels.cu:2624",
+     "switch": "DS4_CARD28A DS4_DOWN_EARLY DS4_TAIL_FUSE DS4_XQ_PROD",
+     "state": "candidate",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "M1 + M2 step +5.03 %",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:244 (PR:27)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "MoE shape"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:244 (R20)",
+   "records": [
+    {
+     "name": "DS4_MLP",
+     "set": "x4/levers.json:row 11",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:231-232, 321",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_IQ_PERSIST",
+     "set": "x4/levers.json:row 12",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:234-235",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_MV2_AUTO",
+     "set": "x4/levers.json:row 13",
+     "state": "rejected",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:237-238",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_CARD28A",
+     "set": "x4/levers.json:row 30",
+     "state": "not-adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:423-432",
+     "side": "dsv41"
+    },
+    {
+     "name": "DS4_ATTN_GRAPH",
+     "set": "x4/levers.json:row 40",
+     "state": "rejected",
+     "source": "build-work/LEVER-2A-ATTN-GRAPH.md; docs/knowledge/deepseek-speed-2026-11-20.md (04:00-04:35 entry); bench-cpulane/kt_attn.py",
+     "side": "dsv41"
+    },
+    {
+     "name": "step overheads: one CUDA graph, pinned pool",
+     "set": "x4/levers.json:row 49",
+     "state": "deferred",
+     "source": "PILOT-PLAN.md v2 section 6; recomputed on the anchor by /data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "early down: the card experts' down step before the lane wait (DS4_DOWN_EARLY=1)",
+     "set": "x4/levers.json:row 75",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "lane-v28 part A: hc mix + split beside the pre-norm, router gemv + routing + publish, one launch each (DS4_CARD28A=1)",
+     "set": "x4/levers.json:row 76",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "FFN tail kernel: sum + FFN hc_post + the 32-byte copy in one kernel (DS4_TAIL_FUSE=1)",
+     "set": "x4/levers.json:row 77",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "q8 quantize in the producer: the attention's x, qr, o quantized by the kernel that makes them (DS4_XQ_PROD=1)",
+     "set": "x4/levers.json:row 78",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "stack candidate: FFN tail",
+     "set": "x4/levers.json:row 80",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "stack candidate: x producer",
+     "set": "x4/levers.json:row 81",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    },
+    {
+     "name": "5.75 us idle after each layer's FFN-tail 32-byte copy on lanev49 (0.75 us on lanev26)",
+     "set": "x4/levers.json:row 83",
+     "state": "candidate",
+     "source": "/data/apps/build-dsv41/build-work/batch1/d4-card-kernel-fusion-DESIGN.md (v2, sha16 d99449897c090d75); review d4-card-kernel-fusion-REVIEW.md (60b4709d7a917ab2); predictions D4-CARD-KERNEL-PREDICTION.json (v2, ba04121bfa5d788d); REDACTED 14:5x",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-KV-FORMAT",
+   "function": "A smaller KV format (K8V8 core global KV above 16K real context).",
+   "aliases": [
+    "k8v8",
+    "kv format",
+    "kvc1"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card VRAM",
+   "operation": "place",
+   "switches": [
+    "INK_KVC1"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "ink_e2.h:26-28,63-64",
+     "switch": "INK_KVC1",
+     "state": "adopted set v16",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "KVC1 v3 64K task -4.33 %",
+     "job": "ink-b108kvc1-1",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "inkling2",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A4"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "kv dtype",
+    "head dim"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A4",
+   "records": [
+    {
+     "name": "KVC1 (INK_KVC1=1, ink-b108kvc1-1)",
+     "set": "GOAL-GAP.json:levers[67]",
+     "state": "FIX (rule 18): it ran at 8K under --max-context 32768 ([ink-kvc1] RUN max_ctx 32",
+     "source": "box batch108/ink-b108kvc1-1.log",
+     "side": "inkling2"
+    },
+    {
+     "name": "KVC1 v3 (INK_KVC1=1 mode 1, K8V8 core global KV above 16K real context; wf29-kvexp, batch108)",
+     "set": "GOAL-GAP.json:levers[79]",
+     "state": "ADOPTED in set v16 (29 Nov 01:51:56; gate ink-adopt-set16-1 CHECK set16 PASS 5 /",
+     "source": "/data/apps/inkling2/batch108/ink-b108kvc1-3.log",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-DRAFT-DF2",
+   "function": "Drafter network with a tree verify and its drafter file.",
+   "aliases": [
+    "async",
+    "df2",
+    "df2bftc",
+    "df2cal",
+    "df2gr",
+    "df2gv",
+    "df2ms",
+    "df2r4",
+    "df2tc",
+    "dflash2",
+    "drafter file",
+    "drafter network",
+    "drafter-path",
+    "dspark",
+    "dtr-0",
+    "dtr-2",
+    "flat",
+    "gguf",
+    "lkpf",
+    "newbase",
+    "tree verify"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card",
+   "operation": "draft",
+   "switches": [
+    "INK_DF2",
+    "INK_DF2BFTC",
+    "INK_DF2GV",
+    "INK_DF2TC",
+    "INK_DF2_FILE",
+    "INK_DF2_NO_DSPARK"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "ink_df2",
+     "switch": "INK_DF2 INK_DF2_FILE INK_DF2_NO_DSPARK INK_DF2GV INK_DF2TC INK_DF2BFTC",
+     "state": "adopted set v10-v14",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [
+    {
+     "text": "DSpark on the card engine -17.6 %",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:D-A12"
+    }
+   ],
+   "manifest_keys": [
+    "drafter file",
+    "tap layers"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A.4",
+   "records": [
+    {
+     "name": "dspark",
+     "set": "x4/levers.json:row 17",
+     "state": "not-adopted",
+     "source": "docs/knowledge/deepseek-speed-2026-11-20.md:388-399, 435-436, 440",
+     "side": "dsv41"
+    },
+    {
+     "name": "draft tuning knobs",
+     "set": "x4/levers.json:row 52",
+     "state": "candidate",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    },
+    {
+     "name": "PLN with T13",
+     "set": "GOAL-GAP.json:levers[7]",
+     "state": "FIX / CLOSED (rule 18, superseded by DFlash2 in v10): PLN alone measured slower ",
+     "source": "PATH-150.md:113",
+     "side": "inkling2"
+    },
+    {
+     "name": "DTR",
+     "set": "GOAL-GAP.json:levers[8]",
+     "state": "waits for Mo: the compute decision",
+     "source": "PATH-150.md:84,142",
+     "side": "inkling2"
+    },
+    {
+     "name": "DTR-0 (trained Markov head, chain objective)",
+     "set": "GOAL-GAP.json:levers[12]",
+     "state": "measured loss; not adopted; next form: --obj tree (lane DTR, 27 Nov 05:5x)",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "DTR-2 (drafter backbone + head trained on agent-form text)",
+     "set": "GOAL-GAP.json:levers[13]",
+     "state": "sized by the bound table (ink-b32bounds-1): perfect head 158.8 tok/s, cover 1.0 ",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "Exact top-512 candidates (drafter stage 1 keeps more a group)",
+     "set": "GOAL-GAP.json:levers[22]",
+     "state": "the engine form TOPK (batch38, INK_TOPK) was measured: class C, held; DSpark-onl",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "NEWBASE (upstream Strata v0.2.22 or newer + the DFlash2 drafter, pack SQ-15)",
+     "set": "GOAL-GAP.json:levers[26]",
+     "state": "Mo 27 Nov ~09:52 \"Rebase to the new engine and download the files\"; ~10:00 \"Ok s",
+     "source": "huggingface.co/incoai/Inkling-2-Mini-DFlash2; huggingface.co/strata-engine/Inkling-2-Mini-DFlash2 (read 27 Nov)",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2R4 + DF2R4B (DFlash2 fast ingest + no DSpark on the card; the cut fix)",
+     "set": "GOAL-GAP.json:levers[29]",
+     "state": "IN SET since v10 (adopted 27 Nov 23:39:28, PKG ink-b80stk-v1; key adopted.previo",
+     "source": "batch55/ink-b55df2r4-1.log; NIGHT-LOG-27NOV.md 18:05",
+     "side": "inkling2"
+    },
+    {
+     "name": "SEL (DFlash2 selector re-train)",
+     "set": "GOAL-GAP.json:levers[31]",
+     "state": "CLOSED: merged into DRAFTER-PATH (TRACKER G2 / G3) (E7 rank, desk/inkling2/E7-FI",
+     "source": "batch59; TREE-LIT.md rank 1",
+     "side": "inkling2"
+    },
+    {
+     "name": "GGUF drafter (IQ3_S path)",
+     "set": "GOAL-GAP.json:levers[37]",
+     "state": "ON HOLD (Mo 27 Nov ~21:17: \"Ok put it on hold for now\"); queue lines #HOLD-GGUF ",
+     "source": "results/ink-b58lbxtc-1 T1 err",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2MS (INK_DF2MS=1: one DFlash2 ring checkpoint a session at each DPS-SER switch)",
+     "set": "GOAL-GAP.json:levers[47]",
+     "state": "adopted v12 (06:15:21)",
+     "source": "RAW60:109105 (b85df2ms-1 rows), :109273 (DF2 RUN records), :110029 (b86df2ms-1 rows), :110042 (ck_miss 24), :110253 (b86df2ms-2 rows and records), :110145, :110293",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2CAL (INK_DF2_TEMP=1000: a fixed DFlash2 tree temperature)",
+     "set": "GOAL-GAP.json:levers[50]",
+     "state": "CLOSED by its own desk fit gate: it ran at the neutral temperature (5.125 tokens",
+     "source": "RAW60:110207 (w28dtr2-1.levers row: class B), :110259, :110395, :110528",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2GV (INK_DF2GV=1: drafter GEMVs with no shared-memory bank conflict)",
+     "set": "GOAL-GAP.json:levers[53]",
+     "state": "adopted v13 (07:04:51)",
+     "source": "adopt35/ink-adopt-set13-1.log",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2GR (INK_DF2GR=1)",
+     "set": "GOAL-GAP.json:levers[56]",
+     "state": "NOT ADOPTED (no gain): with NORMQ8 in a4-nq8gr, see NORMQ8; the FP16 ring part n",
+     "source": "batch94",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2TC (INK_DF2TC=1: DFlash2 drafter matrices on tensor cores)",
+     "set": "GOAL-GAP.json:levers[61]",
+     "state": "ADOPTED in set v14 (28 Nov 15:51:53, gate ink-adopt-set14-3, PKG ink-b105stk-v1;",
+     "source": "box batch103/ink-b103g8k-1.log (ended 13:34:56 exit 0); score28 vs B103-EMU-PREDICTION.jsonl (made 13:26:53)",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2BFTC (INK_DF2BFTC=1: BF16 drafter matrices on tensor cores)",
+     "set": "GOAL-GAP.json:levers[62]",
+     "state": "ADOPTED in set v14 (28 Nov 15:51:53, gate ink-adopt-set14-3, PKG ink-b105stk-v1;",
+     "source": "box batch103/ink-b103g8k-1.log (ended 13:34:56 exit 0); score28 vs B103-EMU-PREDICTION.jsonl (made 13:26:53)",
+     "side": "inkling2"
+    },
+    {
+     "name": "DF2TC + DF2BFTC together",
+     "set": "GOAL-GAP.json:levers[63]",
+     "state": "ADOPTED in set v14 (28 Nov 15:51:53, gate ink-adopt-set14-3, PKG ink-b105stk-v1;",
+     "source": "box batch103/ink-b103g8k-1.log (ended 13:34:56 exit 0); score28 vs B103-EMU-PREDICTION.jsonl (made 13:26:53)",
+     "side": "inkling2"
+    },
+    {
+     "name": "DRAFTER-PATH (engine-tap DFlash2 drafter training; Fable path, DRAFTER-PATH.md)",
+     "set": "GOAL-GAP.json:levers[73]",
+     "state": "M1 RUN 2 ENDED 07:11:15 UTC, no arm passes the gate; pod stopped (EXITED read-ba",
+     "source": "desk/inkling2/train-df2/review-fable/FABLE-REVIEW.md; ~/or-work/wf29-train/DRAFTER-PATH.md; ~/or-work/wf29-podcap/PODCAP.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "LKPF (b130, wf29-draftx)",
+     "set": "GOAL-GAP.json:levers[84]",
+     "state": "FIX: ink-b130lkpf-1 ended 29 Nov 12:59:30 NO VERDICT exit 5 (a leg failed: c64-l",
+     "source": "TRACKER D6",
+     "side": "inkling2"
+    },
+    {
+     "name": "ASYNC DRAFT (D3D: draft the next block on a 2nd stream during the verify)",
+     "set": "GOAL-GAP.json:levers[91]",
+     "state": "OPEN, NEVER STARTED: Mo 27 Nov ~17:06 \"Ok let's pursue these ideas\"; first step ",
+     "source": "memory paradigm-ideas-27nov; desk/inkling2/batch57/PARADIGM.md:14,22",
+     "side": "inkling2"
+    },
+    {
+     "name": "FLAT VERIFY (one weight read for all tree rows up to the tile)",
+     "set": "GOAL-GAP.json:levers[92]",
+     "state": "OPEN: only R1V (ink-b57r1v-1) ran; the flat-verify form itself was never built",
+     "source": "batch57/PARADIGM.md:38-50",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-LOOP-COUNT",
+   "function": "Loop count of a looped model and adaptive loop control.",
+   "aliases": [
+    "adaptive loop",
+    "adl2",
+    "adl3",
+    "adllf",
+    "loop count",
+    "loops=2"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card",
+   "operation": "schedule",
+   "switches": [
+    "INK_ADL3",
+    "INK_DRAFT_LOOPS",
+    "INK_LOOPS"
+   ],
+   "impl": [
+    {
+     "side": "inkling2",
+     "file": "ink_loops",
+     "switch": "INK_LOOPS INK_DRAFT_LOOPS INK_ADL3",
+     "state": "removed in v5; FIX (ADL3)",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "loop count"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/U4-TRANSFER-RECORD.md:A6,A7",
+   "records": [
+    {
+     "name": "ADL2 (adaptive loop, cap 3)",
+     "set": "GOAL-GAP.json:levers[14]",
+     "state": "measured gain, one round, adapter-invalid; rerun ink-b37adl-2 queued; not adopte",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "ADL3 (adaptive loop v3, modes hf / lf; ink-b124adl-1)",
+     "set": "GOAL-GAP.json:levers[15]",
+     "state": "FIX, not LOST (rule 18): job FAIL exit 1 at 06:29:51, but every pair fails the b",
+     "source": "box /data/apps/inkling2/batch124/ink-b124adl-1.log:56-79; result dir env.gpu busy rows (util >= 50 %), read 06:34:58",
+     "side": "inkling2"
+    },
+    {
+     "name": "KV between loop passes (A1 exact at L<3; C1 smaller format; C2 one store)",
+     "set": "GOAL-GAP.json:levers[21]",
+     "state": "probe done (ink-b36kvsim-1, 27 Nov 09:38): C2 and C3 (one store for 2 or 3 passe",
+     "source": "NIGHT-LOG-27NOV.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "ADLLF (b152, wf29-ms)",
+     "set": "GOAL-GAP.json:levers[85]",
+     "state": "staged 29 Nov 09:4x: ink-build-b152stk-1 + ink-b152adllf-1; next after ink-b149c",
+     "source": "TRACKER I2",
+     "side": "inkling2"
+    },
+    {
+     "name": "LOOP WAVEFRONT (MixerLoop: sessions at different passes share one weight read)",
+     "set": "GOAL-GAP.json:levers[93]",
+     "state": "OPEN, NEVER STARTED",
+     "source": "desk/inkling2/batch57/PARADIGM.md:54",
+     "side": "inkling2"
+    }
+   ]
+  },
+  {
+   "id": "F-MODEL-ENGRAM",
+   "function": "Engram layer reads (a DeepSeek module).",
+   "aliases": [
+    "ds4_eg_layer",
+    "engram"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "SSD, scheduling",
+   "operation": "place",
+   "switches": [
+    "DS4_EG_LAYER"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_model.cu:13904",
+     "switch": "DS4_EG_LAYER",
+     "state": "adopted-unchecked",
+     "note": ""
+    }
+   ],
+   "effect": [
+    {
+     "text": "Engram wait 1,968 -> 796 ms at a 6K read",
+     "job": "",
+     "pc_key": "Micro-Star International Co., Ltd./Stealth 16 AI Studio A1VIG/RAM 61 GiB/NVIDIA GeForce RTX 4090 Laptop GPU 16376 MiB",
+     "model": "deepseek",
+     "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:243 (LV 44)"
+    }
+   ],
+   "negative": [],
+   "manifest_keys": [
+    "modules has engram"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:243 (R19)",
+   "records": [
+    {
+     "name": "DS4_EG_LAYER",
+     "set": "x4/levers.json:row 44",
+     "state": "adopted-unchecked",
+     "source": "build-work/LEVER-5-READ-FIX.md, LEVER-5-READ-FIX-SPEED-PREDICTION.json; docs/knowledge/deepseek-speed-2026-11-20.md (07:26-07:55 entries)",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-TOPK",
+   "function": "Experts per word (pick count) and expert deferral.",
+   "aliases": [
+    "expert deferral",
+    "experts per word",
+    "pick count",
+    "topk"
+   ],
+   "family_aliases": [],
+   "axis_class": 2,
+   "resource": "card, CPU",
+   "operation": "schedule",
+   "switches": [
+    "--experts",
+    "DS4_TOPK"
+   ],
+   "impl": [
+    {
+     "side": "dsv41",
+     "file": "ds4_experts_rule.hpp:43-50,174-180",
+     "switch": "--experts DS4_TOPK",
+     "state": "Mo's set value",
+     "note": ""
+    }
+   ],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [
+    "top-k"
+   ],
+   "base": [],
+   "source": "desk/inkling2/EXIT/cpulane/REUSE-MAP.md:245 (R21)",
+   "records": [
+    {
+     "name": "Expert Deferral",
+     "set": "x4/levers.json:row 51",
+     "state": "proposed",
+     "source": "PILOT-PLAN.md v2 section 6",
+     "side": "dsv41"
+    }
+   ]
+  },
+  {
+   "id": "F-READ-SCHEDULE",
+   "function": "Schedule the read (prefill) path: chunk wavefront, layer sweep, macro kernels.",
+   "aliases": [
+    "chunk wavefront",
+    "d2pf",
+    "layer sweep",
+    "layered prefill",
+    "long-read",
+    "pf macro",
+    "pfdet",
+    "prefill macro",
+    "radix",
+    "read write overlap"
+   ],
+   "family_aliases": [],
+   "axis_class": 1,
+   "resource": "card, PCIe",
+   "operation": "schedule",
+   "switches": [],
+   "impl": [],
+   "effect": [],
+   "negative": [],
+   "manifest_keys": [],
+   "base": [],
+   "source": "GOAL-GAP rows 94-97 (open)",
+   "records": [
+    {
+     "name": "LONG-READ / demote probe of set v16 (ink-b129lr-1, no lever)",
+     "set": "GOAL-GAP.json:levers[16]",
+     "state": "PROBE DATA (job exit 1 = its own clock rule refused the ms-a-GB fit; under VALID",
+     "source": "box /data/apps/inkling2/batch129/ink-b129lr-1.log (LEG / PLACE / IDENTITY lines), read 07:0x",
+     "side": "inkling2"
+    },
+    {
+     "name": "MACRO (INK_PF_MACRO, Neon rank 3 read)",
+     "set": "GOAL-GAP.json:levers[33]",
+     "state": "REBUILD on v16 = b144 (rank 1): it never ran at its target: SKIP why 3 = no room",
+     "source": "results/ink-b63pfm-1/ink-b63pfm-1-20261127-200212/checks.txt",
+     "side": "inkling2"
+    },
+    {
+     "name": "PFDET (prefill path held at tc under low free memory; ink-b112pfdet-2)",
+     "set": "GOAL-GAP.json:levers[74]",
+     "state": "FIX (rule 18): ink-b112pfdet-2 ended 21:06:09 exit 1. CAUSE FOUND (Claude agent ",
+     "source": "raw/desk/inkling2/batch112/box/ink-b112pfdet-2.log; ~/or-work/wf29-attn/PFDET.md",
+     "side": "inkling2"
+    },
+    {
+     "name": "D2PF v2 (b125, wf29-pf)",
+     "set": "GOAL-GAP.json:levers[86]",
+     "state": "staged 29 Nov 09:53:03: ink-build-b125stk-1 + ink-b125d2pf-1; not run",
+     "source": "TRACKER D4",
+     "side": "inkling2"
+    },
+    {
+     "name": "RADIX PREFIX CACHE (R1, KV prefix tree on top of PFX)",
+     "set": "GOAL-GAP.json:levers[94]",
+     "state": "OPEN, NEVER STARTED",
+     "source": "desk/inkling2/batch57/PARADIGM.md:69",
+     "side": "inkling2"
+    },
+    {
+     "name": "LAYER SWEEP PREFILL (R2, layered prefill)",
+     "set": "GOAL-GAP.json:levers[95]",
+     "state": "OPEN, NEVER STARTED",
+     "source": "desk/inkling2/batch57/PARADIGM.md:62",
+     "side": "inkling2"
+    },
+    {
+     "name": "CHUNK WAVEFRONT (R3) + READ/WRITE OVERLAP (R4)",
+     "set": "GOAL-GAP.json:levers[96]",
+     "state": "OPEN, NEVER STARTED",
+     "source": "desk/inkling2/batch57/PARADIGM.md:75-79",
+     "side": "inkling2"
+    }
+   ]
+  }
+ ],
+ "non_function_records": [
+  {
+   "name": "final sweep base (sweep side)",
+   "why": "set, gate or probe: not a function",
+   "source": "x4/levers.json:row 35"
+  },
+  {
+   "name": "v14 set (CTRL16 + VSPLIT + DF2TC + DF2BFTC on ink-b105stk-v1), gate ink-adopt-set14-2",
+   "why": "set, gate or probe: not a function",
+   "source": "GOAL-GAP.json:levers[66]"
+  },
+  {
+   "name": "v14 set gate rerun ink-adopt-set14-3",
+   "why": "set, gate or probe: not a function",
+   "source": "GOAL-GAP.json:levers[68]"
+  },
+  {
+   "name": "N2 of set v14 vs v13 (ink-b114n2-1, ABBA)",
+   "why": "set, gate or probe: not a function",
+   "source": "GOAL-GAP.json:levers[70]"
+  },
+  {
+   "name": "v15 SET (v14 + INK_MSF=1 + INK_MSFE2=1 + INK_MSF2=1 on ink-b115stk-v1; multisession)",
+   "why": "set, gate or probe: not a function",
+   "source": "GOAL-GAP.json:levers[77]"
+  },
+  {
+   "name": "v16 SET (v15 + INK_TCATTN=1 + INK_KVC1=1 + CKEXIT on ink-b121stk-v1)",
+   "why": "set, gate or probe: not a function",
+   "source": "GOAL-GAP.json:levers[81]"
+  },
+  {
+   "name": "CLASS B QUALITY of v16 (ink-classb-qual-1, desk scoring of its run-1 top-32 logit dumps)",
+   "why": "set, gate or probe: not a function",
+   "source": "GOAL-GAP.json:levers[82]"
+  }
+ ]
+}

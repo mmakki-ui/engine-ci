@@ -1,0 +1,3366 @@
+{
+  "sha": "f1ef0b2b5732e46bfa09f26cc74671b425343188",
+  "flags": "-std=c++17 -Wall -Wextra -Werror -pthread",
+  "groups": {
+    "winjob": [
+      "test_winjob",
+      "test_winjob_early_child"
+    ],
+    "build-ink": [
+      "link-ink"
+    ],
+    "build-ds": [
+      "link-ds"
+    ],
+    "build-q4": [
+      "link-q4"
+    ],
+    "cuda01": [
+      "e5/MV-TRACE",
+      "e3/DSPARK-GRAPH",
+      "nvcc-ink"
+    ],
+    "cuda02": [
+      "e4/DS-FAULT",
+      "e5/ONE-MODES",
+      "nvcc-q4",
+      "nvcc-ds"
+    ],
+    "pyserve1": [
+      "test_abort_sync",
+      "test_anthropic_tool_results",
+      "test_cache_drop",
+      "test_close_cutoff",
+      "test_context_overflow",
+      "test_detok-portable",
+      "test_engine_arch_note",
+      "test_expert_heat",
+      "test_faulthandler",
+      "test_history_tools",
+      "test_images",
+      "test_inkling_model_routing",
+      "test_lastrun",
+      "test_load_answers",
+      "test_mcp",
+      "test_monitor",
+      "test_parallel",
+      "test_parser_call_scan",
+      "test_parser_hold",
+      "test_parser_named_param",
+      "test_parser_stray_backtick_eng",
+      "test_parser_xml_elems",
+      "test_q36_config",
+      "test_reader_follows_engine",
+      "test_reasoning_tools",
+      "test_request_accounting",
+      "test_responses_agent_message",
+      "test_serve_robustness",
+      "test_slot_alloc",
+      "test_split_fallback",
+      "test_stream_errors",
+      "test_telemetry_adl-portable",
+      "test_token_limit",
+      "test_tool_call_dialect_wrappers",
+      "test_tool_corpus",
+      "test_tool_name_mcp_member",
+      "test_tool_routes",
+      "test_v1_origin",
+      "test_vision_ctx_retry",
+      "test_vision_ready_pipe",
+      "test_vision_workdir",
+      "test_web_context_parts",
+      "test_web_i18n",
+      "test_web_monitor_notes",
+      "test_web_preview",
+      "test_web_tokens_plural"
+    ],
+    "pyserve2": [
+      "test_admit_order",
+      "test_appendlog",
+      "test_cache_log_clear",
+      "test_commit_hint",
+      "test_control_cancel",
+      "test_draft_layer",
+      "test_engine_error_log",
+      "test_family_name",
+      "test_first_chunk",
+      "test_hotswap",
+      "test_inkling_dialect",
+      "test_inkling_serve_e2e",
+      "test_leftover_engines",
+      "test_logit_bias",
+      "test_mcp_image_default",
+      "test_monitor_helper_gpus",
+      "test_parallel_yield",
+      "test_parser_compaction",
+      "test_parser_json_args",
+      "test_parser_param_openers",
+      "test_parser_stub",
+      "test_pool_cores",
+      "test_queue_keepalive",
+      "test_ready_timeout",
+      "test_refused_history_call",
+      "test_request_hardening",
+      "test_restart_waiters",
+      "test_server",
+      "test_slots",
+      "test_stop_closed_pipe",
+      "test_stream_ownership",
+      "test_telemetry_intel",
+      "test_tool_addition",
+      "test_tool_call_envelope",
+      "test_tool_format",
+      "test_tool_name_prefix",
+      "test_tool_search",
+      "test_value_closer_pair",
+      "test_vision_elastic",
+      "test_vision_start_error",
+      "test_vram",
+      "test_web_follow",
+      "test_web_ime",
+      "test_web_monitor_windows",
+      "test_web_sampling"
+    ],
+    "pyserve3": [
+      "test_answer_speed",
+      "test_apple_sensors",
+      "test_chat_tool_results",
+      "test_commit_limit",
+      "test_control_notify",
+      "test_drafting_retry",
+      "test_env_to_user",
+      "test_fatal_gpu_restart",
+      "test_frontend",
+      "test_hy4_dialect",
+      "test_inkling_e2e-portable",
+      "test_internal_error_500",
+      "test_lifecycle",
+      "test_logprobs",
+      "test_mcp_media",
+      "test_monitored_gpu",
+      "test_param_end_options",
+      "test_parser_followers",
+      "test_parser_long_values",
+      "test_parser_skipped_closer",
+      "test_parser_think_end_quotes",
+      "test_prometheus",
+      "test_quiet_cancel",
+      "test_reasoning_loop_recovery",
+      "test_replicas",
+      "test_resource_warnings",
+      "test_runconfig",
+      "test_server_script_mode",
+      "test_speed_average",
+      "test_stop_holdback",
+      "test_stream_terminal",
+      "test_thinking_hold",
+      "test_tool_argument_types",
+      "test_tool_call_invoke",
+      "test_tool_markup_retry",
+      "test_tool_name_space",
+      "test_totals",
+      "test_vision_busy",
+      "test_vision_elastic_http",
+      "test_vision_token_limit",
+      "test_web_api_key",
+      "test_web_header_brand",
+      "test_web_load_unload",
+      "test_web_pcie_link",
+      "test_web_speculation"
+    ],
+    "pyserve4": [
+      "test_anthropic_base_url",
+      "test_bool_args",
+      "test_chunked_body",
+      "test_connection_deadline",
+      "test_cut_arguments",
+      "test_effort_paths",
+      "test_exif_orientation",
+      "test_fatal_recovery",
+      "test_gpu_roles_server",
+      "test_hy4_serve_e2e",
+      "test_inkling_formats",
+      "test_keepawake",
+      "test_lifeline",
+      "test_logprobs_parallel",
+      "test_model_card_sampling",
+      "test_native_tool_parser",
+      "test_parser_bare_reasoning_call",
+      "test_parser_function_names",
+      "test_parser_markdown_code",
+      "test_parser_stray_backtick",
+      "test_parser_track",
+      "test_prompt_encoder",
+      "test_quoted_call_values",
+      "test_reasoning_rescue",
+      "test_reported_shapes_0217",
+      "test_responses",
+      "test_security",
+      "test_session_save_retry",
+      "test_split",
+      "test_stop_open_string",
+      "test_structured",
+      "test_thinking_hold_batch",
+      "test_tool_call_cutoff",
+      "test_tool_call_unclosed",
+      "test_tool_name_alias",
+      "test_tool_opener_misspelt",
+      "test_track5a_serve_fixes",
+      "test_vision_cpu_fallback",
+      "test_vision_no_room",
+      "test_vision_tool_image",
+      "test_web_badges",
+      "test_web_history",
+      "test_web_math",
+      "test_web_pictures_off",
+      "test_web_start_question",
+      "test_yield_accounting"
+    ],
+    "pytools": [
+      "clean_one_impl_test",
+      "alias_host_test",
+      "lane_rb_selftest",
+      "selftest26",
+      "test_b10",
+      "test_launcher_dsp",
+      "test_g16r_summary",
+      "test_rescore",
+      "test_k16_keys",
+      "test_dspark",
+      "test_lv1_summary",
+      "test_sbb3_summary",
+      "test_sbb3y_summary",
+      "test_hs_sup_offline",
+      "test_g16p_summary",
+      "test_k16q3_summary",
+      "test_onboard_auto",
+      "test_qwen4_kt_split",
+      "test_s1_qwen4"
+    ],
+    "integrity": [
+      "rowguard_test",
+      "engine/data/one/DATA.SHA256",
+      "tools/one/gates/DSN/kit/KIT.sha256",
+      "tools/one/gates/G17P/kit/KIT.sha256",
+      "tools/one/gates/G17P/kit2/KIT.sha256",
+      "tools/one/gates/W11/ds-smoke-g2/KIT.sha256",
+      "tools/one/gates/W11/ds-smoke-r1f/KIT.sha256",
+      "tools/one/joblib/sup/KIT.sha256"
+    ],
+    "host01": [
+      "params-syntax",
+      "swap_pin_unset_time_test",
+      "reserve_fall_order_test",
+      "h7_drafter_record_test",
+      "qwen4_trunk_hooks_test",
+      "e2/S2",
+      "e2/SWAP-INK",
+      "e4/TRACE-Q4",
+      "e4/Q-NCOLS",
+      "e4/Q-STORE",
+      "e5/INK-POOL17",
+      "e5/FAULT-CORE",
+      "e2/I-07-PARK",
+      "e4/Q4-YARN",
+      "e2/HSINKFACT",
+      "extra/table",
+      "huge_reason_test"
+    ],
+    "host02": [
+      "one_graph_host_test",
+      "read_split_via_test",
+      "snap_two_tu_test",
+      "h7_reserve_test",
+      "qwen4_mtp_drafter_test",
+      "e2/MAIN",
+      "ds4_pc_floor",
+      "e4/stepgraph",
+      "e4/LANE-ROWS",
+      "e4/SLOTS",
+      "e5/INK-FIX",
+      "e5/GGUF-TYPES",
+      "e2/KEEP-REVIEW",
+      "e5/DS-ZC-WORD",
+      "e5/Q4STRICT-AOT",
+      "e4/Q-DRAFT-ROWS",
+      "ink_main_pool_test",
+      "e4/Q4HOT",
+      "l1_fixes_tb",
+      "h7_ds_noaot_test",
+      "e5/INK-RES-MEMO"
+    ],
+    "host03": [
+      "env_only_test",
+      "state_groups_e4_test",
+      "request_end_state_test",
+      "h7_pk1_test",
+      "qwen4_batch_ops_test",
+      "e2/TQ-HOLD",
+      "dsp_pair_env",
+      "e4/Q-STEP",
+      "e2/NVCC-NAMED",
+      "e4/INK-REPEAT",
+      "e5/DEL-STREAM",
+      "e5/CORE-HOOKS",
+      "kitab/DS-PARK",
+      "e5/DSPARK-KIND-FACTS",
+      "e4/Q-EXP",
+      "e2/ADMIT-PAGED"
+    ],
+    "host04": [
+      "wave_test",
+      "dyn_reserve_test",
+      "r1f_readers_test",
+      "h7_skva_test",
+      "qwen4_picks_test",
+      "e2/SWAP-CORE",
+      "lint_rules",
+      "e4/Q4-SAVE",
+      "e4/FLOW-LIFT",
+      "e4/RATE",
+      "e5/LANE-STREAM",
+      "e5/SWAPMOD-INIT",
+      "e2/DRAFT",
+      "e5/G2-HOOKS-FIX",
+      "extra/loader",
+      "host_alloc_test"
+    ],
+    "host05": [
+      "params_sw_test",
+      "e2_work_test",
+      "r1f_ds4_hub_test",
+      "h7_ds_sizes_test",
+      "e2/PORT",
+      "e2/SWAP-MAIN",
+      "lint-one",
+      "e5/KEEP-END-SKIP",
+      "e4/INK-FLOW",
+      "e5/D-FAM",
+      "e4/Q-REMOVE",
+      "e5/RESUME-ADOPT",
+      "e2/HSINK-FIX",
+      "e5/G4A-E1E2",
+      "extra/dq",
+      "e2/Q4CHAIN",
+      "e5/FIX-DSINK",
+      "e4/Q-POS",
+      "h7_alias_names_test",
+      "e5/ONE-IMPL-R2"
+    ],
+    "host06": [
+      "l1_fixes_prod",
+      "ink_mover_port_test",
+      "al2_alias_test",
+      "h7_ds_aot_test",
+      "e2/CHAIN",
+      "e2/SETTLE",
+      "e3/I-WRAP",
+      "e5/KEEP-IMAGE-USED",
+      "e4/Q4-FLOW",
+      "e5/INK-RES-ORDER",
+      "e4/Q-GEOM",
+      "e2/REUSE-PARITY",
+      "e2/HSQ4-FIX",
+      "e5/KEEP-MARKS-E2"
+    ],
+    "host07": [
+      "e3/I-SEAM"
+    ],
+    "host08": [
+      "u8d2_family_test",
+      "ink_kv_ops_test",
+      "dsp_lane_data_test",
+      "qwen4_indexer_hc_test",
+      "e2/S1",
+      "e2/ADAPT-2X2",
+      "e3/I-LOOP",
+      "e4/Q-LANE-LOUD",
+      "e4/PARKCOPY",
+      "e5/INK-IDLE-KEEP",
+      "e4/Q-GATE",
+      "e4/Q-PREFILL",
+      "e4/Q4-HYGIENE",
+      "e5/STORE-TRACE"
+    ]
+  },
+  "units": {
+    "link-ink": {
+      "cmd": "bash ci/family.sh ink",
+      "line": ""
+    },
+    "link-ds": {
+      "cmd": "bash ci/family.sh ds",
+      "line": ""
+    },
+    "link-q4": {
+      "cmd": "bash ci/family.sh q4",
+      "line": ""
+    },
+    "params-syntax": {
+      "cmd": "gcc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -Wc++-compat -fsyntax-only -I \"$C\" -x c \"$S/engine/src/one/core/one_params.hpp\"",
+      "line": "55"
+    },
+    "one_graph_host_test": {
+      "cmd": "g++ $F -I \"$D/stub\" -I \"$C\" -I \"$P\" \"$D/one_graph_host_test.cpp\" -o \"$O/one_graph_host_test\"\n\"$O/one_graph_host_test\"",
+      "line": "56,108"
+    },
+    "env_only_test": {
+      "cmd": "g++ $F -I \"$C\" \"$D/env_only_test.cpp\" -o \"$O/env_only_test\"\n\"$O/env_only_test\"",
+      "line": "57,109"
+    },
+    "wave_test": {
+      "cmd": "g++ $F -I \"$D/../../src\" \"$D/wave_test.cpp\" -o \"$O/wave_test\"\n\"$O/wave_test\"",
+      "line": "58,114"
+    },
+    "params_sw_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" \"$D/params_sw_test.cpp\" -o \"$O/params_sw_test\"\n\"$O/params_sw_test\" \"$O/psw\"",
+      "line": "59,115"
+    },
+    "l1_fixes_prod": {
+      "cmd": "sed -n '/^bool one_token_self_commit()/,/^}/p' \"$S/engine/src/core/verify.cpp\" > \"$O/verify_tok_body.inc\"\ng++ $F -I \"$O\" -I \"$S/engine/src\" -I \"$C\" -I \"$S/engine/include\" \"$D/l1_fixes_test.cpp\" -o \"$O/l1_fixes_prod\"\n\"$O/l1_fixes_prod\" \"$O/l1p\"",
+      "line": "60,116"
+    },
+    "l1_fixes_tb": {
+      "cmd": "sed -n '/^bool one_token_self_commit()/,/^}/p' \"$S/engine/src/core/verify.cpp\" > \"$O/verify_tok_body.inc\"\ng++ $F -DSTRATA_USE_HIP -DINK_TEST_BUILD -I \"$O\" -I \"$S/engine/src\" -I \"$C\" -I \"$S/engine/include\" \"$D/l1_fixes_test.cpp\" -o \"$O/l1_fixes_tb\"\n\"$O/l1_fixes_tb\" \"$O/l1tb\"",
+      "line": "61,117"
+    },
+    "u8d2_family_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" \"$D/u8d2_family_test.cpp\" -o \"$O/u8d2_family_test\"\n\"$O/u8d2_family_test\" \"$S/engine/data/one/one-profile.txt\" \"$O/u8d2\"",
+      "line": "62,118"
+    },
+    "swap_pin_unset_time_test": {
+      "cmd": "g++ -O2 $F -I \"$D/swapstub\" -I \"$S/engine/src\" -I \"$C\" -I \"$P\" \"$D/swap_pin_unset_time_test.cpp\" -o \"$O/swap_pin_unset_time_test\"   # U-B3a-5: B0-28 the unset switch costs the parent wall time (64 MB; needs -O2)\n\"$O/swap_pin_unset_time_test\"",
+      "line": "63,119"
+    },
+    "read_split_via_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" -I \"$P\" \"$D/read_split_via_test.cpp\" -o \"$O/read_split_via_test\"   # U-B3a-5: E4 pair_lane STATE has via=one\nmkdir -p \"$O/rsv\"; \"$O/read_split_via_test\" \"$O/rsv\"",
+      "line": "64,120"
+    },
+    "state_groups_e4_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" \"$D/state_groups_e4_test.cpp\" -o \"$O/state_groups_e4_test\"   # U-B3a-2: the STATE groups (via=one); the tree argument is \"\" here, CTest runs retire and dup\nmkdir -p \"$O/e4tmp\"; \"$O/state_groups_e4_test\" \"\" \"$O/e4tmp\"",
+      "line": "65,121"
+    },
+    "dyn_reserve_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/dyn_reserve_test.cpp\" -o \"$O/dyn_reserve_test\"   # U-B3a-4: B0-59 dynamic card reserve + live re-plan\nmkdir -p \"$O/b3a4tmp\"; \"$O/dyn_reserve_test\" \"$O/b3a4tmp\" \"$S\" \"$D/b3a3aot/qwen4.model-facts.txt\"",
+      "line": "68,125"
+    },
+    "e2_work_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" \"$D/e2_work_test.cpp\" -o \"$O/e2_work_test\"   # U-B3a-4e: N of the live reserve rule = the sessions in work (host tracker + hook call list)\n\"$O/e2_work_test\"",
+      "line": "69,126"
+    },
+    "ink_mover_port_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/ink_mover_port_test.cpp\" -o \"$O/ink_mover_port_test\"   # INK-MOVER-CORE gap 2: Inkling2 experts port + promote_to_budget\n\"$O/ink_mover_port_test\"",
+      "line": "70,127"
+    },
+    "ink_main_pool_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" -I \"$S/engine/include\" \"$D/ink_main_pool_test.cpp\" -o \"$O/ink_main_pool_test\"   # INK-MOVER-CORE gap 4: core WorkTracker, pair.pool.slots_max, one_main pool ownership\n\"$O/ink_main_pool_test\" \"$S/engine/data/one/pair-msi-stealth16-a1vig-ink.txt\" \"$S/engine/src/one/one_main.cpp\"",
+      "line": "71,128"
+    },
+    "ink_kv_ops_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/ink_kv_ops_test.cpp\" -o \"$O/ink_kv_ops_test\"   # INK-MOVER-CORE gap 5: core kv_ops hook, one_kv.hpp boundary plan, E5-R3-INK-029 retire\n\"$O/ink_kv_ops_test\" \"$S\"",
+      "line": "72,129"
+    },
+    "reserve_fall_order_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/include\" -I \"$C\" \"$D/reserve_fall_order_test.cpp\" -o \"$O/reserve_fall_order_test\"   # U-B3a-4h changes 1 to 4: behavior + source order of the fall path in core/one_mover.hpp\n\"$O/reserve_fall_order_test\" \"$C/one_mover.hpp\"",
+      "line": "73,131"
+    },
+    "snap_two_tu_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" \"$D/snap_two_tu_test.cpp\" \"$D/snap_two_tu_unit2.cpp\" -o \"$O/snap_two_tu_test\"   # U-B3a-4c: TWO translation units, the real data files, STRICT=1 LANE=auto (gate run 3 fault)\nmkdir -p \"$O/snaptu\"; \"$O/snap_two_tu_test\" \"$S/engine/data/one/one-profile.txt\" \"$S/engine/data/one/gen/ink.model-facts.txt\" \"$S/engine/data/one/pair-msi-stealth16-a1vig-ink.txt\" \"$O/snaptu\"",
+      "line": "74,132"
+    },
+    "request_end_state_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" \"$D/request_end_state_test.cpp\" -o \"$O/request_end_state_test\"   # U-B3a-2c: the STATE line again at each request end (place and stage)\nmkdir -p \"$O/reend\"; \"$O/request_end_state_test\" \"$O/reend\" \"$S/engine/src/dsv41/ds4_one_seam.hpp\"",
+      "line": "75,133"
+    },
+    "r1f_readers_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" -I \"$P\" \"$D/r1f_readers_test.cpp\" -o \"$O/r1f_readers_test\"\n\"$O/r1f_readers_test\"",
+      "line": "76,110"
+    },
+    "r1f_ds4_hub_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/dsv41\" -I \"$S/engine/include\" \"$D/r1f_ds4_hub_test.cpp\" -o \"$O/r1f_ds4_hub_test\"\n\"$O/r1f_ds4_hub_test\"",
+      "line": "77,111"
+    },
+    "al2_alias_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" \"$D/al2_alias_test.cpp\" -o \"$O/al2_alias_test\"\n\"$O/al2_alias_test\" \"$S/engine/data/one/one-alias.txt\" \"$O/al2\"",
+      "line": "78,112"
+    },
+    "h7_alias_names_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/h7_alias_names_test.cpp\" -o \"$O/h7_alias_names_test\"\n\"$O/h7_alias_names_test\" \"$S/engine/data/one/one-alias.txt\"",
+      "line": "79,113"
+    },
+    "dsp_lane_data_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" \"$D/dsp_lane_data_test.cpp\" -o \"$O/dsp_lane_data_test\"\n\"$O/dsp_lane_data_test\" \"$S/engine/data/one/one-profile.txt\" \"$S/engine/data/one/gen/ds.model-facts.txt\" \"$S/engine/data/one/pair-msi-stealth16-a1vig-ds.txt\" \"$S/engine/data/one/gen/ink.model-facts.txt\" \"$S/engine/data/one/pair-msi-stealth16-a1vig-ink.txt\" \"$O\"",
+      "line": "80,134"
+    },
+    "rowguard_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$C\" -I \"$S/engine/include\" \"$D/rowguard_test.cpp\" -o \"$O/rowguard_test\"   # ROWGUARD (ranks 16, 22, 25, 28, 39): a missing row is a loud line\n\"$O/rowguard_test\" \"$S/engine/data/one\" \"$S/engine/src\"   # ROWGUARD",
+      "line": "81,136"
+    },
+    "h7_drafter_record_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/h7_drafter_record_test.cpp\" -o \"$O/h7_drafter_record_test\"\nmkdir -p \"$O/h7dr\"; \"$O/h7_drafter_record_test\" \"$O/h7dr\"",
+      "line": "82,137"
+    },
+    "h7_reserve_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/h7_reserve_test.cpp\" -o \"$O/h7_reserve_test\"\n\"$O/h7_reserve_test\" \"$O/h7res\"",
+      "line": "83,138"
+    },
+    "h7_pk1_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/h7_pk1_test.cpp\" -o \"$O/h7_pk1_test\"\nmkdir -p \"$O/h7pk\"; \"$O/h7_pk1_test\" \"$O/h7pk\"",
+      "line": "84,139"
+    },
+    "h7_skva_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/src/inkling2\" -I \"$C\" -I \"$S/engine/include\" -I \"$D/stub\" \"$D/h7_skva_test.cpp\" -o \"$O/h7_skva_test\"\nmkdir -p \"$O/h7sk\"; \"$O/h7_skva_test\" \"$S/engine/src/inkling2\" \"$S/engine/data/one/one-alias.txt\" \"$O/h7sk\"",
+      "line": "85,140"
+    },
+    "h7_ds_sizes_test": {
+      "cmd": "mkdir -p \"$O/h7s\"\npython3 -I -B \"$S/tools/one/one_gen.py\" sizes --layout \"$S/engine/data/one/gen/ds.layout.json\" --model-facts \"$S/engine/data/one/gen/ds.model-facts.txt\" --out \"$O/h7s/ds4_sizes.gen.h\" > /dev/null\ng++ $F -I \"$O/h7s\" -I \"$S/engine/src\" -I \"$C\" \"$D/h7_ds_sizes_test.cpp\" -o \"$O/h7_ds_sizes_test\"\n\"$O/h7_ds_sizes_test\"",
+      "line": "88,141"
+    },
+    "h7_ds_aot_test": {
+      "cmd": "g++ $F -Wl,--unresolved-symbols=ignore-all -DSTRATA_ONE_AOT=1 -I \"$D/h7aot\" -I \"$S/engine/src\" -I \"$S/engine/src/dsv41\" -I \"$S/engine/include\" \"$D/h7_ds_aot_publish_test.cpp\" -o \"$O/h7_ds_aot_test\"\n\"$O/h7_ds_aot_test\" \"$S/engine/data/one/one-profile.txt\" \"$S/engine/data/one/pair-msi-stealth16-a1vig-ds.txt\"",
+      "line": "89,142"
+    },
+    "h7_ds_noaot_test": {
+      "cmd": "g++ $F -Wl,--unresolved-symbols=ignore-all -I \"$S/engine/src\" -I \"$S/engine/src/dsv41\" -I \"$S/engine/include\" \"$D/h7_ds_aot_publish_test.cpp\" -o \"$O/h7_ds_noaot_test\"\n\"$O/h7_ds_noaot_test\" \"$S/engine/data/one/one-profile.txt\" \"$S/engine/data/one/pair-msi-stealth16-a1vig-ds.txt\"",
+      "line": "90,143"
+    },
+    "qwen4_indexer_hc_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/include\" -I \"$C\" -I \"$D/b3b4cuda\" \"$D/qwen4_indexer_hc_test.cpp\" -o \"$O/qwen4_indexer_hc_test\"   # U-B3b-4\nmkdir -p \"$O/b3b4tmp\"; \"$O/qwen4_indexer_hc_test\" \"$O/b3b4tmp\"   # U-B3b-4",
+      "line": "91,144"
+    },
+    "qwen4_trunk_hooks_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/include\" \"$D/qwen4_trunk_hooks_test.cpp\" -o \"$O/qwen4_trunk_hooks_test\"   # U-B3b-4 fix turn 1\nmkdir -p \"$O/b3b4htmp\"; \"$O/qwen4_trunk_hooks_test\" \"$O/b3b4htmp\"   # U-B3b-4 fix turn 1",
+      "line": "92,145"
+    },
+    "qwen4_mtp_drafter_test": {
+      "cmd": "g++ $F -I \"$S/engine/src\" -I \"$S/engine/include\" \"$D/qwen4_mtp_drafter_test.cpp\" -o \"$O/qwen4_mtp_drafter_test\"   # U-B3b-5: the live depth, the MTP block, the KV format table\nmkdir -p \"$O/b3b5tmp\"; \"$O/qwen4_mtp_drafter_test\" \"$O/b3b5tmp\" \"$S/engine/data/one/one-alias.txt\" \"$S/engine/data/one/one-profile.txt\"   # U-B3b-5",
+      "line": "93,146"
+    },
+    "qwen4_batch_ops_test": {
+      "cmd": "g++ -O1 $F -I \"$S/engine/src\" -I \"$S/engine/include\" \"$D/qwen4_batch_ops_test.cpp\" -o \"$O/qwen4_batch_ops_test\"   # U-B3b-6 (Q-REMOVE): the rows of one trunk pass\n\"$O/qwen4_batch_ops_test\"   # U-B3b-6 (Q-REMOVE)",
+      "line": "94,147"
+    },
+    "qwen4_picks_test": {
+      "cmd": "g++ -O1 $F -I \"$S/engine/src\" -I \"$S/engine/include\" \"$D/qwen4_picks_test.cpp\" -o \"$O/qwen4_picks_test\"   # U-B3c-1 (Q-REMOVE): the pick recorder\nmkdir -p \"$O/b3c1tmp\"; \"$O/qwen4_picks_test\" \"$S\" \"$O/b3c1tmp\"   # U-B3c-1 (Q-REMOVE; the test prints its own lines: run it by hand to read them)",
+      "line": "95,148"
+    },
+    "e2/PORT": {
+      "cmd": "bash \"$D/e2/PORT.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS PORT$\"",
+      "line": "103"
+    },
+    "e2/CHAIN": {
+      "cmd": "bash \"$D/e2/CHAIN.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS CHAIN$\"",
+      "line": "103"
+    },
+    "e2/ADMIT-PAGED": {
+      "cmd": "bash \"$D/e2/ADMIT-PAGED.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS ADMIT-PAGED$\"",
+      "line": "103"
+    },
+    "e2/S1": {
+      "cmd": "bash \"$D/e2/S1.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS S1$\"",
+      "line": "103"
+    },
+    "e2/S2": {
+      "cmd": "bash \"$D/e2/S2.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS S2$\"",
+      "line": "103"
+    },
+    "e2/MAIN": {
+      "cmd": "bash \"$D/e2/MAIN.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS MAIN$\"",
+      "line": "103"
+    },
+    "e2/TQ-HOLD": {
+      "cmd": "bash \"$D/e2/TQ-HOLD.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS TQ-HOLD$\"",
+      "line": "103"
+    },
+    "e2/SWAP-CORE": {
+      "cmd": "bash \"$D/e2/SWAP-CORE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS SWAP-CORE$\"",
+      "line": "103"
+    },
+    "e2/SWAP-MAIN": {
+      "cmd": "bash \"$D/e2/SWAP-MAIN.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS SWAP-MAIN$\"",
+      "line": "103"
+    },
+    "e2/SETTLE": {
+      "cmd": "bash \"$D/e2/SETTLE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS SETTLE$\"",
+      "line": "103"
+    },
+    "e2/Q4CHAIN": {
+      "cmd": "bash \"$D/e2/Q4CHAIN.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q4CHAIN$\"",
+      "line": "103"
+    },
+    "e2/ADAPT-2X2": {
+      "cmd": "bash \"$D/e2/ADAPT-2X2.sh\" --strict > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS ADAPT-2X2$\"",
+      "line": "104"
+    },
+    "e2/SWAP-INK": {
+      "cmd": "bash \"$D/e2/SWAP-INK.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS SWAP-INK$\"",
+      "line": "105"
+    },
+    "ds4_pc_floor": {
+      "cmd": "bash \"$D/ds4_pc_floor.sh\" \"$O/ds4floor\"   # DS-SMOKE-DIAG: the PC data of record gives the owner floor",
+      "line": "130"
+    },
+    "dsp_pair_env": {
+      "cmd": "bash \"$D/dsp_pair_env_test.sh\" \"$O/dsp_pair_env\"",
+      "line": "135"
+    },
+    "lint_rules": {
+      "cmd": "bash \"$D/lint_rules_test.sh\"",
+      "line": "149"
+    },
+    "lint-one": {
+      "cmd": "python3 -I -B \"$S/tools/one/clean_check.py\" lint-one --root \"$S/engine/src/one\"   # E2: the lint of the core, opt and one_main.cpp (exit 0); U-ADAPT-LINT: the root was one/core, the policy rules need opt and one_main.cpp too",
+      "line": "150"
+    },
+    "e3/I-WRAP": {
+      "cmd": "bash \"$D/e3/I-WRAP.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS I-WRAP$\"",
+      "line": "151"
+    },
+    "e3/I-SEAM": {
+      "cmd": "bash \"$D/e3/I-SEAM.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS I-SEAM$\"",
+      "line": "153"
+    },
+    "e3/I-LOOP": {
+      "cmd": "bash \"$D/e3/I-LOOP.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS I-LOOP$\"",
+      "line": "154"
+    },
+    "e4/TRACE-Q4": {
+      "cmd": "bash \"$D/e4/TRACE-Q4.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS TRACE-Q4$\"",
+      "line": "157"
+    },
+    "e4/stepgraph": {
+      "cmd": "bash \"$D/e4/stepgraph.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS stepgraph$\"",
+      "line": "158"
+    },
+    "e4/Q-STEP": {
+      "cmd": "bash \"$D/e4/Q-STEP.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-STEP\"",
+      "line": "160"
+    },
+    "e4/Q4-SAVE": {
+      "cmd": "bash \"$D/e4/Q4-SAVE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q4-SAVE$\"",
+      "line": "161"
+    },
+    "e5/KEEP-END-SKIP": {
+      "cmd": "bash \"$D/e5/KEEP-END-SKIP.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS KEEP-END-SKIP$\"",
+      "line": "162"
+    },
+    "e5/KEEP-IMAGE-USED": {
+      "cmd": "bash \"$D/e5/KEEP-IMAGE-USED.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS KEEP-IMAGE-USED$\"",
+      "line": "163"
+    },
+    "e4/Q-EXP": {
+      "cmd": "bash \"$D/e4/Q-EXP.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-EXP\"",
+      "line": "165"
+    },
+    "e4/Q-LANE-LOUD": {
+      "cmd": "bash \"$D/e4/Q-LANE-LOUD.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-LANE-LOUD$\"",
+      "line": "166"
+    },
+    "e4/Q-NCOLS": {
+      "cmd": "bash \"$D/e4/Q-NCOLS.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-NCOLS$\"",
+      "line": "167"
+    },
+    "e4/LANE-ROWS": {
+      "cmd": "bash \"$D/e4/LANE-ROWS.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS LANE-ROWS$\"",
+      "line": "168"
+    },
+    "e2/NVCC-NAMED": {
+      "cmd": "bash \"$D/e2/NVCC-NAMED.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS NVCC-NAMED$\"",
+      "line": "169"
+    },
+    "e4/DS-FAULT": {
+      "cmd": "bash \"$D/e4/DS-FAULT.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS DS-FAULT$\"",
+      "line": "173"
+    },
+    "e4/FLOW-LIFT": {
+      "cmd": "bash \"$D/e4/FLOW-LIFT.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS FLOW-LIFT$\"",
+      "line": "174"
+    },
+    "e4/INK-FLOW": {
+      "cmd": "bash \"$D/e4/INK-FLOW.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS INK-FLOW$\"",
+      "line": "175"
+    },
+    "e4/Q4-FLOW": {
+      "cmd": "bash \"$D/e4/Q4-FLOW.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q4-FLOW$\"",
+      "line": "176"
+    },
+    "e4/Q4HOT": {
+      "cmd": "bash \"$D/e4/Q4HOT.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q4HOT$\"",
+      "line": "177"
+    },
+    "e4/PARKCOPY": {
+      "cmd": "bash \"$D/e4/PARKCOPY.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS PARKCOPY$\"",
+      "line": "178"
+    },
+    "e4/Q-STORE": {
+      "cmd": "bash \"$D/e4/Q-STORE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-STORE$\"",
+      "line": "180"
+    },
+    "e4/SLOTS": {
+      "cmd": "bash \"$D/e4/SLOTS.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS SLOTS$\"",
+      "line": "181"
+    },
+    "e4/INK-REPEAT": {
+      "cmd": "bash \"$D/e4/INK-REPEAT.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS INK-REPEAT$\"",
+      "line": "182"
+    },
+    "e4/RATE": {
+      "cmd": "bash \"$D/e4/RATE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS RATE$\"",
+      "line": "184"
+    },
+    "e5/D-FAM": {
+      "cmd": "bash \"$D/e5/D-FAM.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS D-FAM$\"",
+      "line": "185"
+    },
+    "e5/INK-RES-ORDER": {
+      "cmd": "bash \"$D/e5/INK-RES-ORDER.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS INK-RES-ORDER$\"",
+      "line": "188"
+    },
+    "e5/INK-RES-MEMO": {
+      "cmd": "bash \"$D/e5/INK-RES-MEMO.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS INK-RES-MEMO$\"",
+      "line": "189"
+    },
+    "e5/INK-IDLE-KEEP": {
+      "cmd": "bash \"$D/e5/INK-IDLE-KEEP.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS INK-IDLE-KEEP$\"",
+      "line": "190"
+    },
+    "e5/INK-POOL17": {
+      "cmd": "bash \"$D/e5/INK-POOL17.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS INK-POOL17$\"",
+      "line": "191"
+    },
+    "e5/INK-FIX": {
+      "cmd": "bash \"$D/e5/INK-FIX.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS INK-FIX$\"",
+      "line": "192"
+    },
+    "e5/MV-TRACE": {
+      "cmd": "bash \"$D/e5/MV-TRACE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS MV-TRACE$\"",
+      "line": "194"
+    },
+    "e5/DEL-STREAM": {
+      "cmd": "bash \"$D/e5/DEL-STREAM.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS DEL-STREAM$\"",
+      "line": "200"
+    },
+    "e5/LANE-STREAM": {
+      "cmd": "bash \"$D/e5/LANE-STREAM.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS LANE-STREAM$\"",
+      "line": "201"
+    },
+    "e4/Q-REMOVE": {
+      "cmd": "bash \"$D/e4/Q-REMOVE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-REMOVE$\"",
+      "line": "202"
+    },
+    "e4/Q-GEOM": {
+      "cmd": "bash \"$D/e4/Q-GEOM.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-GEOM$\"",
+      "line": "203"
+    },
+    "e4/Q-POS": {
+      "cmd": "bash \"$D/e4/Q-POS.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-POS$\"",
+      "line": "204"
+    },
+    "e4/Q-GATE": {
+      "cmd": "bash \"$D/e4/Q-GATE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-GATE$\"",
+      "line": "205"
+    },
+    "e5/FAULT-CORE": {
+      "cmd": "bash \"$D/e5/FAULT-CORE.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS FAULT-CORE$\"",
+      "line": "211"
+    },
+    "e5/GGUF-TYPES": {
+      "cmd": "bash \"$D/e5/GGUF-TYPES.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS GGUF-TYPES$\"",
+      "line": "216"
+    },
+    "e5/CORE-HOOKS": {
+      "cmd": "bash \"$D/e5/CORE-HOOKS.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS CORE-HOOKS$\"",
+      "line": "218"
+    },
+    "e5/SWAPMOD-INIT": {
+      "cmd": "bash \"$D/e5/SWAPMOD-INIT.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS SWAPMOD-INIT$\"",
+      "line": "222"
+    },
+    "e5/ONE-MODES": {
+      "cmd": "bash \"$D/e5/ONE-MODES.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS ONE-MODES$\"",
+      "line": "223"
+    },
+    "e5/RESUME-ADOPT": {
+      "cmd": "bash \"$D/e5/RESUME-ADOPT.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS RESUME-ADOPT$\"",
+      "line": "224"
+    },
+    "e2/REUSE-PARITY": {
+      "cmd": "bash \"$D/e2/REUSE-PARITY.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS REUSE-PARITY$\"",
+      "line": "225"
+    },
+    "e5/FIX-DSINK": {
+      "cmd": "bash \"$D/e5/FIX-DSINK.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS FIX-DSINK$\"",
+      "line": "226"
+    },
+    "e4/Q-PREFILL": {
+      "cmd": "bash \"$D/e4/Q-PREFILL.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS Q-PREFILL$\"",
+      "line": "227"
+    },
+    "e2/I-07-PARK": {
+      "cmd": "bash \"$D/e2/I-07-PARK.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS I-07-PARK$\"",
+      "line": "228"
+    },
+    "e2/KEEP-REVIEW": {
+      "cmd": "bash \"$D/e2/KEEP-REVIEW.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS KEEP-REVIEW$\"",
+      "line": "229"
+    },
+    "kitab/DS-PARK": {
+      "cmd": "bash \"$S/tools/one/gates/KITAB/DS-PARK.sh\" > \"$O/result\" 2>&1 || { tail -30 \"$O/result\"; exit 1; }\ntail -1 \"$O/result\" | grep -q \"^PASS DS-PARK$\"",
+      "line": "231"
+    },
+    "e2/DRAFT": {
+      "cmd": "bash engine/tests/one/e2/DRAFT.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS DRAFT\"",
+      "line": "engine/tests/one/e2/DRAFT.sh"
+    },
+    "e2/HSINK-FIX": {
+      "cmd": "bash engine/tests/one/e2/HSINK-FIX.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS HSINK-FIX\"",
+      "line": "engine/tests/one/e2/HSINK-FIX.sh"
+    },
+    "e2/HSQ4-FIX": {
+      "cmd": "bash engine/tests/one/e2/HSQ4-FIX.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS HSQ4-FIX (4 cases)\"",
+      "line": "engine/tests/one/e2/HSQ4-FIX.sh"
+    },
+    "e3/DSPARK-GRAPH": {
+      "cmd": "bash engine/tests/one/e3/DSPARK-GRAPH.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS DSPARK-GRAPH\"",
+      "line": "engine/tests/one/e3/DSPARK-GRAPH.sh"
+    },
+    "e4/Q-DRAFT-ROWS": {
+      "cmd": "bash engine/tests/one/e4/Q-DRAFT-ROWS.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS Q-DRAFT-ROWS\"",
+      "line": "engine/tests/one/e4/Q-DRAFT-ROWS.sh"
+    },
+    "e4/Q4-HYGIENE": {
+      "cmd": "bash engine/tests/one/e4/Q4-HYGIENE.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS Q4-HYGIENE\"",
+      "line": "engine/tests/one/e4/Q4-HYGIENE.sh"
+    },
+    "e4/Q4-YARN": {
+      "cmd": "bash engine/tests/one/e4/Q4-YARN.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS Q4-YARN\"",
+      "line": "engine/tests/one/e4/Q4-YARN.sh"
+    },
+    "e5/DS-ZC-WORD": {
+      "cmd": "bash engine/tests/one/e5/DS-ZC-WORD.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS DS-ZC-WORD\"",
+      "line": "engine/tests/one/e5/DS-ZC-WORD.sh"
+    },
+    "e5/DSPARK-KIND-FACTS": {
+      "cmd": "bash engine/tests/one/e5/DSPARK-KIND-FACTS.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS DSPARK-KIND-FACTS\"",
+      "line": "engine/tests/one/e5/DSPARK-KIND-FACTS.sh"
+    },
+    "e5/G2-HOOKS-FIX": {
+      "cmd": "bash engine/tests/one/e5/G2-HOOKS-FIX.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS G2-HOOKS-FIX\"",
+      "line": "engine/tests/one/e5/G2-HOOKS-FIX.sh"
+    },
+    "e5/G4A-E1E2": {
+      "cmd": "bash engine/tests/one/e5/G4A-E1E2.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS G4A-E1E2\"",
+      "line": "engine/tests/one/e5/G4A-E1E2.sh"
+    },
+    "e5/KEEP-MARKS-E2": {
+      "cmd": "bash engine/tests/one/e5/KEEP-MARKS-E2.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS KEEP-MARKS-E2\"",
+      "line": "engine/tests/one/e5/KEEP-MARKS-E2.sh"
+    },
+    "e5/ONE-IMPL-R2": {
+      "cmd": "bash engine/tests/one/e5/ONE-IMPL-R2.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS ONE-IMPL-R2\"",
+      "line": "engine/tests/one/e5/ONE-IMPL-R2.sh"
+    },
+    "e5/STORE-TRACE": {
+      "cmd": "bash engine/tests/one/e5/STORE-TRACE.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS STORE-TRACE\"",
+      "line": "engine/tests/one/e5/STORE-TRACE.sh"
+    },
+    "e2/HSINKFACT": {
+      "cmd": "bash engine/tests/one/e2/HSINKFACT.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS HSINKFACT\"",
+      "line": "engine/tests/one/e2/HSINKFACT.sh"
+    },
+    "e5/Q4STRICT-AOT": {
+      "cmd": "bash engine/tests/one/e5/Q4STRICT-AOT.sh | tee \"$O/result\"\ntail -1 \"$O/result\" | grep -Fx \"PASS Q4STRICT-AOT\"",
+      "line": "engine/tests/one/e5/Q4STRICT-AOT.sh"
+    },
+    "extra/loader": {
+      "cmd": "E=\"$S/engine\"\ncommon=(-std=c++17 -O1 -Wall -Wextra -Werror -pthread -I \"$E/src\" -I \"$E/include\")\nunset QWEN4_DQ_PAIR_LIST STRATA_ONE_PLE_IO STRATA_ONE_PLE_WARM STRATA_ONE_UQK STRATA_ONE_LANE_THREADS\ng++ \"${common[@]}\" \"$D/qwen4_loader_guard_test.cpp\" -o \"$O/reg_loader\"\n\"$O/reg_loader\" \"$E/src\" \"$O/reg_loader_files\" >\"$O/result\" 2>&1\npython3 -IB - \"$O/result\" <<'CHECK'\nimport re,sys\nfrom pathlib import Path\ntext=Path(sys.argv[1]).read_text()\nlines=text.splitlines()\ndef require(ok):\n    if not ok:raise ValueError('incomplete single-unit evidence')\nrequire(lines and lines[-1]=='ALL PASS' and lines.count('ALL PASS')==1)\nrequire(not re.search(r'(?m)^\\s*(FAIL|SKIP|INCOMPLETE|PARTIAL|OWED)\\b',text))\nrows=[s for s in lines if s.startswith(\"ok \")]\nrequire(len(rows)==len(set(rows))==41)\nCHECK\n",
+      "line": "audit/extra:17"
+    },
+    "extra/table": {
+      "cmd": "E=\"$S/engine\"\ncommon=(-std=c++17 -O1 -Wall -Wextra -Werror -pthread -I \"$E/src\" -I \"$E/include\")\nunset QWEN4_DQ_PAIR_LIST STRATA_ONE_PLE_IO STRATA_ONE_PLE_WARM STRATA_ONE_UQK STRATA_ONE_LANE_THREADS\ng++ \"${common[@]}\" \"$D/qwen4_ple_table_test.cpp\" \"$E/src/kernels/ngram.cpp\" \"$E/src/ngram/ple_reader.cpp\" \"$E/src/platform/direct_file.cpp\" \"$E/src/platform/memory.cpp\" -o \"$O/reg_table\"\n\"$O/reg_table\" \"$E/src\" \"$O/reg_table_files\" >\"$O/result\" 2>&1\npython3 -IB - \"$O/result\" <<'CHECK'\nimport re,sys\nfrom pathlib import Path\ntext=Path(sys.argv[1]).read_text()\nlines=text.splitlines()\ndef require(ok):\n    if not ok:raise ValueError('incomplete single-unit evidence')\nrequire(lines and lines[-1]=='ALL PASS' and lines.count('ALL PASS')==1)\nrequire(not re.search(r'(?m)^\\s*(FAIL|SKIP|INCOMPLETE|PARTIAL|OWED)\\b',text))\nfor geom in 'AB':\n    for arm in ('mmap','mmap+warm','direct','direct (big cache)'):\n        if (geom,arm)!=('B','mmap+warm'):\n            require(sum(s.startswith(f'ok   {geom} {arm}: PleTable::open') for s in lines)==1)\n    require(sum(s.startswith(f'ok   {geom}: Mmap, Mmap warm and Direct') for s in lines)==1)\nCHECK\n",
+      "line": "audit/extra:19"
+    },
+    "extra/dq": {
+      "cmd": "E=\"$S/engine\"\ncommon=(-std=c++17 -O1 -Wall -Wextra -Werror -pthread -I \"$E/src\" -I \"$E/include\")\nunset QWEN4_DQ_PAIR_LIST STRATA_ONE_PLE_IO STRATA_ONE_PLE_WARM STRATA_ONE_UQK STRATA_ONE_LANE_THREADS\nfor flag in avx2 fma f16c; do grep -qw \"$flag\" /proc/cpuinfo; done\ng++ -std=c++17 -O2 -mavx2 -mfma -mf16c -I \"$E/include\" -I \"$E/src\" -I \"$E/third_party/ggml\" -c \"$E/src/kernels/cpu/iq_avx2.cpp\" -o \"$O/reg_iq_avx2.o\"\ng++ \"${common[@]}\" -DQWEN4_DQ_STANDALONE \"$D/qwen4_dual_quant_parity_test.cpp\" \"$O/reg_iq_avx2.o\" -o \"$O/reg_dq\"\n\"$O/reg_dq\" \"$E/src\" \"$O/reg_dq_files\" >\"$O/result\" 2>&1\npython3 -IB - \"$O/result\" <<'CHECK'\nimport re,sys\nfrom pathlib import Path\ntext=Path(sys.argv[1]).read_text()\nlines=text.splitlines()\ndef require(ok):\n    if not ok:raise ValueError('incomplete single-unit evidence')\nrequire(lines and lines[-1]=='ALL PASS' and lines.count('ALL PASS')==1)\nrequire(not re.search(r'(?m)^\\s*(FAIL|SKIP|INCOMPLETE|PARTIAL|OWED)\\b',text))\nrows=re.findall(r\"(?m)^ok   (.+ \\[\\d+ x \\d+\\]): the bits equal at 1, 4, 6 and 12 threads\",text)\nrequire(len(rows)==len(set(rows))==36)\nfor marker in ('pilot pair list ', 'mutation: a row function', 'IQ3_XXS rows:'):\n    require(sum(s.startswith('ok   '+marker) for s in lines)==1)\nCHECK\n",
+      "line": "audit/extra:21"
+    },
+    "huge_reason_test": {
+      "cmd": "cd engine\ng++ -std=c++17 -O1 -Wall -Wextra -Werror -pthread -I src/one/core -I src -I include tests/one/huge_reason_test.cpp -Wl,--wrap=mmap -o \"$O/reason\"\n\"$O/reason\" \"$O\" > \"$O/result\" 2>&1\ntest \"$(grep -c \"^max fields: \" \"$O/result\")\" = 2\ntest \"$(grep -Fc \"[one-huge] STATE huge{owner=reason,\" \"$O/result\")\" = 7\ntest \"$(tail -n 1 \"$O/result\")\" = \"PASS huge_reason_test\"",
+      "line": "engine/tests/one/huge_reason_test.cpp:1-2"
+    },
+    "host_alloc_test": {
+      "cmd": "g++ -std=c++17 -O1 -Wall -Wextra -Werror \"$D/b3b4cuda/host_alloc_test.cpp\" -o \"$O/host_alloc_test\"\n\"$O/host_alloc_test\" > \"$O/result\" 2>&1\ntest \"$(tail -n 1 \"$O/result\")\" = \"PASS cudaHostAlloc stub\"",
+      "line": "engine/tests/one/b3b4cuda/host_alloc_test.cpp"
+    },
+    "clean_one_impl_test": {
+      "cmd": "python3 -IB \"$D/clean_one_impl_test.py\" \"$S\" > \"$O/result\" 2>&1\ntest \"$(tail -n 1 \"$O/result\")\" = 'PASS clean_one_impl_test: 0 fault(s)'",
+      "line": "battery/register.sh:100"
+    },
+    "nvcc-q4": {
+      "cmd": "bash ci/frontend.sh q4",
+      "line": ""
+    },
+    "nvcc-ink": {
+      "cmd": "bash ci/frontend.sh ink",
+      "line": ""
+    },
+    "nvcc-ds": {
+      "cmd": "bash ci/frontend.sh ds",
+      "line": ""
+    },
+    "engine/data/one/DATA.SHA256": {
+      "cmd": "cd engine/data/one && sha256sum --strict -c DATA.SHA256",
+      "line": ""
+    },
+    "tools/one/gates/DSN/kit/KIT.sha256": {
+      "cmd": "cd tools/one/gates/DSN/kit && sha256sum --strict -c KIT.sha256",
+      "line": ""
+    },
+    "tools/one/gates/G17P/kit/KIT.sha256": {
+      "cmd": "cd tools/one/gates/G17P/kit && sha256sum --strict -c KIT.sha256",
+      "line": ""
+    },
+    "tools/one/gates/G17P/kit2/KIT.sha256": {
+      "cmd": "cd tools/one/gates/G17P/kit2 && sha256sum --strict -c KIT.sha256",
+      "line": ""
+    },
+    "tools/one/gates/W11/ds-smoke-g2/KIT.sha256": {
+      "cmd": "cd tools/one/gates/W11/ds-smoke-g2 && sha256sum --strict -c KIT.sha256",
+      "line": ""
+    },
+    "tools/one/gates/W11/ds-smoke-r1f/KIT.sha256": {
+      "cmd": "cd tools/one/gates/W11/ds-smoke-r1f && sha256sum --strict -c KIT.sha256",
+      "line": ""
+    },
+    "tools/one/joblib/sup/KIT.sha256": {
+      "cmd": "cd tools/one/joblib/sup && sha256sum --strict -c KIT.sha256",
+      "line": ""
+    },
+    "test_abort_sync": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_abort_sync.py",
+      "line": ""
+    },
+    "test_admit_order": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_admit_order.py",
+      "line": ""
+    },
+    "test_answer_speed": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_answer_speed.py",
+      "line": ""
+    },
+    "test_anthropic_base_url": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_anthropic_base_url.py",
+      "line": ""
+    },
+    "test_anthropic_tool_results": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_anthropic_tool_results.py",
+      "line": ""
+    },
+    "test_appendlog": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_appendlog.py",
+      "line": ""
+    },
+    "test_apple_sensors": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_apple_sensors.py",
+      "line": ""
+    },
+    "test_bool_args": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_bool_args.py",
+      "line": ""
+    },
+    "test_cache_drop": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_cache_drop.py",
+      "line": ""
+    },
+    "test_cache_log_clear": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_cache_log_clear.py",
+      "line": ""
+    },
+    "test_chat_tool_results": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_chat_tool_results.py",
+      "line": ""
+    },
+    "test_chunked_body": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_chunked_body.py",
+      "line": ""
+    },
+    "test_close_cutoff": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_close_cutoff.py",
+      "line": ""
+    },
+    "test_commit_hint": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_commit_hint.py",
+      "line": ""
+    },
+    "test_commit_limit": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_commit_limit.py",
+      "line": ""
+    },
+    "test_connection_deadline": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_connection_deadline.py",
+      "line": ""
+    },
+    "test_context_overflow": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_context_overflow.py",
+      "line": ""
+    },
+    "test_control_cancel": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_control_cancel.py",
+      "line": ""
+    },
+    "test_control_notify": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_control_notify.py",
+      "line": ""
+    },
+    "test_cut_arguments": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_cut_arguments.py",
+      "line": ""
+    },
+    "test_detok-portable": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_detok.py::ThreadedEncode::test_threads_match_serial serve/test_detok.py::HeapBpe::test_words_directly serve/test_detok.py::HeapBpe::test_synthetic_vocab serve/test_detok.py::HeapBpe::test_speed_synthetic",
+      "line": ""
+    },
+    "test_draft_layer": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_draft_layer.py",
+      "line": ""
+    },
+    "test_drafting_retry": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_drafting_retry.py",
+      "line": ""
+    },
+    "test_effort_paths": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_effort_paths.py",
+      "line": ""
+    },
+    "test_engine_arch_note": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_engine_arch_note.py",
+      "line": ""
+    },
+    "test_engine_error_log": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_engine_error_log.py",
+      "line": ""
+    },
+    "test_env_to_user": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_env_to_user.py",
+      "line": ""
+    },
+    "test_exif_orientation": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_exif_orientation.py",
+      "line": ""
+    },
+    "test_expert_heat": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_expert_heat.py",
+      "line": ""
+    },
+    "test_family_name": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_family_name.py",
+      "line": ""
+    },
+    "test_fatal_gpu_restart": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_fatal_gpu_restart.py",
+      "line": ""
+    },
+    "test_fatal_recovery": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_fatal_recovery.py",
+      "line": ""
+    },
+    "test_faulthandler": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_faulthandler.py",
+      "line": ""
+    },
+    "test_first_chunk": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_first_chunk.py",
+      "line": ""
+    },
+    "test_frontend": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_frontend.py",
+      "line": ""
+    },
+    "test_gpu_roles_server": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_gpu_roles_server.py",
+      "line": ""
+    },
+    "test_history_tools": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_history_tools.py",
+      "line": ""
+    },
+    "test_hotswap": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_hotswap.py",
+      "line": ""
+    },
+    "test_hy4_dialect": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_hy4_dialect.py",
+      "line": ""
+    },
+    "test_hy4_serve_e2e": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_hy4_serve_e2e.py",
+      "line": ""
+    },
+    "test_images": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_images.py",
+      "line": ""
+    },
+    "test_inkling_dialect": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_inkling_dialect.py",
+      "line": ""
+    },
+    "test_inkling_e2e-portable": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_inkling_e2e.py::TestInklingServing::test_shape_engine_registration serve/test_inkling_e2e.py::TestInklingServing::test_o200k_tokenizer_and_ignore_merges serve/test_inkling_e2e.py::TestInklingServing::test_inkling_dialect_streaming_and_tool_recovery serve/test_inkling_e2e.py::TestInklingServing::test_reasoning_effort_and_parallel_64_args",
+      "line": ""
+    },
+    "test_inkling_formats": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_inkling_formats.py",
+      "line": ""
+    },
+    "test_inkling_model_routing": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_inkling_model_routing.py",
+      "line": ""
+    },
+    "test_inkling_serve_e2e": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_inkling_serve_e2e.py",
+      "line": ""
+    },
+    "test_internal_error_500": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_internal_error_500.py",
+      "line": ""
+    },
+    "test_keepawake": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_keepawake.py",
+      "line": ""
+    },
+    "test_lastrun": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_lastrun.py",
+      "line": ""
+    },
+    "test_leftover_engines": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_leftover_engines.py",
+      "line": ""
+    },
+    "test_lifecycle": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_lifecycle.py",
+      "line": ""
+    },
+    "test_lifeline": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_lifeline.py",
+      "line": ""
+    },
+    "test_load_answers": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_load_answers.py",
+      "line": ""
+    },
+    "test_logit_bias": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_logit_bias.py",
+      "line": ""
+    },
+    "test_logprobs": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_logprobs.py",
+      "line": ""
+    },
+    "test_logprobs_parallel": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_logprobs_parallel.py",
+      "line": ""
+    },
+    "test_mcp": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_mcp.py",
+      "line": ""
+    },
+    "test_mcp_image_default": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_mcp_image_default.py",
+      "line": ""
+    },
+    "test_mcp_media": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_mcp_media.py",
+      "line": ""
+    },
+    "test_model_card_sampling": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_model_card_sampling.py",
+      "line": ""
+    },
+    "test_monitor": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_monitor.py",
+      "line": ""
+    },
+    "test_monitor_helper_gpus": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_monitor_helper_gpus.py",
+      "line": ""
+    },
+    "test_monitored_gpu": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_monitored_gpu.py",
+      "line": ""
+    },
+    "test_native_tool_parser": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_native_tool_parser.py",
+      "line": ""
+    },
+    "test_parallel": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parallel.py",
+      "line": ""
+    },
+    "test_parallel_yield": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parallel_yield.py",
+      "line": ""
+    },
+    "test_param_end_options": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_param_end_options.py",
+      "line": ""
+    },
+    "test_parser_bare_reasoning_call": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_bare_reasoning_call.py",
+      "line": ""
+    },
+    "test_parser_call_scan": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_call_scan.py",
+      "line": ""
+    },
+    "test_parser_compaction": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_compaction.py",
+      "line": ""
+    },
+    "test_parser_followers": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_followers.py",
+      "line": ""
+    },
+    "test_parser_function_names": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_function_names.py",
+      "line": ""
+    },
+    "test_parser_hold": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_hold.py",
+      "line": ""
+    },
+    "test_parser_json_args": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_json_args.py",
+      "line": ""
+    },
+    "test_parser_long_values": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_long_values.py",
+      "line": ""
+    },
+    "test_parser_markdown_code": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_markdown_code.py",
+      "line": ""
+    },
+    "test_parser_named_param": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_named_param.py",
+      "line": ""
+    },
+    "test_parser_param_openers": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_param_openers.py",
+      "line": ""
+    },
+    "test_parser_skipped_closer": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_skipped_closer.py",
+      "line": ""
+    },
+    "test_parser_stray_backtick": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_stray_backtick.py",
+      "line": ""
+    },
+    "test_parser_stray_backtick_eng": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_stray_backtick_eng.py",
+      "line": ""
+    },
+    "test_parser_stub": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_stub.py",
+      "line": ""
+    },
+    "test_parser_think_end_quotes": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_think_end_quotes.py",
+      "line": ""
+    },
+    "test_parser_track": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_track.py",
+      "line": ""
+    },
+    "test_parser_xml_elems": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_parser_xml_elems.py",
+      "line": ""
+    },
+    "test_pool_cores": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_pool_cores.py",
+      "line": ""
+    },
+    "test_prometheus": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_prometheus.py",
+      "line": ""
+    },
+    "test_prompt_encoder": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_prompt_encoder.py",
+      "line": ""
+    },
+    "test_q36_config": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_q36_config.py",
+      "line": ""
+    },
+    "test_queue_keepalive": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_queue_keepalive.py",
+      "line": ""
+    },
+    "test_quiet_cancel": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_quiet_cancel.py",
+      "line": ""
+    },
+    "test_quoted_call_values": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_quoted_call_values.py",
+      "line": ""
+    },
+    "test_reader_follows_engine": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_reader_follows_engine.py",
+      "line": ""
+    },
+    "test_ready_timeout": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_ready_timeout.py",
+      "line": ""
+    },
+    "test_reasoning_loop_recovery": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_reasoning_loop_recovery.py",
+      "line": ""
+    },
+    "test_reasoning_rescue": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_reasoning_rescue.py",
+      "line": ""
+    },
+    "test_reasoning_tools": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_reasoning_tools.py",
+      "line": ""
+    },
+    "test_refused_history_call": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_refused_history_call.py",
+      "line": ""
+    },
+    "test_replicas": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_replicas.py",
+      "line": ""
+    },
+    "test_reported_shapes_0217": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_reported_shapes_0217.py",
+      "line": ""
+    },
+    "test_request_accounting": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_request_accounting.py",
+      "line": ""
+    },
+    "test_request_hardening": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_request_hardening.py",
+      "line": ""
+    },
+    "test_resource_warnings": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_resource_warnings.py",
+      "line": ""
+    },
+    "test_responses": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_responses.py",
+      "line": ""
+    },
+    "test_responses_agent_message": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_responses_agent_message.py",
+      "line": ""
+    },
+    "test_restart_waiters": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_restart_waiters.py",
+      "line": ""
+    },
+    "test_runconfig": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_runconfig.py",
+      "line": ""
+    },
+    "test_security": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_security.py",
+      "line": ""
+    },
+    "test_serve_robustness": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_serve_robustness.py",
+      "line": ""
+    },
+    "test_server": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_server.py",
+      "line": ""
+    },
+    "test_server_script_mode": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_server_script_mode.py",
+      "line": ""
+    },
+    "test_session_save_retry": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_session_save_retry.py",
+      "line": ""
+    },
+    "test_slot_alloc": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_slot_alloc.py",
+      "line": ""
+    },
+    "test_slots": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_slots.py",
+      "line": ""
+    },
+    "test_speed_average": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_speed_average.py",
+      "line": ""
+    },
+    "test_split": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_split.py",
+      "line": ""
+    },
+    "test_split_fallback": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_split_fallback.py",
+      "line": ""
+    },
+    "test_stop_closed_pipe": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_stop_closed_pipe.py",
+      "line": ""
+    },
+    "test_stop_holdback": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_stop_holdback.py",
+      "line": ""
+    },
+    "test_stop_open_string": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_stop_open_string.py",
+      "line": ""
+    },
+    "test_stream_errors": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_stream_errors.py",
+      "line": ""
+    },
+    "test_stream_ownership": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_stream_ownership.py",
+      "line": ""
+    },
+    "test_stream_terminal": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_stream_terminal.py",
+      "line": ""
+    },
+    "test_structured": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_structured.py",
+      "line": ""
+    },
+    "test_telemetry_adl-portable": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_telemetry_adl.py::Degrades::test_reader_never_raises serve/test_telemetry_adl.py::Degrades::test_unavailable_reader_is_off serve/test_telemetry_adl.py::OnlyTheMonitor::test_reader_choice serve/test_telemetry_adl.py::SampleRule::test_split serve/test_telemetry_adl.py::Mapping::test_pick_card_by_name_then_position serve/test_telemetry_adl.py::Mapping::test_hip_device_beyond_a_one_card_list_reads_the_only_card serve/test_telemetry_adl.py::Mapping::test_cards_skip_the_igpu_beside_a_card_and_keep_an_apu_alone serve/test_telemetry_adl.py::Mapping::test_link_fields serve/test_telemetry_adl.py::WindowsAmdCards::test_igpu_with_2_gib_and_a_stale_key_leave_the_card serve/test_telemetry_adl.py::WindowsAmdCards::test_apu_alone_and_a_name_directx_does_not_report_change_nothing serve/test_telemetry_adl.py::WindowsAmdCards::test_hip_card_0_finds_the_adl_row serve/test_telemetry_adl.py::Sensors::test_temperature_order serve/test_telemetry_adl.py::Sensors::test_power_and_link serve/test_telemetry_adl.py::Stall::test_stalled_sensors_restart_the_stream_once serve/test_telemetry_adl.py::DmLinkMap::test_query_never_shows_a_console serve/test_telemetry_adl.py::DmLinkMap::test_first_call_returns_empty_and_starts_the_query serve/test_telemetry_adl.py::DmLinkMap::test_failure_retries_after_60_s serve/test_telemetry_adl.py::DmLinkMap::test_success_caches_upper_case_codes",
+      "line": ""
+    },
+    "test_telemetry_intel": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_telemetry_intel.py",
+      "line": ""
+    },
+    "test_thinking_hold": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_thinking_hold.py",
+      "line": ""
+    },
+    "test_thinking_hold_batch": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_thinking_hold_batch.py",
+      "line": ""
+    },
+    "test_token_limit": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_token_limit.py",
+      "line": ""
+    },
+    "test_tool_addition": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_addition.py",
+      "line": ""
+    },
+    "test_tool_argument_types": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_argument_types.py",
+      "line": ""
+    },
+    "test_tool_call_cutoff": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_call_cutoff.py",
+      "line": ""
+    },
+    "test_tool_call_dialect_wrappers": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_call_dialect_wrappers.py",
+      "line": ""
+    },
+    "test_tool_call_envelope": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_call_envelope.py",
+      "line": ""
+    },
+    "test_tool_call_invoke": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_call_invoke.py",
+      "line": ""
+    },
+    "test_tool_call_unclosed": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_call_unclosed.py",
+      "line": ""
+    },
+    "test_tool_corpus": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_corpus.py",
+      "line": ""
+    },
+    "test_tool_format": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_format.py",
+      "line": ""
+    },
+    "test_tool_markup_retry": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_markup_retry.py",
+      "line": ""
+    },
+    "test_tool_name_alias": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_name_alias.py",
+      "line": ""
+    },
+    "test_tool_name_mcp_member": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_name_mcp_member.py",
+      "line": ""
+    },
+    "test_tool_name_prefix": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_name_prefix.py",
+      "line": ""
+    },
+    "test_tool_name_space": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_name_space.py",
+      "line": ""
+    },
+    "test_tool_opener_misspelt": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_opener_misspelt.py",
+      "line": ""
+    },
+    "test_tool_routes": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_routes.py",
+      "line": ""
+    },
+    "test_tool_search": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_tool_search.py",
+      "line": ""
+    },
+    "test_totals": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_totals.py",
+      "line": ""
+    },
+    "test_track5a_serve_fixes": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_track5a_serve_fixes.py",
+      "line": ""
+    },
+    "test_v1_origin": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_v1_origin.py",
+      "line": ""
+    },
+    "test_value_closer_pair": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_value_closer_pair.py",
+      "line": ""
+    },
+    "test_vision_busy": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_busy.py",
+      "line": ""
+    },
+    "test_vision_cpu_fallback": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_cpu_fallback.py",
+      "line": ""
+    },
+    "test_vision_ctx_retry": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_ctx_retry.py",
+      "line": ""
+    },
+    "test_vision_elastic": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_elastic.py",
+      "line": ""
+    },
+    "test_vision_elastic_http": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_elastic_http.py",
+      "line": ""
+    },
+    "test_vision_no_room": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_no_room.py",
+      "line": ""
+    },
+    "test_vision_ready_pipe": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_ready_pipe.py",
+      "line": ""
+    },
+    "test_vision_start_error": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_start_error.py",
+      "line": ""
+    },
+    "test_vision_token_limit": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_token_limit.py",
+      "line": ""
+    },
+    "test_vision_tool_image": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_tool_image.py",
+      "line": ""
+    },
+    "test_vision_workdir": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vision_workdir.py",
+      "line": ""
+    },
+    "test_vram": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_vram.py",
+      "line": ""
+    },
+    "test_web_api_key": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_api_key.py",
+      "line": ""
+    },
+    "test_web_badges": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_badges.py",
+      "line": ""
+    },
+    "test_web_context_parts": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_context_parts.py",
+      "line": ""
+    },
+    "test_web_follow": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_follow.py",
+      "line": ""
+    },
+    "test_web_header_brand": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_header_brand.py",
+      "line": ""
+    },
+    "test_web_history": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_history.py",
+      "line": ""
+    },
+    "test_web_i18n": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_i18n.py",
+      "line": ""
+    },
+    "test_web_ime": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_ime.py",
+      "line": ""
+    },
+    "test_web_load_unload": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_load_unload.py",
+      "line": ""
+    },
+    "test_web_math": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_math.py",
+      "line": ""
+    },
+    "test_web_monitor_notes": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_monitor_notes.py",
+      "line": ""
+    },
+    "test_web_monitor_windows": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_monitor_windows.py",
+      "line": ""
+    },
+    "test_web_pcie_link": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_pcie_link.py",
+      "line": ""
+    },
+    "test_web_pictures_off": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_pictures_off.py",
+      "line": ""
+    },
+    "test_web_preview": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_preview.py",
+      "line": ""
+    },
+    "test_web_sampling": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_sampling.py",
+      "line": ""
+    },
+    "test_web_speculation": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_speculation.py",
+      "line": ""
+    },
+    "test_web_start_question": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_start_question.py",
+      "line": ""
+    },
+    "test_web_tokens_plural": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_web_tokens_plural.py",
+      "line": ""
+    },
+    "test_winjob": {
+      "cmd": "python -B -m pytest -q -p no:cacheprovider serve/test_winjob.py",
+      "line": ""
+    },
+    "test_winjob_early_child": {
+      "cmd": "python -B -m pytest -q -p no:cacheprovider serve/test_winjob_early_child.py",
+      "line": ""
+    },
+    "test_yield_accounting": {
+      "cmd": "cd terminal && python3 -B -m pytest -q -p no:cacheprovider serve/test_yield_accounting.py",
+      "line": ""
+    },
+    "alias_host_test": {
+      "cmd": "cd tools/one && python3 -B calib/alias/alias_host_test.py \"$S/engine/data/one/one-alias.txt\" --core-src \"$S/engine/src\"",
+      "line": ""
+    },
+    "lane_rb_selftest": {
+      "cmd": "python3 -B tools/one/calib/selftest/lane_rb_selftest.py",
+      "line": ""
+    },
+    "selftest26": {
+      "cmd": "python3 -B tools/one/emu/kit/selftest26.py",
+      "line": ""
+    },
+    "test_b10": {
+      "cmd": "python3 -B tools/one/gates/B10/kit/test_b10.py",
+      "line": ""
+    },
+    "test_launcher_dsp": {
+      "cmd": "python3 -B tools/one/gates/DSP/launcher/test_launcher_dsp.py",
+      "line": ""
+    },
+    "test_g16r_summary": {
+      "cmd": "python3 -B tools/one/gates/G16R/test_g16r_summary.py",
+      "line": ""
+    },
+    "test_rescore": {
+      "cmd": "python3 -B tools/one/gates/G16R/test_rescore.py",
+      "line": ""
+    },
+    "test_k16_keys": {
+      "cmd": "python3 -B tools/one/gates/K16/test_k16_keys.py",
+      "line": ""
+    },
+    "test_dspark": {
+      "cmd": "python3 -IB \"$S/tools/one/gates/KITAB/test_dspark.py\" > \"$O/result\" 2>&1\ntest \"$(tail -n 1 \"$O/result\")\" = OK\ngrep -q '^Ran 4 tests in ' \"$O/result\"\ngrep -Fxq 'test_plan_exits_zero (__main__.TestDsParkProbe.test_plan_exits_zero) ... ok' \"$O/result\"\ngrep -Fxq 'test_preflight_current_tree_ready (__main__.TestDsParkProbe.test_preflight_current_tree_ready) ... ok' \"$O/result\"\ngrep -Fxq 'test_preflight_wiring_controls (__main__.TestDsParkProbe.test_preflight_wiring_controls) ... ok' \"$O/result\"\ngrep -Fxq 'test_score_pass_and_fail_modes (__main__.TestDsParkProbe.test_score_pass_and_fail_modes) ... ok' \"$O/result\"",
+      "line": "battery/register.sh:8"
+    },
+    "test_lv1_summary": {
+      "cmd": "python3 -B tools/one/gates/LV1/test_lv1_summary.py",
+      "line": ""
+    },
+    "test_sbb3_summary": {
+      "cmd": "python3 -B tools/one/gates/SBB3/test_sbb3_summary.py",
+      "line": ""
+    },
+    "test_sbb3y_summary": {
+      "cmd": "python3 -B tools/one/gates/SBB3Y/test_sbb3y_summary.py",
+      "line": ""
+    },
+    "test_hs_sup_offline": {
+      "cmd": "python3 -B tools/one/joblib/sup/test_hs_sup_offline.py",
+      "line": ""
+    },
+    "test_g16p_summary": {
+      "cmd": "python3 -B tools/one/quality/G16P/test_g16p_summary.py",
+      "line": ""
+    },
+    "test_k16q3_summary": {
+      "cmd": "python3 -B tools/one/quality/K16Q3/test_k16q3_summary.py",
+      "line": ""
+    },
+    "test_onboard_auto": {
+      "cmd": "python3 -B tools/one/test_onboard_auto.py",
+      "line": ""
+    },
+    "test_qwen4_kt_split": {
+      "cmd": "python3 -IB \"$S/tools/one/test_qwen4_kt_split.py\" > \"$O/result\" 2>&1\ntest \"$(tail -n 1 \"$O/result\")\" = 'test_qwen4_kt_split: PASS'",
+      "line": "battery/register.sh:115"
+    },
+    "test_s1_qwen4": {
+      "cmd": "python3 -IB \"$S/tools/one/test_s1_qwen4.py\" > \"$O/result\" 2>&1\ntest \"$(tail -n 1 \"$O/result\")\" = 'test_s1_qwen4: ALL PASS'",
+      "line": "battery/register.sh:114"
+    }
+  },
+  "pc": [
+    "e2/PROTO",
+    "e2/SAMPLE",
+    "e2/SAMPLEORD",
+    "e2/FMT",
+    "e2/MEM",
+    "e2/ADMIT",
+    "e2/MOVER",
+    "e2/S3",
+    "e2/KEEP",
+    "e2/TRACE",
+    "e2/PORT-KV",
+    "e2/PORT-EXP",
+    "e2/INKMISC",
+    "e2/SWAP-DS4",
+    "e3/I-DSPARK",
+    "e2/routedev",
+    "e4/IO-MOVE",
+    "e4/TIER-STEP",
+    "e4/DS-HOLD",
+    "e4/LANE-CFG",
+    "e4/EXACT-LANE",
+    "e5/LEND",
+    "e5/CITES",
+    "e5/HOST-I",
+    "e5/DRAFT",
+    "e5/GRAPH",
+    "e5/GRAPH-DS",
+    "e5/CONVERT",
+    "e5/DS-ADAPT",
+    "e4/INK-ADAPT",
+    "e5/JOBLIB-PIN",
+    "e5/MOVER-DS",
+    "e5/DS-STAGE",
+    "e5/INK-CONVERT",
+    "oldname_factfault_cs3_test",
+    "e2/HSDS-FIX",
+    "e5/DSPARK-RES-FIX",
+    "e2/SWAP-DRAFTER-CORE",
+    "e2/SWAP-Q4",
+    "e4/Q-DATA",
+    "e4/Q-FAM",
+    "e4/Q-MEM",
+    "e5/D-LOOP",
+    "e5/DR-BIND",
+    "e5/DSPARK-PARK",
+    "e5/START-Q4",
+    "extra/state",
+    "extra/hc",
+    "extra/ple",
+    "test_qctx_call",
+    "host_units_test",
+    "test_detok",
+    "test_inkling_e2e",
+    "test_telemetry_adl",
+    "test_web_monitor_hitrate",
+    "test_kitab",
+    "e5/DS-ZC-PTX",
+    "alias_strict_test",
+    "test_reserve_from_trace",
+    "em6_qwen4_test",
+    "test_final_score_bind",
+    "test_one_qual",
+    "test_gates2",
+    "test_side2",
+    "offline/--preflight",
+    "offline/test_internal_error_500",
+    "offline/test_hy4_serve_e2e",
+    "offline/test_web_history",
+    "offline/test_web_preview"
+  ],
+  "pilot_changes": [],
+  "profile": {
+    "link-ink": {
+      "cpu_cost": 2,
+      "peak_kib": 2425788,
+      "seconds": 330.437,
+      "worker_kib": 1636040
+    },
+    "link-ds": {
+      "cpu_cost": 4,
+      "peak_kib": 3952704,
+      "seconds": 518.323,
+      "worker_kib": 2634340
+    },
+    "link-q4": {
+      "cpu_cost": 4,
+      "peak_kib": 3900908,
+      "seconds": 261.61,
+      "worker_kib": 2634292
+    },
+    "e3/DSPARK-GRAPH": {
+      "cpu_cost": 1,
+      "peak_kib": 151600,
+      "seconds": 9.035
+    },
+    "e5/MV-TRACE": {
+      "cpu_cost": 1,
+      "peak_kib": 164236,
+      "seconds": 10.38
+    },
+    "nvcc-ink": {
+      "cpu_cost": 1,
+      "peak_kib": 1610368,
+      "seconds": 30.532
+    },
+    "nvcc-q4": {
+      "cpu_cost": 1,
+      "peak_kib": 993704,
+      "seconds": 11.055
+    },
+    "nvcc-ds": {
+      "cpu_cost": 1,
+      "peak_kib": 1375636,
+      "seconds": 13.957
+    },
+    "e4/DS-FAULT": {
+      "cpu_cost": 0.786,
+      "peak_kib": 546520,
+      "seconds": 35.476
+    },
+    "e5/ONE-MODES": {
+      "cpu_cost": 1,
+      "peak_kib": 545180,
+      "seconds": 40.682
+    },
+    "test_tool_routes": {
+      "cpu_cost": 0.36,
+      "peak_kib": 83276,
+      "seconds": 7.716
+    },
+    "test_faulthandler": {
+      "cpu_cost": 0.507,
+      "peak_kib": 136048,
+      "seconds": 10.86
+    },
+    "test_request_accounting": {
+      "cpu_cost": 0.34,
+      "peak_kib": 102740,
+      "seconds": 9.258
+    },
+    "test_reasoning_tools": {
+      "cpu_cost": 0.356,
+      "peak_kib": 103328,
+      "seconds": 10.121
+    },
+    "test_monitor": {
+      "cpu_cost": 0.302,
+      "peak_kib": 83860,
+      "seconds": 9.256
+    },
+    "test_close_cutoff": {
+      "cpu_cost": 0.558,
+      "peak_kib": 84248,
+      "seconds": 4.404
+    },
+    "test_vision_ready_pipe": {
+      "cpu_cost": 0.25,
+      "peak_kib": 89680,
+      "seconds": 12.928
+    },
+    "test_images": {
+      "cpu_cost": 0.309,
+      "peak_kib": 118724,
+      "seconds": 13.447
+    },
+    "test_v1_origin": {
+      "cpu_cost": 0.526,
+      "peak_kib": 83412,
+      "seconds": 4.339
+    },
+    "test_load_answers": {
+      "cpu_cost": 0.755,
+      "peak_kib": 102672,
+      "seconds": 3.105
+    },
+    "test_serve_robustness": {
+      "cpu_cost": 0.419,
+      "peak_kib": 84912,
+      "seconds": 16.303
+    },
+    "test_tool_corpus": {
+      "cpu_cost": 1,
+      "peak_kib": 55984,
+      "seconds": 2.869
+    },
+    "test_responses_agent_message": {
+      "cpu_cost": 0.816,
+      "peak_kib": 83836,
+      "seconds": 2.62
+    },
+    "test_anthropic_tool_results": {
+      "cpu_cost": 0.776,
+      "peak_kib": 83368,
+      "seconds": 2.608
+    },
+    "test_web_i18n": {
+      "cpu_cost": 0.796,
+      "peak_kib": 127500,
+      "seconds": 2.593
+    },
+    "test_inkling_model_routing": {
+      "cpu_cost": 1,
+      "peak_kib": 102216,
+      "seconds": 2.598
+    },
+    "test_context_overflow": {
+      "cpu_cost": 0.821,
+      "peak_kib": 90096,
+      "seconds": 2.574
+    },
+    "test_stream_errors": {
+      "cpu_cost": 1,
+      "peak_kib": 81160,
+      "seconds": 2.333
+    },
+    "test_token_limit": {
+      "cpu_cost": 1,
+      "peak_kib": 83944,
+      "seconds": 2.316
+    },
+    "test_expert_heat": {
+      "cpu_cost": 1,
+      "peak_kib": 83908,
+      "seconds": 2.05
+    },
+    "test_abort_sync": {
+      "cpu_cost": 1,
+      "peak_kib": 79204,
+      "seconds": 1.792
+    },
+    "test_parser_call_scan": {
+      "cpu_cost": 1,
+      "peak_kib": 55516,
+      "seconds": 1.285
+    },
+    "test_history_tools": {
+      "cpu_cost": 1,
+      "peak_kib": 78744,
+      "seconds": 1.28
+    },
+    "test_parser_xml_elems": {
+      "cpu_cost": 1,
+      "peak_kib": 55876,
+      "seconds": 1.281
+    },
+    "test_web_preview": {
+      "cpu_cost": 0.296,
+      "peak_kib": 233124,
+      "seconds": 24.952
+    },
+    "test_reader_follows_engine": {
+      "cpu_cost": 1,
+      "peak_kib": 79132,
+      "seconds": 1.281
+    },
+    "test_q36_config": {
+      "cpu_cost": 1,
+      "peak_kib": 79728,
+      "seconds": 1.28
+    },
+    "test_mcp": {
+      "cpu_cost": 0.306,
+      "peak_kib": 88504,
+      "seconds": 26.716
+    },
+    "test_engine_arch_note": {
+      "cpu_cost": 1,
+      "peak_kib": 78572,
+      "seconds": 1.278
+    },
+    "test_vision_workdir": {
+      "cpu_cost": 1,
+      "peak_kib": 79176,
+      "seconds": 1.278
+    },
+    "test_slot_alloc": {
+      "cpu_cost": 1,
+      "peak_kib": 79008,
+      "seconds": 1.275
+    },
+    "test_split_fallback": {
+      "cpu_cost": 1,
+      "peak_kib": 79700,
+      "seconds": 1.275
+    },
+    "test_vision_ctx_retry": {
+      "cpu_cost": 1,
+      "peak_kib": 79288,
+      "seconds": 1.274
+    },
+    "test_detok-portable": {
+      "cpu_cost": 2,
+      "peak_kib": 81736,
+      "seconds": 6.922
+    },
+    "test_web_context_parts": {
+      "cpu_cost": 1,
+      "peak_kib": 93508,
+      "seconds": 1.021
+    },
+    "test_telemetry_adl-portable": {
+      "cpu_cost": 1,
+      "peak_kib": 51384,
+      "seconds": 1.025
+    },
+    "test_web_monitor_notes": {
+      "cpu_cost": 1,
+      "peak_kib": 94952,
+      "seconds": 1.025
+    },
+    "test_parser_named_param": {
+      "cpu_cost": 1,
+      "peak_kib": 56080,
+      "seconds": 1.022
+    },
+    "test_parser_hold": {
+      "cpu_cost": 1,
+      "peak_kib": 56060,
+      "seconds": 1.022
+    },
+    "test_lastrun": {
+      "cpu_cost": 1,
+      "peak_kib": 50196,
+      "seconds": 1.021
+    },
+    "test_tool_name_mcp_member": {
+      "cpu_cost": 1,
+      "peak_kib": 56060,
+      "seconds": 1.02
+    },
+    "test_parser_stray_backtick_eng": {
+      "cpu_cost": 1,
+      "peak_kib": 56020,
+      "seconds": 0.774
+    },
+    "test_cache_drop": {
+      "cpu_cost": 1,
+      "peak_kib": 51228,
+      "seconds": 0.769
+    },
+    "test_tool_call_dialect_wrappers": {
+      "cpu_cost": 1,
+      "peak_kib": 56008,
+      "seconds": 0.766
+    },
+    "test_web_tokens_plural": {
+      "cpu_cost": 1,
+      "peak_kib": 50972,
+      "seconds": 0.765
+    },
+    "test_parallel": {
+      "cpu_cost": 0.25,
+      "peak_kib": 103480,
+      "seconds": 63.813
+    },
+    "test_vision_elastic": {
+      "cpu_cost": 0.468,
+      "peak_kib": 83112,
+      "seconds": 9.513
+    },
+    "test_vram": {
+      "cpu_cost": 0.389,
+      "peak_kib": 83980,
+      "seconds": 8.712
+    },
+    "test_inkling_serve_e2e": {
+      "cpu_cost": 0.683,
+      "peak_kib": 249076,
+      "seconds": 11.334
+    },
+    "test_ready_timeout": {
+      "cpu_cost": 0.329,
+      "peak_kib": 81800,
+      "seconds": 10.565
+    },
+    "test_slots": {
+      "cpu_cost": 0.25,
+      "peak_kib": 83568,
+      "seconds": 13.139
+    },
+    "test_parser_compaction": {
+      "cpu_cost": 1,
+      "peak_kib": 60408,
+      "seconds": 8.068
+    },
+    "test_restart_waiters": {
+      "cpu_cost": 0.304,
+      "peak_kib": 86916,
+      "seconds": 17.104
+    },
+    "test_queue_keepalive": {
+      "cpu_cost": 0.658,
+      "peak_kib": 81232,
+      "seconds": 3.351
+    },
+    "test_admit_order": {
+      "cpu_cost": 0.828,
+      "peak_kib": 79084,
+      "seconds": 2.574
+    },
+    "test_logit_bias": {
+      "cpu_cost": 1,
+      "peak_kib": 110672,
+      "seconds": 3.36
+    },
+    "test_cache_log_clear": {
+      "cpu_cost": 1,
+      "peak_kib": 83740,
+      "seconds": 2.317
+    },
+    "test_tool_search": {
+      "cpu_cost": 1,
+      "peak_kib": 83852,
+      "seconds": 2.076
+    },
+    "test_tool_addition": {
+      "cpu_cost": 1,
+      "peak_kib": 83820,
+      "seconds": 2.069
+    },
+    "test_request_hardening": {
+      "cpu_cost": 1,
+      "peak_kib": 84080,
+      "seconds": 2.058
+    },
+    "test_telemetry_intel": {
+      "cpu_cost": 1,
+      "peak_kib": 85976,
+      "seconds": 1.806
+    },
+    "test_control_cancel": {
+      "cpu_cost": 1,
+      "peak_kib": 78988,
+      "seconds": 1.55
+    },
+    "test_monitor_helper_gpus": {
+      "cpu_cost": 1,
+      "peak_kib": 79040,
+      "seconds": 1.549
+    },
+    "test_commit_hint": {
+      "cpu_cost": 1,
+      "peak_kib": 79040,
+      "seconds": 1.548
+    },
+    "test_draft_layer": {
+      "cpu_cost": 1,
+      "peak_kib": 79544,
+      "seconds": 1.548
+    },
+    "test_engine_error_log": {
+      "cpu_cost": 1,
+      "peak_kib": 79020,
+      "seconds": 1.548
+    },
+    "test_stop_closed_pipe": {
+      "cpu_cost": 1,
+      "peak_kib": 79208,
+      "seconds": 1.548
+    },
+    "test_leftover_engines": {
+      "cpu_cost": 1,
+      "peak_kib": 79140,
+      "seconds": 1.547
+    },
+    "test_pool_cores": {
+      "cpu_cost": 1,
+      "peak_kib": 79588,
+      "seconds": 1.547
+    },
+    "test_web_follow": {
+      "cpu_cost": 1,
+      "peak_kib": 94308,
+      "seconds": 1.547
+    },
+    "test_family_name": {
+      "cpu_cost": 1,
+      "peak_kib": 79192,
+      "seconds": 1.546
+    },
+    "test_refused_history_call": {
+      "cpu_cost": 1,
+      "peak_kib": 79020,
+      "seconds": 1.546
+    },
+    "test_vision_start_error": {
+      "cpu_cost": 1,
+      "peak_kib": 79052,
+      "seconds": 1.546
+    },
+    "test_tool_format": {
+      "cpu_cost": 1,
+      "peak_kib": 85124,
+      "seconds": 1.545
+    },
+    "test_inkling_dialect": {
+      "cpu_cost": 1,
+      "peak_kib": 57120,
+      "seconds": 1.292
+    },
+    "test_parser_stub": {
+      "cpu_cost": 1,
+      "peak_kib": 56080,
+      "seconds": 1.288
+    },
+    "test_first_chunk": {
+      "cpu_cost": 1,
+      "peak_kib": 82764,
+      "seconds": 1.288
+    },
+    "test_parser_param_openers": {
+      "cpu_cost": 1,
+      "peak_kib": 55976,
+      "seconds": 1.033
+    },
+    "test_value_closer_pair": {
+      "cpu_cost": 1,
+      "peak_kib": 56104,
+      "seconds": 1.033
+    },
+    "test_appendlog": {
+      "cpu_cost": 1,
+      "peak_kib": 51732,
+      "seconds": 1.032
+    },
+    "test_parser_json_args": {
+      "cpu_cost": 1,
+      "peak_kib": 56116,
+      "seconds": 1.032
+    },
+    "test_tool_call_envelope": {
+      "cpu_cost": 1,
+      "peak_kib": 56148,
+      "seconds": 1.03
+    },
+    "test_tool_name_prefix": {
+      "cpu_cost": 1,
+      "peak_kib": 56068,
+      "seconds": 1.029
+    },
+    "test_web_monitor_windows": {
+      "cpu_cost": 1,
+      "peak_kib": 91236,
+      "seconds": 1.029
+    },
+    "test_mcp_image_default": {
+      "cpu_cost": 1,
+      "peak_kib": 51880,
+      "seconds": 1.027
+    },
+    "test_web_sampling": {
+      "cpu_cost": 1,
+      "peak_kib": 84184,
+      "seconds": 1.027
+    },
+    "test_web_ime": {
+      "cpu_cost": 1,
+      "peak_kib": 51208,
+      "seconds": 1.021
+    },
+    "test_parallel_yield": {
+      "cpu_cost": 0.25,
+      "peak_kib": 87308,
+      "seconds": 43.419
+    },
+    "test_hotswap": {
+      "cpu_cost": 0.25,
+      "peak_kib": 91920,
+      "seconds": 67.643
+    },
+    "test_server": {
+      "cpu_cost": 0.259,
+      "peak_kib": 256172,
+      "seconds": 146.567
+    },
+    "test_stream_ownership": {
+      "cpu_cost": 0.25,
+      "peak_kib": 82380,
+      "seconds": 196.182
+    },
+    "test_stop_holdback": {
+      "cpu_cost": 0.432,
+      "peak_kib": 85036,
+      "seconds": 5.734
+    },
+    "test_prometheus": {
+      "cpu_cost": 0.342,
+      "peak_kib": 83688,
+      "seconds": 5.986
+    },
+    "test_runconfig": {
+      "cpu_cost": 0.341,
+      "peak_kib": 83644,
+      "seconds": 6.757
+    },
+    "test_mcp_media": {
+      "cpu_cost": 0.479,
+      "peak_kib": 85032,
+      "seconds": 8.54
+    },
+    "test_lifecycle": {
+      "cpu_cost": 0.326,
+      "peak_kib": 83972,
+      "seconds": 8.794
+    },
+    "test_replicas": {
+      "cpu_cost": 0.348,
+      "peak_kib": 85756,
+      "seconds": 9.311
+    },
+    "test_tool_markup_retry": {
+      "cpu_cost": 0.31,
+      "peak_kib": 84636,
+      "seconds": 9.821
+    },
+    "test_parser_long_values": {
+      "cpu_cost": 1,
+      "peak_kib": 62016,
+      "seconds": 3.567
+    },
+    "test_tool_argument_types": {
+      "cpu_cost": 1,
+      "peak_kib": 55956,
+      "seconds": 3.324
+    },
+    "test_server_script_mode": {
+      "cpu_cost": 1,
+      "peak_kib": 123772,
+      "seconds": 2.551
+    },
+    "test_vision_elastic_http": {
+      "cpu_cost": 0.73,
+      "peak_kib": 91364,
+      "seconds": 3.569
+    },
+    "test_reasoning_loop_recovery": {
+      "cpu_cost": 1,
+      "peak_kib": 82852,
+      "seconds": 1.78
+    },
+    "test_apple_sensors": {
+      "cpu_cost": 1,
+      "peak_kib": 91292,
+      "seconds": 1.275
+    },
+    "test_logprobs": {
+      "cpu_cost": 0.25,
+      "peak_kib": 86612,
+      "seconds": 13.89
+    },
+    "test_hy4_dialect": {
+      "cpu_cost": 1,
+      "peak_kib": 85416,
+      "seconds": 1.53
+    },
+    "test_stream_terminal": {
+      "cpu_cost": 0.266,
+      "peak_kib": 84128,
+      "seconds": 15.421
+    },
+    "test_chat_tool_results": {
+      "cpu_cost": 1,
+      "peak_kib": 83408,
+      "seconds": 2.041
+    },
+    "test_frontend": {
+      "cpu_cost": 1,
+      "peak_kib": 82768,
+      "seconds": 1.788
+    },
+    "test_commit_limit": {
+      "cpu_cost": 1,
+      "peak_kib": 79172,
+      "seconds": 1.274
+    },
+    "test_control_notify": {
+      "cpu_cost": 1,
+      "peak_kib": 79140,
+      "seconds": 1.274
+    },
+    "test_monitored_gpu": {
+      "cpu_cost": 1,
+      "peak_kib": 79304,
+      "seconds": 1.017
+    },
+    "test_vision_busy": {
+      "cpu_cost": 1,
+      "peak_kib": 79156,
+      "seconds": 1.019
+    },
+    "test_answer_speed": {
+      "cpu_cost": 1,
+      "peak_kib": 79148,
+      "seconds": 1.274
+    },
+    "test_quiet_cancel": {
+      "cpu_cost": 0.25,
+      "peak_kib": 84020,
+      "seconds": 18.226
+    },
+    "test_vision_token_limit": {
+      "cpu_cost": 1,
+      "peak_kib": 78884,
+      "seconds": 1.276
+    },
+    "test_resource_warnings": {
+      "cpu_cost": 1,
+      "peak_kib": 79224,
+      "seconds": 1.274
+    },
+    "test_fatal_gpu_restart": {
+      "cpu_cost": 1,
+      "peak_kib": 78908,
+      "seconds": 1.269
+    },
+    "test_speed_average": {
+      "cpu_cost": 1,
+      "peak_kib": 93212,
+      "seconds": 2.543
+    },
+    "test_internal_error_500": {
+      "cpu_cost": 1,
+      "peak_kib": 79060,
+      "seconds": 1.271
+    },
+    "test_drafting_retry": {
+      "cpu_cost": 1,
+      "peak_kib": 79232,
+      "seconds": 1.523
+    },
+    "test_web_api_key": {
+      "cpu_cost": 1,
+      "peak_kib": 81352,
+      "seconds": 1.019
+    },
+    "test_parser_followers": {
+      "cpu_cost": 1,
+      "peak_kib": 55960,
+      "seconds": 1.015
+    },
+    "test_env_to_user": {
+      "cpu_cost": 1,
+      "peak_kib": 55836,
+      "seconds": 1.016
+    },
+    "test_parser_skipped_closer": {
+      "cpu_cost": 1,
+      "peak_kib": 55732,
+      "seconds": 1.02
+    },
+    "test_thinking_hold": {
+      "cpu_cost": 0.25,
+      "peak_kib": 84780,
+      "seconds": 22.047
+    },
+    "test_web_pcie_link": {
+      "cpu_cost": 1,
+      "peak_kib": 90212,
+      "seconds": 1.02
+    },
+    "test_tool_name_space": {
+      "cpu_cost": 1,
+      "peak_kib": 56004,
+      "seconds": 1.019
+    },
+    "test_inkling_e2e-portable": {
+      "cpu_cost": 1,
+      "peak_kib": 58180,
+      "seconds": 1.024
+    },
+    "test_parser_think_end_quotes": {
+      "cpu_cost": 1,
+      "peak_kib": 55864,
+      "seconds": 1.028
+    },
+    "test_web_load_unload": {
+      "cpu_cost": 1,
+      "peak_kib": 51364,
+      "seconds": 1.027
+    },
+    "test_web_speculation": {
+      "cpu_cost": 1,
+      "peak_kib": 51108,
+      "seconds": 1.024
+    },
+    "test_web_header_brand": {
+      "cpu_cost": 1,
+      "peak_kib": 51140,
+      "seconds": 0.771
+    },
+    "test_tool_call_invoke": {
+      "cpu_cost": 1,
+      "peak_kib": 55984,
+      "seconds": 1.018
+    },
+    "test_param_end_options": {
+      "cpu_cost": 1,
+      "peak_kib": 56108,
+      "seconds": 1.021
+    },
+    "test_totals": {
+      "cpu_cost": 1,
+      "peak_kib": 51048,
+      "seconds": 1.021
+    },
+    "test_reasoning_rescue": {
+      "cpu_cost": 0.44,
+      "peak_kib": 102616,
+      "seconds": 8.992
+    },
+    "test_web_math": {
+      "cpu_cost": 0.25,
+      "peak_kib": 139408,
+      "seconds": 13.866
+    },
+    "test_security": {
+      "cpu_cost": 0.296,
+      "peak_kib": 85052,
+      "seconds": 13.6
+    },
+    "test_structured": {
+      "cpu_cost": 0.355,
+      "peak_kib": 141856,
+      "seconds": 14.125
+    },
+    "test_thinking_hold_batch": {
+      "cpu_cost": 0.25,
+      "peak_kib": 84720,
+      "seconds": 17.446
+    },
+    "test_lifeline": {
+      "cpu_cost": 0.524,
+      "peak_kib": 88880,
+      "seconds": 6.909
+    },
+    "test_connection_deadline": {
+      "cpu_cost": 0.763,
+      "peak_kib": 82016,
+      "seconds": 15.142
+    },
+    "test_logprobs_parallel": {
+      "cpu_cost": 0.458,
+      "peak_kib": 84488,
+      "seconds": 6.656
+    },
+    "test_yield_accounting": {
+      "cpu_cost": 0.395,
+      "peak_kib": 86408,
+      "seconds": 6.377
+    },
+    "test_tool_call_cutoff": {
+      "cpu_cost": 0.468,
+      "peak_kib": 83976,
+      "seconds": 5.124
+    },
+    "test_responses": {
+      "cpu_cost": 0.25,
+      "peak_kib": 87676,
+      "seconds": 30.531
+    },
+    "test_prompt_encoder": {
+      "cpu_cost": 1,
+      "peak_kib": 82636,
+      "seconds": 5.638
+    },
+    "test_stop_open_string": {
+      "cpu_cost": 0.545,
+      "peak_kib": 83780,
+      "seconds": 5.111
+    },
+    "test_fatal_recovery": {
+      "cpu_cost": 0.825,
+      "peak_kib": 102236,
+      "seconds": 4.108
+    },
+    "test_hy4_serve_e2e": {
+      "cpu_cost": 0.696,
+      "peak_kib": 141952,
+      "seconds": 23.572
+    },
+    "test_vision_tool_image": {
+      "cpu_cost": 0.795,
+      "peak_kib": 83168,
+      "seconds": 2.32
+    },
+    "test_anthropic_base_url": {
+      "cpu_cost": 1,
+      "peak_kib": 98996,
+      "seconds": 3.332
+    },
+    "test_session_save_retry": {
+      "cpu_cost": 0.635,
+      "peak_kib": 83028,
+      "seconds": 3.324
+    },
+    "test_chunked_body": {
+      "cpu_cost": 1,
+      "peak_kib": 82648,
+      "seconds": 2.318
+    },
+    "test_effort_paths": {
+      "cpu_cost": 1,
+      "peak_kib": 83756,
+      "seconds": 2.317
+    },
+    "test_model_card_sampling": {
+      "cpu_cost": 0.821,
+      "peak_kib": 83556,
+      "seconds": 2.312
+    },
+    "test_keepawake": {
+      "cpu_cost": 1,
+      "peak_kib": 83064,
+      "seconds": 2.066
+    },
+    "test_reported_shapes_0217": {
+      "cpu_cost": 1,
+      "peak_kib": 82628,
+      "seconds": 1.56
+    },
+    "test_vision_cpu_fallback": {
+      "cpu_cost": 1,
+      "peak_kib": 79496,
+      "seconds": 1.823
+    },
+    "test_gpu_roles_server": {
+      "cpu_cost": 1,
+      "peak_kib": 78628,
+      "seconds": 1.554
+    },
+    "test_split": {
+      "cpu_cost": 1,
+      "peak_kib": 79184,
+      "seconds": 1.55
+    },
+    "test_vision_no_room": {
+      "cpu_cost": 1,
+      "peak_kib": 79144,
+      "seconds": 1.546
+    },
+    "test_web_start_question": {
+      "cpu_cost": 1,
+      "peak_kib": 93648,
+      "seconds": 1.545
+    },
+    "test_track5a_serve_fixes": {
+      "cpu_cost": 1,
+      "peak_kib": 90128,
+      "seconds": 1.286
+    },
+    "test_native_tool_parser": {
+      "cpu_cost": 1,
+      "peak_kib": 56068,
+      "seconds": 1.284
+    },
+    "test_exif_orientation": {
+      "cpu_cost": 1,
+      "peak_kib": 84740,
+      "seconds": 1.283
+    },
+    "test_web_history": {
+      "cpu_cost": 0.448,
+      "peak_kib": 227920,
+      "seconds": 43.319
+    },
+    "test_parser_function_names": {
+      "cpu_cost": 1,
+      "peak_kib": 55928,
+      "seconds": 1.037
+    },
+    "test_parser_markdown_code": {
+      "cpu_cost": 1,
+      "peak_kib": 55552,
+      "seconds": 1.034
+    },
+    "test_tool_call_unclosed": {
+      "cpu_cost": 1,
+      "peak_kib": 56028,
+      "seconds": 1.034
+    },
+    "test_tool_name_alias": {
+      "cpu_cost": 1,
+      "peak_kib": 56260,
+      "seconds": 1.032
+    },
+    "test_tool_opener_misspelt": {
+      "cpu_cost": 1,
+      "peak_kib": 55972,
+      "seconds": 1.032
+    },
+    "test_cut_arguments": {
+      "cpu_cost": 1,
+      "peak_kib": 56440,
+      "seconds": 1.031
+    },
+    "test_parser_track": {
+      "cpu_cost": 1,
+      "peak_kib": 56120,
+      "seconds": 1.031
+    },
+    "test_parser_stray_backtick": {
+      "cpu_cost": 1,
+      "peak_kib": 56028,
+      "seconds": 1.03
+    },
+    "test_bool_args": {
+      "cpu_cost": 1,
+      "peak_kib": 55944,
+      "seconds": 1.029
+    },
+    "test_inkling_formats": {
+      "cpu_cost": 1,
+      "peak_kib": 85784,
+      "seconds": 1.024
+    },
+    "test_parser_bare_reasoning_call": {
+      "cpu_cost": 1,
+      "peak_kib": 56036,
+      "seconds": 1.021
+    },
+    "test_web_pictures_off": {
+      "cpu_cost": 1,
+      "peak_kib": 51100,
+      "seconds": 0.769
+    },
+    "test_quoted_call_values": {
+      "cpu_cost": 1,
+      "peak_kib": 56080,
+      "seconds": 1.024
+    },
+    "test_web_badges": {
+      "cpu_cost": 1,
+      "peak_kib": 51568,
+      "seconds": 0.767
+    },
+    "test_dspark": {
+      "cpu_cost": 1,
+      "peak_kib": 39212,
+      "seconds": 2.073
+    },
+    "test_qwen4_kt_split": {
+      "cpu_cost": 1,
+      "peak_kib": 46416,
+      "seconds": 3.624
+    },
+    "test_b10": {
+      "cpu_cost": 1,
+      "peak_kib": 30020,
+      "seconds": 1.813
+    },
+    "test_s1_qwen4": {
+      "cpu_cost": 1,
+      "peak_kib": 397404,
+      "seconds": 6.597
+    },
+    "selftest26": {
+      "cpu_cost": 0.263,
+      "peak_kib": 19624,
+      "seconds": 0.268
+    },
+    "test_onboard_auto": {
+      "cpu_cost": 1,
+      "peak_kib": 57096,
+      "seconds": 1.583
+    },
+    "alias_host_test": {
+      "cpu_cost": 1,
+      "peak_kib": 47732,
+      "seconds": 0.532
+    },
+    "test_k16_keys": {
+      "cpu_cost": 1,
+      "peak_kib": 55512,
+      "seconds": 1.565
+    },
+    "test_launcher_dsp": {
+      "cpu_cost": 0.349,
+      "peak_kib": 21712,
+      "seconds": 0.26
+    },
+    "test_k16q3_summary": {
+      "cpu_cost": 1,
+      "peak_kib": 26084,
+      "seconds": 0.515
+    },
+    "test_hs_sup_offline": {
+      "cpu_cost": 0.798,
+      "peak_kib": 31216,
+      "seconds": 0.836
+    },
+    "lane_rb_selftest": {
+      "cpu_cost": 1,
+      "peak_kib": 39308,
+      "seconds": 0.519
+    },
+    "test_g16r_summary": {
+      "cpu_cost": 1,
+      "peak_kib": 27632,
+      "seconds": 0.516
+    },
+    "test_rescore": {
+      "cpu_cost": 1,
+      "peak_kib": 26372,
+      "seconds": 0.257
+    },
+    "test_sbb3_summary": {
+      "cpu_cost": 1,
+      "peak_kib": 27408,
+      "seconds": 0.516
+    },
+    "test_lv1_summary": {
+      "cpu_cost": 0.575,
+      "peak_kib": 19624,
+      "seconds": 0.256
+    },
+    "test_sbb3y_summary": {
+      "cpu_cost": 1,
+      "peak_kib": 28036,
+      "seconds": 0.516
+    },
+    "test_g16p_summary": {
+      "cpu_cost": 1,
+      "peak_kib": 19624,
+      "seconds": 0.255
+    },
+    "clean_one_impl_test": {
+      "cpu_cost": 1,
+      "peak_kib": 59488,
+      "seconds": 8.065
+    },
+    "engine/data/one/DATA.SHA256": {
+      "cpu_cost": 0.25,
+      "peak_kib": 18596,
+      "seconds": 0.274
+    },
+    "tools/one/gates/DSN/kit/KIT.sha256": {
+      "cpu_cost": 0.25,
+      "peak_kib": 18596,
+      "seconds": 0.274
+    },
+    "tools/one/gates/G17P/kit/KIT.sha256": {
+      "cpu_cost": 0.25,
+      "peak_kib": 18596,
+      "seconds": 0.274
+    },
+    "tools/one/gates/G17P/kit2/KIT.sha256": {
+      "cpu_cost": 0.25,
+      "peak_kib": 18596,
+      "seconds": 0.273
+    },
+    "tools/one/gates/W11/ds-smoke-g2/KIT.sha256": {
+      "cpu_cost": 0.25,
+      "peak_kib": 18596,
+      "seconds": 0.271
+    },
+    "tools/one/gates/W11/ds-smoke-r1f/KIT.sha256": {
+      "cpu_cost": 0.25,
+      "peak_kib": 18596,
+      "seconds": 0.27
+    },
+    "tools/one/joblib/sup/KIT.sha256": {
+      "cpu_cost": 0.25,
+      "peak_kib": 18708,
+      "seconds": 0.27
+    },
+    "rowguard_test": {
+      "cpu_cost": 1,
+      "peak_kib": 169396,
+      "seconds": 3.144
+    },
+    "e2/SWAP-INK": {
+      "cpu_cost": 1,
+      "peak_kib": 519016,
+      "seconds": 20.116
+    },
+    "e2/DRAFT": {
+      "cpu_cost": 1,
+      "peak_kib": 356956,
+      "seconds": 14.303
+    },
+    "extra/table": {
+      "cpu_cost": 1,
+      "peak_kib": 411160,
+      "seconds": 14.073
+    },
+    "e4/Q-GEOM": {
+      "cpu_cost": 1,
+      "peak_kib": 172600,
+      "seconds": 14.291
+    },
+    "e2/HSINKFACT": {
+      "cpu_cost": 1,
+      "peak_kib": 495416,
+      "seconds": 8.695
+    },
+    "e5/RESUME-ADOPT": {
+      "cpu_cost": 1,
+      "peak_kib": 361316,
+      "seconds": 8.01
+    },
+    "e5/INK-RES-ORDER": {
+      "cpu_cost": 1,
+      "peak_kib": 188300,
+      "seconds": 2.341
+    },
+    "e2/S2": {
+      "cpu_cost": 1,
+      "peak_kib": 391424,
+      "seconds": 7.004
+    },
+    "ink_main_pool_test": {
+      "cpu_cost": 1,
+      "peak_kib": 167632,
+      "seconds": 1.554
+    },
+    "swap_pin_unset_time_test": {
+      "cpu_cost": 1,
+      "peak_kib": 136004,
+      "seconds": 2.07
+    },
+    "reserve_fall_order_test": {
+      "cpu_cost": 1,
+      "peak_kib": 177728,
+      "seconds": 1.565
+    },
+    "huge_reason_test": {
+      "cpu_cost": 1,
+      "peak_kib": 126692,
+      "seconds": 1.304
+    },
+    "e5/DS-ZC-WORD": {
+      "cpu_cost": 1,
+      "peak_kib": 130044,
+      "seconds": 1.04
+    },
+    "e4/Q4-FLOW": {
+      "cpu_cost": 1,
+      "peak_kib": 467192,
+      "seconds": 106.355
+    },
+    "e2/MAIN": {
+      "cpu_cost": 1,
+      "peak_kib": 516400,
+      "seconds": 26.073
+    },
+    "e2/REUSE-PARITY": {
+      "cpu_cost": 1,
+      "peak_kib": 482916,
+      "seconds": 9.391
+    },
+    "e2/HSINK-FIX": {
+      "cpu_cost": 1,
+      "peak_kib": 931972,
+      "seconds": 39.783
+    },
+    "e5/DSPARK-KIND-FACTS": {
+      "cpu_cost": 1,
+      "peak_kib": 400864,
+      "seconds": 3.816
+    },
+    "e4/Q4HOT": {
+      "cpu_cost": 1,
+      "peak_kib": 221444,
+      "seconds": 1.532
+    },
+    "e4/Q-EXP": {
+      "cpu_cost": 1,
+      "peak_kib": 467536,
+      "seconds": 50.013
+    },
+    "one_graph_host_test": {
+      "cpu_cost": 1,
+      "peak_kib": 181836,
+      "seconds": 1.524
+    },
+    "e4/Q-POS": {
+      "cpu_cost": 1,
+      "peak_kib": 95244,
+      "seconds": 1.028
+    },
+    "e5/INK-RES-MEMO": {
+      "cpu_cost": 1,
+      "peak_kib": 47004,
+      "seconds": 0.512
+    },
+    "e5/Q4STRICT-AOT": {
+      "cpu_cost": 1,
+      "peak_kib": 82636,
+      "seconds": 0.51
+    },
+    "e4/FLOW-LIFT": {
+      "cpu_cost": 1,
+      "peak_kib": 352992,
+      "seconds": 155.259
+    },
+    "e4/Q-LANE-LOUD": {
+      "cpu_cost": 1,
+      "peak_kib": 553660,
+      "seconds": 31.629
+    },
+    "e5/CORE-HOOKS": {
+      "cpu_cost": 1,
+      "peak_kib": 519188,
+      "seconds": 13.866
+    },
+    "e2/HSQ4-FIX": {
+      "cpu_cost": 1,
+      "peak_kib": 667428,
+      "seconds": 43.136
+    },
+    "e2/ADMIT-PAGED": {
+      "cpu_cost": 1,
+      "peak_kib": 518752,
+      "seconds": 23.58
+    },
+    "e4/PARKCOPY": {
+      "cpu_cost": 1,
+      "peak_kib": 518796,
+      "seconds": 8.51
+    },
+    "e2/TQ-HOLD": {
+      "cpu_cost": 1,
+      "peak_kib": 308748,
+      "seconds": 4.165
+    },
+    "e2/SETTLE": {
+      "cpu_cost": 1,
+      "peak_kib": 461872,
+      "seconds": 13.423
+    },
+    "e5/FIX-DSINK": {
+      "cpu_cost": 1,
+      "peak_kib": 348640,
+      "seconds": 3.893
+    },
+    "dsp_pair_env": {
+      "cpu_cost": 1,
+      "peak_kib": 191928,
+      "seconds": 1.295
+    },
+    "e4/Q-GATE": {
+      "cpu_cost": 1,
+      "peak_kib": 99308,
+      "seconds": 1.022
+    },
+    "e5/G2-HOOKS-FIX": {
+      "cpu_cost": 1,
+      "peak_kib": 172276,
+      "seconds": 1.285
+    },
+    "env_only_test": {
+      "cpu_cost": 0.516,
+      "peak_kib": 34408,
+      "seconds": 0.259
+    },
+    "e5/INK-IDLE-KEEP": {
+      "cpu_cost": 1,
+      "peak_kib": 43264,
+      "seconds": 0.26
+    },
+    "e4/TRACE-Q4": {
+      "cpu_cost": 1,
+      "peak_kib": 614656,
+      "seconds": 106.171
+    },
+    "e5/G4A-E1E2": {
+      "cpu_cost": 1,
+      "peak_kib": 401468,
+      "seconds": 20.117
+    },
+    "e4/stepgraph": {
+      "cpu_cost": 1,
+      "peak_kib": 439972,
+      "seconds": 23.173
+    },
+    "e4/Q-NCOLS": {
+      "cpu_cost": 1,
+      "peak_kib": 435336,
+      "seconds": 26.517
+    },
+    "e4/Q-PREFILL": {
+      "cpu_cost": 1,
+      "peak_kib": 436072,
+      "seconds": 14.771
+    },
+    "e5/FAULT-CORE": {
+      "cpu_cost": 1,
+      "peak_kib": 518312,
+      "seconds": 12.99
+    },
+    "e4/Q-STORE": {
+      "cpu_cost": 1,
+      "peak_kib": 479268,
+      "seconds": 11.19
+    },
+    "e5/KEEP-END-SKIP": {
+      "cpu_cost": 1,
+      "peak_kib": 494804,
+      "seconds": 10.689
+    },
+    "e5/LANE-STREAM": {
+      "cpu_cost": 1,
+      "peak_kib": 215952,
+      "seconds": 11.007
+    },
+    "extra/loader": {
+      "cpu_cost": 1,
+      "peak_kib": 430980,
+      "seconds": 5.069
+    },
+    "e2/ADAPT-2X2": {
+      "cpu_cost": 1,
+      "peak_kib": 345984,
+      "seconds": 3.309
+    },
+    "e4/RATE": {
+      "cpu_cost": 2,
+      "peak_kib": 541348,
+      "seconds": 12.546
+    },
+    "e5/INK-POOL17": {
+      "cpu_cost": 1,
+      "peak_kib": 156392,
+      "seconds": 2.051
+    },
+    "e4/Q4-HYGIENE": {
+      "cpu_cost": 1,
+      "peak_kib": 198200,
+      "seconds": 3.088
+    },
+    "host_alloc_test": {
+      "cpu_cost": 0.354,
+      "peak_kib": 26824,
+      "seconds": 0.257
+    },
+    "e2/SWAP-CORE": {
+      "cpu_cost": 1,
+      "peak_kib": 423548,
+      "seconds": 22.571
+    },
+    "e5/KEEP-MARKS-E2": {
+      "cpu_cost": 1,
+      "peak_kib": 536488,
+      "seconds": 11.922
+    },
+    "e2/I-07-PARK": {
+      "cpu_cost": 1,
+      "peak_kib": 490860,
+      "seconds": 5.6
+    },
+    "e5/INK-FIX": {
+      "cpu_cost": 1,
+      "peak_kib": 252884,
+      "seconds": 2.055
+    },
+    "e2/PORT": {
+      "cpu_cost": 1,
+      "peak_kib": 114588,
+      "seconds": 0.767
+    },
+    "e2_work_test": {
+      "cpu_cost": 1,
+      "peak_kib": 136140,
+      "seconds": 0.765
+    },
+    "e4/LANE-ROWS": {
+      "cpu_cost": 2,
+      "peak_kib": 438196,
+      "seconds": 24.303
+    },
+    "e4/SLOTS": {
+      "cpu_cost": 3,
+      "peak_kib": 385396,
+      "seconds": 18.229
+    },
+    "e4/Q-STEP": {
+      "cpu_cost": 1,
+      "peak_kib": 611160,
+      "seconds": 101.703
+    },
+    "extra/dq": {
+      "cpu_cost": 2,
+      "peak_kib": 468220,
+      "seconds": 11.895
+    },
+    "e4/INK-REPEAT": {
+      "cpu_cost": 1,
+      "peak_kib": 114412,
+      "seconds": 27.269
+    },
+    "e2/KEEP-REVIEW": {
+      "cpu_cost": 1,
+      "peak_kib": 896844,
+      "seconds": 34.876
+    },
+    "e2/SWAP-MAIN": {
+      "cpu_cost": 1,
+      "peak_kib": 517816,
+      "seconds": 14.808
+    },
+    "e5/GGUF-TYPES": {
+      "cpu_cost": 1,
+      "peak_kib": 415288,
+      "seconds": 25.234
+    },
+    "e4/Q4-SAVE": {
+      "cpu_cost": 1,
+      "peak_kib": 557864,
+      "seconds": 7.684
+    },
+    "e4/Q-DRAFT-ROWS": {
+      "cpu_cost": 1,
+      "peak_kib": 525900,
+      "seconds": 12.289
+    },
+    "e2/CHAIN": {
+      "cpu_cost": 1,
+      "peak_kib": 242944,
+      "seconds": 4.603
+    },
+    "e5/DEL-STREAM": {
+      "cpu_cost": 1,
+      "peak_kib": 103432,
+      "seconds": 7.165
+    },
+    "ink_mover_port_test": {
+      "cpu_cost": 1,
+      "peak_kib": 411240,
+      "seconds": 4.359
+    },
+    "e2/NVCC-NAMED": {
+      "cpu_cost": 1,
+      "peak_kib": 52776,
+      "seconds": 1.545
+    },
+    "e5/ONE-IMPL-R2": {
+      "cpu_cost": 1,
+      "peak_kib": 26940,
+      "seconds": 0.514
+    },
+    "e3/I-WRAP": {
+      "cpu_cost": 2,
+      "peak_kib": 867548,
+      "seconds": 92.707
+    },
+    "e3/I-SEAM": {
+      "cpu_cost": 4,
+      "peak_kib": 2295224,
+      "seconds": 219.807,
+      "proven_workers": 4
+    },
+    "e4/Q-REMOVE": {
+      "cpu_cost": 1,
+      "peak_kib": 606104,
+      "seconds": 27.874
+    },
+    "e5/SWAPMOD-INIT": {
+      "cpu_cost": 1,
+      "peak_kib": 556716,
+      "seconds": 22.476
+    },
+    "e4/INK-FLOW": {
+      "cpu_cost": 1,
+      "peak_kib": 244944,
+      "seconds": 60.323
+    },
+    "e5/D-FAM": {
+      "cpu_cost": 0.813,
+      "peak_kib": 517704,
+      "seconds": 22.191
+    },
+    "e4/Q4-YARN": {
+      "cpu_cost": 1,
+      "peak_kib": 666356,
+      "seconds": 19.387
+    },
+    "e2/Q4CHAIN": {
+      "cpu_cost": 1,
+      "peak_kib": 349844,
+      "seconds": 4.829
+    },
+    "kitab/DS-PARK": {
+      "cpu_cost": 1,
+      "peak_kib": 397572,
+      "seconds": 4.348
+    },
+    "ink_kv_ops_test": {
+      "cpu_cost": 1,
+      "peak_kib": 407256,
+      "seconds": 3.323
+    },
+    "e5/KEEP-IMAGE-USED": {
+      "cpu_cost": 1,
+      "peak_kib": 628472,
+      "seconds": 14.042
+    },
+    "e5/STORE-TRACE": {
+      "cpu_cost": 1,
+      "peak_kib": 284660,
+      "seconds": 3.324
+    },
+    "e2/S1": {
+      "cpu_cost": 1,
+      "peak_kib": 251576,
+      "seconds": 2.296
+    },
+    "dsp_lane_data_test": {
+      "cpu_cost": 1,
+      "peak_kib": 195660,
+      "seconds": 1.024
+    },
+    "e3/I-LOOP": {
+      "cpu_cost": 2,
+      "peak_kib": 1055460,
+      "seconds": 126.725
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# one-alias.u10a2.rows.txt - the ALIAS and ONE rows of unit U10a2 (ruling (e), FABLE-RULING-5DEC-ESC.md). ASD-STE100. Staged here for INT4 to merge into one-alias.txt (owned by AL1).
+# Inkling2 has no old name for this switch: the ONE row (ruling (d), AL1) notes STRATA_ONE_LANE_PROF under STRATA_ONE_STRICT=1 without binding DS4_PROF on ink.
+# Source: engine/src/dsv41/ds4_model.cu:1969 (getenv("DS4_PROF"), a presence switch). The core value is 0 or 1 (apply_common: any other text = exit 2).
+# Map "1>1,0>-": the one value 1 writes DS4_PROF=1; the one value 0 writes nothing (DS4_PROF=0 would turn the parent ON, because the parent tests presence only).
+# DS4_PROF=1 alone gives the one name 1 on ds4. Another text of DS4_PROF is not in the map: the old reader keeps its presence meaning, the core lane counter stays off.
+ALIAS|STRATA_ONE_LANE_PROF|DS4_PROF|1>1,0>-|ds4
+ONE|STRATA_ONE_LANE_PROF|0,1|ink

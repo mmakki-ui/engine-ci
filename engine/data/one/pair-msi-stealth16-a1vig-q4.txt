@@ -1,0 +1,209 @@
+# pair-msi-stealth16-a1vig-q4.txt - pair rows of Qwen4 (35B A3B GSQ-RCO) on the MSI Stealth 16 (E4 unit Q-DATA, 10 Dec 2026). ASD-STE100.
+# Key value lines, the form of the pair file (strata_oc_load_kv adds no prefix to a key that has "pair."). Each row has its source on the line above it.
+# State of the values: CARRIED = the value of the old code, moved to a data row with no new measurement. A new measurement replaces the row (Mo O-08: dynamic for each model and PC).
+# ---- the sampler and the loop test (the literals of core/one_sample.hpp and core/one_serve_step.hpp; CARRIED from engine/src/inkling2/ink_serve.h)
+# top_k_cap. Source: ink_serve.h:123 and :197 (std::min(V, 128)).
+pair.serve.top_k_cap 128
+# finite_stride. Source: ink_serve.h:163 (i += 67).
+pair.serve.finite_stride 67
+# loop_min_len. Source: ink_serve.h:259 (n < 96).
+pair.serve.loop_min_len 96
+# loop_max_period. Source: ink_serve.h:260 (period <= 32).
+pair.serve.loop_max_period 32
+# loop_short_period. Source: ink_serve.h:261 (period <= 4).
+pair.serve.loop_short_period 4
+# loop_short_reps. Source: ink_serve.h:261 (24 repeats for a short period).
+pair.serve.loop_short_reps 24
+# loop_long_reps. Source: ink_serve.h:261 (10 repeats for a longer period).
+pair.serve.loop_long_reps 10
+# ---- the window caps of the kernels (page C5:36: win_slots = min(kQsaAttnMaxSlots, kVerifyMaxT) at Q/main.cpp:141 of commit 33c7636, removed by unit Q-REMOVE; review C6 rules the 8 and 16 caps)
+# kernel.qsa_attn_max_slots: rows of one QSA attention launch. Source: engine/include/strata/kernels/qsa_decode_attn.hpp:55 (kQsaAttnMaxSlots = 8).
+pair.kernel.qsa_attn_max_slots 8
+# kernel.verify_max_t: rows of one verify and batch window of the build. CUDA build = 8, HIP build = 16. This PC has a CUDA card. Source: engine/CMakeLists.txt:128-135 (auto: HIP 16, CUDA 8) and engine/include/strata/kernels/window_limits.hpp:15,23.
+pair.kernel.verify_max_t 8
+# ---- Q-DATA r2 (E4, 14 Dec 2026; rulings ESC-Q-EXP.md section 5 and ESC-Q-MEM.md open item 6; desk/qwen4/plan/reviews/ILOOP-U12-r0.md OPEN-1): the rows that the one main needs and that have a source. A row with no measured and no carried source is NOT written: the list of them is printed by tests/one/e4/Q-DATA.sh as OPEN lines.
+# seed. Source: pair-msi-stealth16-a1vig-ink.txt:94, from ink_serve.h:634 (rq.rng.seed(pg.s.seed ? pg.s.seed : 20261121ULL): a request with seed 0 or none uses 20261121); the old Qwen4 code has no request seed (it was greedy: grep of rng and .seed in src/qwen4 gives only the trace seed and the lane test), so the one-engine value is carried; state CARRIED. The core range of the row is 1 .. 9e15 (one_main.cpp:130, required).
+pair.serve.seed 20261121
+# anti_loop. Source: src/qwen4 has no repetition test (grep -rniE "anti.?loop|repetition|detect_repet|loop_hit" src/qwen4: 0 lines), so the old Qwen4 default is the test OFF; the Inkling2 row is 1 because ink_serve.h:486 has anti_loop = true (pair-msi-stealth16-a1vig-ink.txt, U16, commit 141fbd8); state CARRIED. The core reads it at one_main.cpp:132 (R_ANTI_LOOP, optional) and Step::loop_hit tests it (core/one_serve_step.hpp:152). The 5 pair.serve.loop_* rows above give the numbers of the test when a later measure sets this row to 1.
+pair.serve.anti_loop 0
+# read_slot_rows. Source: E1C-1-r0.md:1 (8-row prefill segment proved bit-exact, e_max = 0.0) and PLAN-BENCH-16dec.md X.2:1469; caps each reading slot at 8 rows per pass so n=1 keeps the exact 8,8,8,8,6 form while n=4 reads 4 x 8 = 32 rows per pass; state DERIVED.
+pair.serve.read_slot_rows 8
+# prefill_fast. Source: qwen4_trunk_ops.cu prefill_fast_enabled (the old switch STRATA_Q4_PREFILL_FAST, default 0 = off: Q-PREFILL.sh case A1); 0 = the per-token GDN read of the old binary; 1 = chunked GDN (gdn_step_norm_multi), prompt QSA and INT8 TC dense prefill. The switch, when set, wins over this row. State CARRIED (0). Card leg Q4-READ-SWEEP: measure 0 and 1 with read_slot_rows 8/16/32/64 (read_chunk = 4 x read_slot_rows at 4 slots) at 32K and 400K, with the identity check, and set the row from the result. Each Q4-READ-SWEEP leg runs with thinking ON and a quality check (O-12.2, O-12.3). Env overrides of rows (record, Q4READ r2): STRATA_Q4_PREFILL_FAST wins over pair.serve.prefill_fast (qwen4_trunk_ops.cu prefill_fast_enabled); STRATA_ONE_READ_CHUNK wins over pair.serve.read_chunk (one_main.cpp read_chunk_switch). A card leg runs with both unset, unless the leg names the switch.
+pair.serve.prefill_fast 0
+# read_chunk. Source: MS-CORE (NEON-MSQ-r0.md:69, :184; PLAN-BENCH-16dec.md X.2:1469); absent row fell back to m.reserve.m_forest_cap 8 and caused 121 prefill passes on n=4. 32 rows = 4 slots x 8 read_slot_rows while keeping m.reserve.m_forest_cap 8 for MTP verify/forest; state DERIVED (to be swept at 8/16/32 on card per X.5).
+pair.serve.read_chunk 32
+# batch_slots. Source: PLAN-BENCH-16dec.md sections X.3 and AB.3 (LENS-DEFAULTDIFF L-ON-02, L-ON-03); 0 = OFF by default (multi-slot QSA/GDN kernels and batched gdn_commit_layers stay in tree, run per-segment/per-layer path until pilot); state SEED, class OUTSIDE. To be replaced by Q-PILOT multisession kernel legs.
+pair.serve.batch_slots 0
+# gdn_commit_batched (Q4DRAFT rank 9, MERGE-REVIEW-18DEC-r0.md:15). Source: qwen4_trunk_ops.cu window_commit. Before this row, batch_slots 0 also turned off the batched gdn_commit_layers (one launch for all GDN layers of a verify commit), so each MTP verify made one launch for each GDN layer. The row serves 1 slot too (base MTP). 0 = per-layer commit = the behavior of the commit with batch_slots 0 at e9c276d6 (read there: qwen4_trunk_ops.cu:635, the batched call ran only when batch_slots was set; the older binary at 46f7f745 has 0 gdn_commit_layers in qwen4_trunk_ops.cu and its window_commit, line 368, commits layer by layer, so row 0 is the old binary); state SEED, class OUTSIDE. Card legs: Q4 base MTP, MS2 and MS4 MTP, gdn_commit_batched 0 and 1, with the output identity check; set 1 only if the output is identical and the time for each token falls.
+pair.serve.gdn_commit_batched 0
+# align_tokens. Source: pair-msi-stealth16-a1vig-ink.txt:32 and pair-msi-stealth16-a1vig-ds.txt:23 (both 256, CARRIED from ink_e2_plan.hpp kAlignTokens; the ruling ESC-Q-EXP.md section 5 names them); the old Qwen4 main read the row with no fallback (qwen4/main.cpp:183); state CARRIED. The KV block of the core holds this many positions of all paged layers (core/one_session_mem.hpp:22); 256 is a multiple of m.indexer.block 4 (the QSA page). The core needs it when the family pages its KV (one_main.cpp:336).
+pair.kv.align_tokens 256
+# PS-POOL (15 Dec 2026; ruling PILOT-SWITCH-15dec.md C.1 row 66): no static pair.pool.init_mib row (removed SEED 12192 of the old IQ3_XXS file). Core one_pool_init_bytes computes the pool start dynamically from the open file's expert bytes (m.expert_bytes / family.experts total, e.g. 10,492 MiB Q3_K_XXS or 12,482 MiB Q3_K) and the measured card room (pair.pool.init_mib remains override-only).
+# HS-2 (15 Dec 2026): max_defer. The request lines that wait while a model swap drains (KeepConfig::max_defer); a line over the number gets ERR busy. CARRIED from pair-msi-stealth16-a1vig-ink.txt:90 (kMaxDefer = 64, ink_swapmod.h:24); no new measurement. No row (or 0) would answer ERR busy at once during a swap.
+pair.keep.max_defer 64
+# ---- U-ADAPT-CORE (15 Dec 2026, ADAPT-AUDIT-r0.md section 3.4): the policy values that the core held as constants, now data rows. State CARRIED = the value of the old code, moved to a row with no new measurement (a measure replaces the row; Mo O-08: not hardcoded, dynamic for each model and PC). A pair that has no row reads 0 in the part that needs it.
+# pair.store.min_gb. The least store that is worth a RAM tier of the experts. Source at 495c642c: one_store_cap.hpp:31 (min 4.0), ds4_model.cu:7612 and :7635 (the 4.0 of one_store_cap_gb). CARRIED.
+pair.store.min_gb 4
+# pair.lane.threads_max. The most lane threads when the PC has no P-core list. Source: one_lane_env.hpp:27 (std::min(16, ...)), the Inkling2 start ink_hybrid.cuh. CARRIED.
+pair.lane.threads_max 16
+# pair.vram_guard.*. The band and the steps of the VRAM guard. Source: one_vram_guard.hpp:35 (low 192, target 352, high 512 MiB, period 500 ms), :59-60 (step 256 MiB, dwell 3000 ms, gap 1000 ms, quiet 5000 ms). CARRIED.
+pair.vram_guard.low_mib 192
+pair.vram_guard.target_mib 352
+pair.vram_guard.high_mib 512
+pair.vram_guard.max_reclaim_step_mib 256
+pair.vram_guard.period_ms 500
+pair.vram_guard.reclaim_dwell_ms 3000
+pair.vram_guard.reclaim_step_gap_ms 1000
+pair.vram_guard.quiet_after_pressure_ms 5000
+# pair.reserve_fallback_mib. The card reserve of the single-session start for a PC that has no reserve row of its own (no pair.reserve.*, no pair.reserve_mib, no pc.gpu.reserve_boot_mib): the place of the old VRAM rule, last in the order. Source: one_params.hpp:396 of f3591e1f (vram_mib >= 12000 gave 200; the card of this PC has 16 GiB). CARRIED.
+pair.reserve_fallback_mib 200
+# pair.kv.pool_floor_mib. The free card memory that the KV pool keeps. Source: one_kv.hpp:128 (STRATA_KV_POOL_FLOOR_DFLT 256 MiB, upstream). CARRIED.
+pair.kv.pool_floor_mib 256
+# pair.lane.spin_us. The time that a lane worker spins before it sleeps. Source: one_lane.hpp:156 and one_lane_pool.hpp:73 (spin_us = 200). CARRIED.
+pair.lane.spin_us 200
+# pair.lookup.gate_decay. The first decay of the lookup gate. Source: one_lookup.hpp:201 (h->decay = 0.75). CARRIED.
+pair.lookup.gate_decay 0.75
+# pair.store.*. The defaults of the core store. Source: one_store.hpp:76-93 (threads 8, floor 8ull << 30, decay 0.97f, decay_every 240, reserve 192). CARRIED.
+pair.store.threads 8
+pair.store.floor_mib 8192
+pair.store.decay 0.97
+pair.store.decay_every 240
+pair.store.reserve_slots 192
+# pair.prefix.radix_grain. The grain of a radix branch point of the prefix cache (the switch STRATA_ONE_PFX_RADIX_GRAIN wins). Source: one_prefix.hpp:123 of f3591e1f (no switch value gave 64). CARRIED.
+pair.prefix.radix_grain 64
+# ---- U-DS-LANE-CFG (15 Dec 2026, rows DS-009 to DS-012): the constants of the CPU lane tuning (tune_lane) as data rows. State CARRIED = the value of the old code, moved to a row with no new measurement (a measure replaces the row; Mo O-08: not hardcoded, dynamic for each model and PC). A row that is missing turns the tuning off (core/one_lane.hpp tune_rows).
+# pair.lane.tune.per. The experts of one probe call. Source: ds4_model.cu:8104 at 390304d6 (kPer 4). CARRIED.
+pair.lane.tune.per 4
+# pair.lane.tune.sets. The most sets of experts that the probe goes round. Source: ds4_model.cu:8104 at 390304d6 (kSets 6). CARRIED.
+pair.lane.tune.sets 6
+# pair.lane.tune.rounds. The rounds taken in turns. Source: ds4_model.cu:8104 at 390304d6 (kRounds 5). CARRIED.
+pair.lane.tune.rounds 5
+# pair.lane.tune.calls. The timed calls of one round (even: the median of the 2 middle ones). Source: ds4_model.cu:8104 at 390304d6 (kCalls 8). CARRIED.
+pair.lane.tune.calls 8
+# pair.lane.tune.gain. The least gain of a set over the base (a fraction). Source: ds4_model.cu:8098 at 390304d6 (kLaneGain 0.05). CARRIED.
+pair.lane.tune.gain 0.05
+# pair.lane.tune.warm_ms. The busy time before the rounds. Source: ds4_model.cu:8147 at 390304d6 (busy(100)). CARRIED.
+pair.lane.tune.warm_ms 100
+# pair.lane.tune.busy_ms. The busy time before each timing. Source: ds4_model.cu:8154 at 390304d6 (busy(30)). CARRIED.
+pair.lane.tune.busy_ms 30
+# pair.lane.tune.rest_ms. The rest before each timing: the workers of the last set sleep (they spin 20 ms after their last job). Source: ds4_model.cu:8152 at 390304d6 (sleep_for 25 ms). CARRIED.
+pair.lane.tune.rest_ms 25
+# ---- U-ADAPT-CORE-2 (15 Dec 2026): the 7 remaining core policy rows (EXECUTION-PLAN.md:458). State CARRIED = the value of the old code, moved to a row with no new measurement.
+# pair.arena.os_reserve_*. The OS RAM reserve of arena_admit and arena_fit (clamped to [min_mib, max_mib] on ram_avail * frac). Source: one_place.hpp:1280,1301 (2 GiB, 4 GiB, ram_avail / 4; ink_runner.cuh:293-300). CARRIED.
+pair.arena.os_reserve_min_mib 2048
+pair.arena.os_reserve_max_mib 4096
+pair.arena.os_reserve_frac 0.25
+# pair.serve.top_k_default and pair.serve.last_n_default. Default top-K and penalty window of SampleOpts.
+# top_k_default. Source: one_sample.hpp:28 (ink_serve.h:67, top_k = 64). CARRIED.
+pair.serve.top_k_default 64
+# last_n_default. Source: one_sample.hpp:33 (ink_serve.h:72, last_n = 64). CARRIED.
+pair.serve.last_n_default 64
+# sample_order. The order of the cut of the sampler (core/one_sample.hpp cut_top_k), optional row, 1 or 2. 1 = the core order. Qwen4 has no old Inkling2 order: the value stays the core order until a card leg says otherwise (Q4 sampled identity leg).
+pair.serve.sample_order 1
+# pair.heat.*. The heat decay half-life (decay = 2^(-1/half_life)), confidence horizon and reclaim swap cap of ExpertHeat and VmmPool. Source: one_vmm_pool.hpp:48-50,269 (32, 128, 32). CARRIED.
+pair.heat.half_life_tokens 32
+pair.heat.conf_tokens 128
+pair.heat.max_swaps_per_reclaim 32
+# pair.route.max_stage is ABSENT on purpose (ruling FABLE-Q4-STAGEQ-1300 section 3; ASTRA-STAGEQ-r0.md: stage 64 top1 134/142 against the 32K all-on-card reference, bar 138/142, FAIL; stage off 133/142). A missing row gives max_stage 0 by design (engine/src/qwen4/qwen4_family_step.hpp:41-42, :46, :57, :67): the open reserves no stage ring (qwen4_family_exp.hpp:287-293). The pilot adds the row again when a valid reference passes. Measured with stage 64 at 409600: 19.57 tok/s (box-steps-16dec-final/pull-s1f-10a-stage/results/job.log:15); stage off at 409600 is not measured (the scorer fallback is 7.0 tok/s: kit-q4-10a-probe/q4_10a_stage_score.py:143).
+# U7 (16 Dec 2026; unit U7 Q4-TOKEN, CORE-REDESIGN-14dec.md section 4.4 / row U3, U7): the 5 start-probe control rows of strata::one::rate::rows_read (core/one_rate.hpp:48-65). CARRIED from tag ds-stream-lane-14dec (5438bda) engine/src/dsv41/ds4_model.cu:13541 (rounds = 5), :13542 (reps = 4), :13539 (warm_ms = 50.0), :13702 (tol = 0.35), :13289 (gain = 0.03); matching engine/tests/one/e4/RATE.sh:79-83. The pair rate outcomes (pair.rate.k.*) are measured dynamically by the core probe when pair.route.max_stage > 0; no rate outcome is hardcoded here.
+pair.rate.rounds 5
+pair.rate.reps 4
+pair.rate.warm_ms 50
+pair.rate.tol 0.35
+pair.rate.gain 0.03
+# ---- Q4-DRAFT-ROWS (15 Dec 2026; unit of plan row 24 Q-KIT, first slice, and of row 32 U-ADAPT-CORE: the cap 4096 of win_cap is a data row): the 6 rows that one_main.cpp reads when STRATA_ONE_DRAFTER names the kind mtp-q4 (the drafter block, one_main.cpp:555-606; win_cap at :574, the others at :579 and :593-596). The 4 more rows of that block are the facts m.reserve.m_forest_cap (present) and m.drafter.tap_* (src/qwen4/gen/qwen4.model-facts.txt). Without them the start stopped with "[one-fault] ONE_MAIN: the row pair.draft.win_cap is missing" (reviews/BOX-SMOKE6-r0.md section 5). The tests/one/e4/Q-DRAFT-ROWS.sh test reads the key list from the source and checks each value against the bounds of the source line.
+# win_cap. Source: the head window of the Qwen4 family is m.reserve.m_forest_cap rows (qwen4_family_step.hpp:215: HeadState(..., d.m_forest_cap, ...)), and one verify launch holds at most pair.kernel.verify_max_t and pair.kernel.qsa_attn_max_slots rows (lines 21 and 23 above, 8 each); the old chain took the same number (cfg.win_cap = kVerifyMaxT of the card build, qwen4_mtp.cuh:339 at bb3fd89); state DERIVED (the smallest of the 3 caps). The core takes 2 .. 4096 (one_main.cpp:574).
+pair.draft.win_cap 8
+# max_draft. Source: the window holds the anchor row and at most win_cap - 1 draft rows; one_chain.hpp:370 cuts the depth of a chain to win_cap - 1, so a higher value cuts nothing and a lower value would cut the window; the same rule as the DeepSeek row (win 16 minus the anchor = 15); state DERIVED = win_cap - 1. The live depth is the profile row SET|STRATA_ONE_DRAFT_NODES|4 (one-profile.txt:90, d = 3, PROVISIONAL), below this cap.
+pair.draft.max_draft 7
+# head_tree. A draft round needs this many positions of room at the end of the context; near the end the core does plain steps (the greedy tokens are the same). Source: max_draft + 1, the smallest value that the core accepts (one_serve_draft.hpp:77-79 DraftConfig::valid); the same rule as the DeepSeek row (pair-msi-stealth16-a1vig-ds.txt:59); state DERIVED.
+pair.draft.head_tree 8
+# head_fused. The same room for a forest round (one_serve_draft.hpp:147). Source: max_draft + 1, as head_tree (DraftConfig::valid; the DeepSeek row, pair-msi-stealth16-a1vig-ds.txt:60); state DERIVED.
+pair.draft.head_fused 8
+# forest. Source: none. SEED 0 = no forest round (the core runs a drafted round for 1 active slot and a plain pass for 2 or more: one_serve_draft.hpp:143). The reason: no Qwen4 run of a drafter exists on any commit (reviews/MERGE5-r0.md:118), and the rows of a forest verify pass for the 7 + 1 rows of this card are a multisession measure. Same value as the Inkling2 default (pair-msi-stealth16-a1vig-ink.txt:115); state SEED, class OUTSIDE. To be replaced by the multisession drafter legs of the lever batches of Q-PILOT (milestone M7).
+pair.draft.forest 0
+# read_first. 1 = while fewer than 2 slots can draft and a slot reads its prompt, run ONE plain pass for all slots, so every reading slot moves toward a forest round (commit 419b3630, one/sw-fix13, multi-slot Qwen4 MTP drafting). Only Qwen4 sets 1; DeepSeek and Inkling2 carry the old rule 0. CARRIED from 419b3630.
+pair.draft.read_first 1
+# verify_tok_b. Source: the bytes of verify scratch for one row = vocab x 4 + hc_dim x 4 (the old chain: d.vocab * 4 + d.hc_dim() * 4, qwen4_mtp.cuh:177 at commit bb3fd89; the family dims are facts vocab_size 248320, hc.count 4 and hidden_size 2048: 4 x (248320 + 4 x 2048) = 1026048); state DERIVED. The row m.reserve.verify_tok_kib, when it is given, wins over this number (one_chain.hpp:130); the test Q-DRAFT-ROWS.sh checks the formula against the facts file.
+pair.draft.verify_tok_b 1026048
+# ---- U-ADAPT-OPT (15 Dec 2026, ADAPT-AUDIT-r0.md): the policy constants of one/opt as pair rows. State CARRIED = the value of the old code, moved with no new measurement.
+# pair.pxc.*. Source: one_pxc.hpp:31-34,81,132 and one_pxc.cuh:23 (max_slots=1024, slots=128, vram_share=8, write_max_m=16, e2p_div=4, copy_blocks=64). CARRIED.
+pair.pxc.max_slots 1024
+pair.pxc.slots 128
+pair.pxc.vram_share 8
+pair.pxc.write_max_m 16
+pair.pxc.e2p_div 4
+pair.pxc.copy_blocks 64
+# pair.verify.*. Source: one_tree_cost.hpp:21-22 (STRATA_TC_REF_DEFAULT 8192, STRATA_TC_MIN_SHARE 0.5). CARRIED.
+pair.verify.ctx_ref_pos 8192
+pair.verify.min_share 0.5
+# pair.prefetch.*. Source: one_prefetch.hpp:83-86,164-165 (7/8, 307, 256, 64). CARRIED.
+pair.prefetch.decay_num 7
+pair.prefetch.decay_den 8
+pair.prefetch.hyst_q8 307
+pair.prefetch.recency_boost 256
+pair.prefetch.cooc_boost 64
+# pair.async.*. Source: one_async.hpp:32-34 (STRATA_AS_LAYERS_DEFAULT 2, STRATA_AS_TAU_DEFAULT 500, STRATA_AS_MAX_PATH 32). CARRIED.
+pair.async.layers 2
+pair.async.tau_pm 500
+pair.async.max_path 32
+# pair.df2.*, pair.lookup.lkt_max. Source: one_df2.hpp:36,167,514 (ONE_DF2_MAX_BLOCK 16, window+16, lkt offer 64). CARRIED.
+pair.df2.max_block 16
+pair.df2.ring_margin 16
+pair.lookup.lkt_max 64
+# pair.draft.max_batch. Source: one_drafter_batch.hpp:25 (STRATA_DR_MAX_BATCH 16). CARRIED.
+pair.draft.max_batch 16
+# pair.defer.max. Source: one_defer.hpp:37 (kMax 4). CARRIED.
+pair.defer.max 4
+# pair.flat_verify.rows_per_block. Source: one_flat_verify.hpp:19 (STRATA_FV_ROWS 4). CARRIED.
+pair.flat_verify.rows_per_block 4
+# pair.tcms.rows. Source: one_tcms_idx.hpp:13 (kTcmsRows 16). CARRIED.
+pair.tcms.rows 16
+# pair.lowbit.*. Source: one_lowbit.hpp:38,64,124 (max_tok 2, max_cap 8, max_layers 4096, max_experts 1024). CARRIED.
+pair.lowbit.max_tok 2
+pair.lowbit.max_cap 8
+pair.lowbit.max_layers 4096
+pair.lowbit.max_experts 1024
+# ---- E3 LANE-ROWS (16 Dec 2026): CPU lane chunk sizes from the box CPU run of lane_rb_cmd.sh (desk/qwen4/box-steps-16dec-lanerows/lanebench-lane-rb-20261216-032202.jsonl#0a3ab6905039b4c7, box-steps-16dec-lanerows/parse.out:2-7, 11 type pairs, 12 P-core threads; formal CPU job form is tools/one/calib/lane/job-q4-lane-calib.sh).
+# pair.lane.rb_gu. Source: desk/qwen4/box-steps-16dec-lanerows/lanebench-lane-rb-20261216-032202.jsonl (best rb 512 of 2 candidates 256 to 512, least sum of ms 30.184 vs 30.262 over 11 type pairs; parse.out:5-7,33). MEASURED.
+pair.lane.rb_gu 512
+# pair.lane.rb_dn. Source: desk/qwen4/box-steps-16dec-lanerows/lanebench-lane-rb-20261216-032202.jsonl (best rb 512 of 8 candidates 256 to 2048, least sum of ms 15.083 vs 15.129 over 11 type pairs; parse.out:2-4,34). MEASURED.
+pair.lane.rb_dn 512
+# ---- KEEP-ONE (17 Dec 2026, Ruling AL.2): per-slot prompt-end checkpoint rows for Qwen4.
+# pair.keep.ckpt_min_prompt. Source: CARRIED from core Keep rule (one_serve_keep.hpp:89, old ink_serve.h:752 literal 16; one host state image costs state_slot_b=96392588 B ~91.9 MiB). CARRIED.
+pair.keep.ckpt_min_prompt 16
+# pair.keep.ckpt_slots. Source: 4 per-slot L1 checkpoints hold kept-start (kShared), request tail= mark (kMark), prompt_len-1, and prompt_len simultaneously without evicting tail= (Ruling AL.1 C1, FIX-KVSHARE-R18K; one_serve_keep.hpp:934,1040). DERIVED.
+pair.keep.ckpt_slots 4
+# pair.keep.ckpt_end_skip. Source: CFIX rank 5 (MERGE-REVIEW-18DEC-r0.md:11). 0 = both saves, at prompt_len - 1 and at prompt_len (the value before the row; CARRIED). 1 = no prompt_len save when the prompt_len - 1 save of the request exists (one_serve_keep.hpp read_fed): a repeat or a continuation reads one token more, each request saves one image less. The value 1 waits for the card leg Q4 base TTFT, ckpt_end_skip 0 against 1.
+pair.keep.ckpt_end_skip 0
+# ---- KV-SHARE (17 Dec 2026, unit KV-SHARE, ruling desk/qwen4/plan/rulings/PLAN-BENCH-16dec.md section X.8): kept-start KV prefix sharing for Qwen4.
+# pair.keep.pfx_step. Source: Qwen4 paged block alignment pair.kv.align_tokens=256 (line 30 above; one_session_mem.hpp:228-230 keeps whole blocks floor(n/align); PLAN-BENCH-16dec.md:1563,1566 requires kept starts at 256 and 512). DERIVED.
+pair.keep.pfx_step 256
+# pair.keep.pfx_rungs. Source: pair-msi-stealth16-a1vig-ink.txt:79 (ink_serve.h:749 pfx_rungs=16; covers up to 4096 shared prefix tokens at step 256). CARRIED.
+pair.keep.pfx_rungs 16
+# pair.keep.pfx_tail. Source: pair-msi-stealth16-a1vig-ink.txt:81 (ink_one_pfx.h:24 kTail=2 tokens left unread at prefix match). CARRIED.
+pair.keep.pfx_tail 2
+# pair.keep.pfx_keep_max. Source: X.8.3 item 6 room rule (one_main.cpp:669; at 8K context one kept-start host image is state_slot_b=96392588 B ~91.9 MiB, so 4 kept entries cost <=368 MiB host RAM). DERIVED.
+pair.keep.pfx_keep_max 4
+# pair.keep.pfx_budget_mib. Source: X.8.3 item 6 room rule (one_session_mem.hpp:63, one_prefix.hpp:77-86; at kv_pos_b=22528 B and align=256, 1 KV block=5767168 B=5.5 MiB, so 48 MiB holds up to 8 kept blocks inside 96 MiB pool range). DERIVED.
+pair.keep.pfx_budget_mib 48
+# pair.keep.pfx_pin_min. Source: pair.kv.align_tokens=256 (line 30 above; paged KV keeps whole aligned blocks so pin below 256 cannot keep a block; KEEPREVIEW N2). DERIVED.
+pair.keep.pfx_pin_min 256
+# ---- I-09-10 (LEVER-MATRIX I-09 and I-10): the Qwen4 expert lending and swap cache rows were removed by Q4DEAD (dead rows, no reader). Wire them again in the core when I-09 and I-10 are done for Qwen4.
+# ---- I-07 PARK-ROWS (17 Dec 2026, LEVER-MATRIX I-07, O-08.1): the 8 session park rows (pair.park.*) read by one_main.cpp (R_PARK_* rows). State CARRIED = Qwen4/program defaults with no new measurement (one_main.cpp calls paged_park_port for paged KV; the old skip of ParkStore for paged KV on bac34e95 is gone; FIX-17 FABLE-FIX17-Q1 one_admit.hpp RAM/SSD budget accounting open).
+# pair.park.cap_mib. Disk conversation cache default cap in MiB (0 = off). Source: one_main.cpp:1041-1045 (a paged KV gets its park port from keep.paged_park_port; the RAM size from the owner floor at one_main.cpp:1010-1025, Fable D2 FABLE-S2-D245-0905-RULING.md) and SW-FIX-17-r0.md:25 (FABLE-FIX17-Q1 one_admit.hpp disk/RAM budget accounting open). CARRIED.
+pair.park.cap_mib 0
+# pair.park.ram_mib. Host RAM park list cap in MiB (0 = off; -1 = size it from the LIVE free RAM, read after the model load with the core reader mem_available_bytes (core/one_store.hpp); the floor is the owner row owner.min_avail_ram_gb of the PC file, the rule of the old program #3493 with the 4 rows pair.park.auto_* below; an unknown RAM reading gives off). Source: generate.cpp:13773-13799 and conversation_memory.hpp:131-139. The old binary sized the conversation cache from the free RAM (auto), so the row is -1. OPEN ITEM FABLE-FIX17-Q1 (one_admit.hpp RAM/SSD budget accounting, LEV-Q4-PARK-r0.md:130) stays open: the core has no RAM floor check at park time. Card legs to confirm: (1) Q4 multi-conversation reuse (Reused above 0 on the second turn of each conversation, no slower decode, quality identical); (2) the pinned KV copy of the park (park d2h / unpark h2d time for each block against the pageable copy). OLD-BINARY VALUE: auto. CARRIED.
+pair.park.ram_mib -1
+# pair.park.min_tokens. Shortest conversation worth parking in tokens. Source: engine/src/program/generate.cpp:1096 (conversation_cache_min_tokens = 0; clamped to max(1, cfg.min_tokens) in core/one_park.hpp:68). CARRIED.
+pair.park.min_tokens 0
+# pair.park.oversize_keep. How many measured oversize prefixes the park store remembers (ParkConfig::oversize_keep, core/one_park.hpp). A bookkeeping bound of the oversize skip, not a speed value: the oldest prefix leaves first. 0 or no row = the store default 64. Source: the value of the old code default in one_park.hpp (DSPARK review minor 2, 19 Dec 2026), no new measurement. CARRIED.
+pair.park.oversize_keep 64
+# pair.park.auto_pct. Share in percent of the RAM above the free floor that the cache takes. Source: conversation_memory.hpp:135 (usable * 2 / 5 = 40). CARRIED.
+pair.park.auto_pct 40
+# pair.park.auto_cap_mib. The most the automatic cache takes, in MiB. Source: conversation_memory.hpp:136 (8192). CARRIED.
+pair.park.auto_cap_mib 8192
+# pair.park.auto_min_mib. A smaller automatic cache is off, in MiB. Source: conversation_memory.hpp:138 (1024). CARRIED.
+pair.park.auto_min_mib 1024
+# pair.park.auto_step_mib. The automatic cache is a multiple of this, in MiB. Source: conversation_memory.hpp:137 (256). CARRIED.
+pair.park.auto_step_mib 256

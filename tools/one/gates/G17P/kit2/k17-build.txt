@@ -1,0 +1,2 @@
+B_PKG=dsv41-one-y-r1f
+B_SET=adopted-set.dsv41.smoke.env

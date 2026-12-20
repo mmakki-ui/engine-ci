@@ -1,0 +1,337 @@
+FORM|one-pair-1
+KEY|msi-stealth16-a1vig
+KIND|ink
+JOB|legacy-records
+PROBES|lane,route,split
+RECORD|calib-route-1.jsonl|55ff0d2da1cbee86
+VAL|pair.route.cpu_gbps|18.661|GB/s|calib-route-1.jsonl
+VAL|pair.route.cpu_row_ms|0.112001|ms|calib-route-1.jsonl
+VAL|pair.route.stage_copy_gbps|338.724|GB/s|calib-route-1.jsonl
+NOVERDICT|pair.lane.*|lane|fewer than 2 values (sources: *lanebench*.jsonl)
+NOVERDICT|pair.vsplit|split|no record with this value (sources: calib-split-*.jsonl)
+VAL|pair.route.t_link_ms|0.519491|ms|route_probe_t6.py fit of ink-calib-lane-2 route-legs k1,k5,k10: 2292 steps, 15 groups, R2 0.936, t-stat 182
+VAL|pair.route.t_card_ms|0.00433337|ms|route_probe_t6.py fit of ink-calib-lane-2 route-legs k1,k5,k10: t-stat 12.2
+VAL|pair.lane.ref_bytes|4040079|bytes|route_probe_t6.py: freed MiB / experts of the demote lines of ink-calib-lane-2 route-legs
+VAL|pair.route.cpu_open_ms|0.196|ms|engine-model.json:2110 cpu_open 0.196 ms a ring [C routecal]; the fit of ink-calib-lane-2 64k-cpu legs gave 0.0732 +- 0.0511 (t-stat 1.4, below the gate 3.0)
+pair.lane.row 0.519491,3.38724e+08,0.00433337,0.196,1.8661e+07,0.112001,1.74593
+pair.lane.ref_bytes 4040079
+pair.kv_fmt_min_ctx 16385
+# ---- U10f (FABLE-PLAN-2040 19.12 U10f, step 10 f): the 3 route rows as pair facts. The lines above are the box file of record,
+#      /data/apps/inkling2/pc/pair-msi-stealth16-a1vig-ink.txt (sha256 prefix 762f88ee6e25cce6, ssh read 5 Dec 2026), copied as they are.
+# Profile rows (one-profile.u10f.rows.txt) read these facts into STRATA_ONE_PAIR_INPL, STRATA_ONE_PAIR_PAR, STRATA_ONE_ROUTE_TABLE.
+# pair.route.inpl_row = "r_inpl,o_sync". r_inpl in bytes a ms. Source: box /data/apps/one-engine/p1/results/inpl-probe-1/inpl.word (ssh read 5 Dec 2026): LEV_B1_INPL="1.22707e+07,0.007631".
+pair.route.inpl_row 1.22707e+07,0.007631
+# pair.route.par_row = "o_sync,par_h". o_sync 4.62 ms a step, par_h 0.468 from ONE point (128K): a prior. Source: FABLE-PLAN-2040.md:724 and route-par/route_par_test.cpp:70.
+pair.route.par_row 4.62,0.468
+# pair.route.table_row = "noise_frac|ctx:k_card:rows,...". ctx = upper bound of max_ctx in positions (the N2 legs run --max-context 32768: ink_fin7d_job.sh:340; 64K 65536; 128K 131072).
+# k_card ms a step of the class: N2 30.00, 64K 35.22, 128K 94.74 (route_par_test.cpp:77-82). rows = mean M of the link legs with M >= 2 (route_par_steps.csv: n2 6.86, 64k 6.00, 128k 6.50; awk of link rows with M>=2, 828, 1182, 10 steps).
+# noise_frac 0.20 is CHOSEN, not measured (route_par_test.cpp:73). An 8K leg takes the first class (UNVERIFIED: no 8K row of k_card).
+pair.route.table_row 0.20|32768:30.00:6.86,65536:35.22:6.00,131072:94.74:6.50
+# ---- U-B3a-4 (B0-59, DYNRES-DESIGN.md 2.1): the 4 KV plan sizes as pair facts, read by core/one_place.hpp one_place_{align_tokens,reserve_tokens,grow_quantum,read_m}.
+#      CARRIED: the v16 values (cuda/ink_e2_plan.hpp kAlignTokens 256, kReserveTokens 256, kGrowQuantum 1024 [placeholder], kReadM 16); no new measurement. B4 CS2 replaces them with measured rows.
+pair.kv.align_tokens 256
+pair.kv.reserve_tokens 256
+pair.kv.grow_quantum_tokens 1024
+pair.kv.read_m_max 16
+VAL|pair.kv.align_tokens.state|CARRIED
+VAL|pair.kv.reserve_tokens.state|CARRIED
+VAL|pair.kv.grow_quantum_tokens.state|CARRIED
+VAL|pair.kv.read_m_max.state|CARRIED
+# ---- U-B3a-4d (RULING-B3A-GATE3.md 3c, 8 Dec 2026): the 6 pair rows of the dynamic card reserve (DYNRES-DESIGN.md 2.1, read by core/one_place.hpp one_reserve_rows_load).
+#      DERIVED: reserve_from_trace.py derive-dyn on the stored K2 traces of r1j (R/x5/KR/run1: f8k 88.0, fn2 248.0, fn4 246.0 MiB; U-B3A-4-REPORT.md:39; DYNRES-DESIGN.md:85-90, :178). No new measurement. U-B3a-4i (ESC-G5-FAIL 2.4 items 6 to 8, 10 Dec 2026): slot_mib 160 -> 208, derive-dyn on the 4 N=1 legs and 6 legs with slots=2 (KR fn2 248.0, KR fn4 246.0, run 4 n2 246.0 and n4 301.8, run 5 n2 248.0 and n4 286.0; 301.8 - 96 = 205.8, next multiple of the quantum 8 = 208).
+#      B4 CS2 replaces them with rows measured on this package. With base 88 the closed form gave 104 MiB at N=1 (C 8K) and 264 MiB at N=2 (dyn_reserve_test.cpp:217-219 keeps the test pair with base 88). With base 96 (next comment) and slot 160 it gave 112 MiB at N=1 and 272 MiB at N=2; with slot 208 (U-B3a-4i) it gives 112 MiB at N=1 and 320 MiB at N=2 (snap_two_tu_test.cpp:60-61).
+#      U-B3a-4f (RULING-B3A-GATE4.md 4 item 2, 8 Dec 2026): base_mib 88 -> 96. derive-dyn on all N=1 legs: r1j f8k 88.0, q4b run 4 B1 80.0, cut8 90.0, k128 12.0 (U-B3a-4f-G4 legs); max 90.0, next multiple of the quantum 8 = 96.
+pair.reserve.base_mib 96
+pair.reserve.slot_mib 208
+pair.reserve.graph_cap_slots 2
+pair.reserve.ctx_base_tok 32768
+pair.reserve.ctx_step_mib 0
+pair.reserve.swap_guard_mib 16
+VAL|pair.reserve.base_mib.state|DERIVED
+VAL|pair.reserve.slot_mib.state|DERIVED
+VAL|pair.reserve.graph_cap_slots.state|DERIVED
+VAL|pair.reserve.ctx_base_tok.state|DERIVED
+VAL|pair.reserve.ctx_step_mib.state|DERIVED
+VAL|pair.reserve.swap_guard_mib.state|DERIVED
+#      FIX-DSPARK-RES (ESC-g2hooks-q4-reader-RULING.md section 3 Option B, 17 Dec 2026): DERIVED across all stored dspark legs (fin-r18k-g2-hooks-20261217-190741/dsA 124.0 MiB, dsB 132.0 MiB; smoke6-1/T7b 112.0 MiB, smoke6-2/T7b 120.0 MiB): max(132.0) + 2 MiB pool chunk = 134.0 MiB, rounded up to 8 = 136 MiB (reserve 152 MiB at S=1 with swap_guard 16).
+pair.reserve.base_mib.dspark 136
+VAL|pair.reserve.base_mib.dspark.state|DERIVED
+# ---- E34-FIX F1 (E34-WAVE2-r1-opus section 2.3, 11 Dec 2026): the 7 serve rows of the core sampler and loop test. one_main.cpp REQUIRES them (exit 2 with the row name); the core has no fallback file.
+#      CARRIED: the values of the old code (engine/src/inkling2/ink_serve.h at 7b356ed); no new measurement. The same 7 values stand in the Qwen4 pair file (pair-msi-stealth16-a1vig-q4.txt). This file is the Inkling2 copy of the box file of record plus the U10f, U-B3a-4 and E34-FIX rows.
+# top_k_cap. Source: ink_serve.h:123 and :197 (std::min(V, 128)).
+pair.serve.top_k_cap 128
+# finite_stride. Source: ink_serve.h:163 (i += 67).
+pair.serve.finite_stride 67
+# loop_min_len. Source: ink_serve.h:259 (n < 96).
+pair.serve.loop_min_len 96
+# loop_max_period. Source: ink_serve.h:260 (period <= 32).
+pair.serve.loop_max_period 32
+# loop_short_period. Source: ink_serve.h:261 (period <= 4).
+pair.serve.loop_short_period 4
+# loop_short_reps. Source: ink_serve.h:261 (24 repeats for a short period).
+pair.serve.loop_short_reps 24
+# loop_long_reps. Source: ink_serve.h:261 (10 repeats for a longer period).
+pair.serve.loop_long_reps 10
+# ---- U2b PORT-BIND (RULING-ISEAM-HOLES.md section 3, 11 Dec 2026): the 4 lever rows of binary L (the one main). CARRIED: the values of the old binary q4f in gate run 6 (desk/qwen4/gate-run6/q4-b3a-gate-6-20261210-135313, G6); no new measurement.
+#      The row names are the names of the core for each family (one_main.cpp:131 and :137-139). The old binary and binary P take the PFX state from the switch INK_PFX (one-profile.txt:31, SET|INK_PFX|1); binary L takes it from these rows.
+# card_tok. The card token lever INK_H1 is OFF in gate run 6: code default 0 (ink_trace.h:637); no SET row in one-profile.txt; no row in the kit files; no "INK_H1" record in the 14 .err files of G6.
+pair.serve.card_tok 0
+# pfx_step. The old step is the chunk, 512 (ink_serve.h:499-503; the chunk default is ink_backend.h:21). G6/A1/fresh.err:91 shows the first rung at pos 512. The row 0 would mean no shared start.
+pair.keep.pfx_step 512
+# pfx_rungs. Source: ink_trace.h:1152 (env_int("INK_PFX_RUNGS", 1, 64, 16)); the kit files hold no INK_PFX_RUNGS row; G6/A1/fresh.err holds 16 rung records. The row 0 would mean no rung.
+pair.keep.pfx_rungs 16
+# pfx_tail. Source: ink_serve.h:1643 (prefill_pos + 2 <= prompt_len) and ink_one_pfx.h:24 (kTail = 2). The row 0 would keep a rung that the old code refuses.
+pair.keep.pfx_tail 2
+# ---- KEEP-ONE stage 4 (17 Dec 2026, Ruling AL.1 C1/C2, AL.2): Inkling2 moves from family PfxShare to core Keep::bind_park_share.
+# pair.keep.ckpt_slots. Source: single prompt-end checkpoint per slot (Ruling AL.1 C1, AL.2; absent = 1). CARRIED.
+pair.keep.ckpt_slots 1
+# pair.keep.pfx_keep_max. Source: ink_trace.h:1152 (INK_PFX_RUNGS = 16 rungs kept in host RAM). CARRIED.
+pair.keep.pfx_keep_max 16
+# pair.keep.pfx_budget_mib. DERIVED (ESC-g2id3-speed-reserve-0812 section 1.7): 16 rungs pos 512..8192 measure 99.7..499.7 MiB (sum 5835.2 MiB, 0.0 MiB image growth) identically in 14 Dec REF (q4-g2-id1-1-20261214-083123/cut8/q4-g2-id1-1-r1-measure-greedy.err:97-142, unbounded pfx_rungs_) and 18 Dec CUR (fin-rfin7-g2-id3-20261218-074823/{cut8,k128}/fin-rfin7-g2-id3-r1-measure-greedy.err:149-215), plus +241.9 MiB df2_buf (3x 80.6 MiB in fin-rfin7-g2-id3/B1/fresh.err, pfx_saves=3) = 6077.1 MiB -> next 8-MiB quantum 6080 MiB (fits host RAM guard on 61.27 GiB pc-gate with owner.min_avail_ram_gb=6.0 and os_reserve_max_mib=4096).
+pair.keep.pfx_budget_mib 6080
+VAL|pair.keep.pfx_budget_mib.state|DERIVED
+# pair.keep.pfx_pin_min. Source: terminal/serve/server.py:1717 (any positive pin=<pos> accepted; core limit_take stops prefill at exact pos before park_rung_; KEEPREVIEW N2). CARRIED.
+pair.keep.pfx_pin_min 1
+# ---- U6 CORE-ROWS (RULING-ILOOP-FINDINGS.md section 2, 11 Dec 2026): the read chunk of binary L. CARRIED: the value of the old binary q4f in gate run 6 (G6 = desk/qwen4/gate-run6/q4-b3a-gate-6-20261210-135313); no new measurement.
+# read_chunk. Source: the code default `int chunk = 512;` (ink_backend.h:21); the INFO line of the old binary says chunk=512 (G6/n2/n2.out:1); its progress lines step by 512 (G6/n2/n2.out:24-26, PP 512, PP 1024, PP 1536). Without this row the core reads with the row m.reserve.m_forest_cap (32 for Inkling2), a different lever (it sizes memory).
+pair.serve.read_chunk 512
+# ---- U8 SEAM-ROWS (ILOOP-GROUP-r0-opus F1 and F2, 11 Dec 2026): the 2 Keep rows of the old binary that U2b did not carry. CARRIED: the values of the old binary q4f in gate run 6 (G6 = desk/qwen4/gate-run6/q4-b3a-gate-6-20261210-135313); no new measurement.
+#      The core reads them by exactly these names (one_main.cpp:137 and :141, KeepConfig::ckpt_min_prompt and KeepConfig::max_defer). A row that is not there reads 0 = OFF (one_serve_keep.hpp:293 and :297).
+# ckpt_min_prompt. Source: ink_serve.h:780 (rq.prompt_len >= 16, a literal of the old loop, always on); state CARRIED; G6/n2/n2.err holds 27 ckpt_save and 16 ckpt_restore records. The row 0 (or no row) would save no prompt checkpoint.
+pair.keep.ckpt_min_prompt 16
+# max_defer. Source: ink_swapmod.h:24 and ink_swapdr.h:22 (kMaxDefer = 64: the request lines that wait while a swap drains); state CARRIED. The row 0 (or no row) would answer ERR busy at once during a swap.
+pair.keep.max_defer 64
+# ---- U12 SEED-ROW (box rehearsal 11 Dec 2026 21:06, log q4-g2-id2-1-REH-20261211-210605.log line 35): the 1 required serve row that the core table kRows holds and the file did not. CARRIED: the value of the old binary; no new measurement.
+#      The core reads it by exactly this name (one_main.cpp:129, R_SEED) and gives it to Slots (one_main.cpp:444); Slots uses it for a request that sends seed 0 or no seed (core/one_serve_slots.hpp:263). A row of the real file is read with the other rows: a second row of the same name would replace the first (strata_oc_set, core/one_calib.hpp:71).
+# seed. Source: ink_serve.h:634 (rq.rng.seed(pg.s.seed ? pg.s.seed : 20261121ULL): a request with seed 0 or none uses 20261121; the request key seed is read at ink_serve.h:360); state CARRIED. The core range of the row is 1 .. 9e15.
+pair.serve.seed 20261121
+# ---- U16 ANTI-LOOP-ROW (ID3-REST-r0.md H2, row S56, 14 Dec 2026): the optional serve row that turns the repetition test ON. CARRIED: the default of the old binary; no new measurement.
+#      The core reads it by exactly this name (one_main.cpp:132, R_ANTI_LOOP; StepConfig::anti_loop at one_main.cpp:366) and Step::loop_hit tests it (core/one_serve_step.hpp:152). A row that is not there reads 0 = the test OFF.
+# anti_loop. Source: ink_serve.h:486 (ServeConfig::anti_loop = true; the tests at :1342, :1431, :1498, :1695); only the flag --no-anti-loop turns it off (ink_main.cpp:683-684) and no leg of the kits passes it; state CARRIED. The numbers of the test are the 5 pair.serve.loop_* rows above.
+pair.serve.anti_loop 1
+# ---- U14 I-SER (RULING-L-DPSSER.md 11 Dec 2026, binary L fault of the n2 leg: no serial slice in the plan hook): the 2 rows of the serial slice (core SchedPlan, unit U13, one_main.cpp table). CARRIED: the values of the old code; no new measurement.
+#      The seam (ink_one_seam.h sched_rows_from) writes the EFFECTIVE value of both rows into the pair file copy that the one main reads: ser = 1 only when the old test ink_serve.h:1090 holds (ink_trace::dpsser() && !backend.msf_active() && P > 1), else 0. The rows below are the policy and the default of this pair.
+# ser. Source: ink_one_sched.h:26 (the policy row ONE_SCHED_SER), :33 (it sets INK_DPSSER 1) and :46 (auto_ser 1: serial is the Inkling2 choice of auto); the old loop runs the slice under ink_serve.h:1090; state CARRIED. The row 0 (or no row) with a backend in the one-slot form is a start fault that names the row.
+pair.sched.ser 1
+# ser_slice. Source: ink_trace.h:1124 (INK_DPSSER_SLICE, default 0 = the slice ends at the request end; ink_serve.h:1092 reads it); the box legs set no INK_DPSSER_SLICE (the kit files hold no such row); state CARRIED. The switch INK_DPSSER_SLICE above 0 wins over the row.
+pair.sched.ser_slice 0
+# ---- U-WRAP (ID-3, RULING-ID3-UNITS.md 14 Dec 2026, sections 3 and 4.2): the 4 rows of the drafter of the fused path (the DFlash2 drafter of Inkling2 enters the core through the port calls fused_step and fused_forest). CARRIED: the values of the old binary; no new measurement.
+#      The core reads them by exactly these names (one_main.cpp, the drafter block); the rows are read only when a drafter kind is on (STRATA_ONE_DRAFTER). The core needs head_tree and head_fused above max_draft.
+#      The seam (ink_one_seam.h sched_rows_from) writes the EFFECTIVE pair.sched.keep and pair.draft.forest into the pair file copy ONLY when the backend MSF is active; the row pair.draft.forest below is the default 0 (no forest).
+# max_draft. Source: ink_cuda_backend.cu:1708 (max_nodes = min(12, tree_cap)) and :1796 (out_drafted = tr.M - 1): a fused step drafts at most 12 - 1 = 11 nodes; state CARRIED. UNVERIFIED for tree_cap below 12 and with the switches INK_PLN or INK_TREE_M on (:1708 then takes tree_cap).
+pair.draft.max_draft 11
+# head_tree. Source: ink_serve.h:1389 (rq.cur_pos + 12 < eff_max_ctx: the room of the fused step); the old entry test uses 8 (ink_serve.h:1385), but with a room between 8 and 12 the old loop makes no draft under DFlash2 (ink_serve.h:1389 is false and ink_cuda_backend.cu:1612 gives 0), so 12 gives the same passes; state CARRIED.
+pair.draft.head_tree 12
+# head_fused. Source: ink_serve.h:1284 (rq.cur_pos + 12 >= eff_max_ctx: the slot is not in the forest set; the same room as the fused step of one slot, ink_serve.h:1389); state CARRIED.
+pair.draft.head_fused 12
+# forest. Source: ink_serve.h:1278 (k_cap = min(P, msf_k())); the default is 0 = no forest (a start with MSF off); the seam writes min(P, msf_k()) when the backend MSF is active; state CARRIED.
+pair.draft.forest 0
+# ---- E5 unit DRAFT (desk/qwen4/plan/rulings/ONE-MOVES-14dec.md section 4, 14 Dec 2026): the 2 values of the cost rule of the DSpark draft length
+#      (one/opt/one_dspark.hpp pick_len), read by open_dspark (ink_one_dr.h) when the dspark object opens. CARRIED: the constants of the old binary; no new measurement.
+# len_a. Source: ink_cuda_backend.cu:1646-1658 (the length nd maximizes (1 + the sum of the joint survival) / (1 + 4.2 * (1 - (15/16)^(nd+1)))); state CARRIED.
+pair.draft.len_a 4.2
+# len_r. Source: the same lines; 15/16 = 1 - 8/128 (top 8 of 128 experts); state CARRIED.
+pair.draft.len_r 0.9375
+# ---- U-ADAPT-CORE (15 Dec 2026, ADAPT-AUDIT-r0.md section 3.4): the policy values that the core held as constants, now data rows. State CARRIED = the value of the old code, moved to a row with no new measurement (a measure replaces the row; Mo O-08: not hardcoded, dynamic for each model and PC). A pair that has no row reads 0 in the part that needs it.
+# pair.store.min_gb. The least store that is worth a RAM tier of the experts. Source at 495c642c: one_store_cap.hpp:31 (min 4.0), ds4_model.cu:7612 and :7635 (the 4.0 of one_store_cap_gb). CARRIED.
+pair.store.min_gb 4
+# pair.lane.threads_max. The most lane threads when the PC has no P-core list. Source: one_lane_env.hpp:27 (std::min(16, ...)), the Inkling2 start ink_hybrid.cuh. CARRIED.
+pair.lane.threads_max 16
+# pair.vram_guard.*. The band and the steps of the VRAM guard. Source: one_vram_guard.hpp:35 (low 192, target 352, high 512 MiB, period 500 ms), :59-60 (step 256 MiB, dwell 3000 ms, gap 1000 ms, quiet 5000 ms). CARRIED.
+pair.vram_guard.low_mib 192
+pair.vram_guard.target_mib 352
+pair.vram_guard.high_mib 512
+pair.vram_guard.max_reclaim_step_mib 256
+pair.vram_guard.period_ms 500
+pair.vram_guard.reclaim_dwell_ms 3000
+pair.vram_guard.reclaim_step_gap_ms 1000
+pair.vram_guard.quiet_after_pressure_ms 5000
+# pair.cache.*. The form default of the LRU region (experts a layer) and of the recent slots (a layer) of the cache form. Source: one_cache.hpp:64-65 (ONE_CACHE_LRU_K 8.0f, ONE_CACHE_RECENT_N 32.0f). CARRIED.
+pair.cache.lru_k 8
+pair.cache.recent_n 32
+# pair.kv.pool_floor_mib. The free card memory that the KV pool keeps. Source: one_kv.hpp:128 (STRATA_KV_POOL_FLOOR_DFLT 256 MiB, upstream). CARRIED.
+pair.kv.pool_floor_mib 256
+# pair.lane.spin_us. The time that a lane worker spins before it sleeps. Source: one_lane.hpp:156 and one_lane_pool.hpp:73 (spin_us = 200). CARRIED.
+pair.lane.spin_us 200
+# pair.lookup.gate_decay. The first decay of the lookup gate. Source: one_lookup.hpp:201 (h->decay = 0.75). CARRIED.
+pair.lookup.gate_decay 0.75
+# pair.store.*. The defaults of the core store. Source: one_store.hpp:76-93 (threads 8, floor 8ull << 30, decay 0.97f, decay_every 240, reserve 192). CARRIED.
+pair.store.threads 8
+pair.store.floor_mib 8192
+pair.store.decay 0.97
+pair.store.decay_every 240
+pair.store.reserve_slots 192
+# pair.prefix.radix_grain. The grain of a radix branch point of the prefix cache (the switch STRATA_ONE_PFX_RADIX_GRAIN wins). Source: one_prefix.hpp:123 of f3591e1f (no switch value gave 64). CARRIED.
+pair.prefix.radix_grain 64
+# ---- U-DS-LANE-CFG (15 Dec 2026, rows DS-009 to DS-012): the constants of the CPU lane tuning (tune_lane) as data rows. State CARRIED = the value of the old code, moved to a row with no new measurement (a measure replaces the row; Mo O-08: not hardcoded, dynamic for each model and PC). A row that is missing turns the tuning off (core/one_lane.hpp tune_rows).
+# pair.lane.tune.per. The experts of one probe call. Source: ds4_model.cu:8104 at 390304d6 (kPer 4). CARRIED.
+pair.lane.tune.per 4
+# pair.lane.tune.sets. The most sets of experts that the probe goes round. Source: ds4_model.cu:8104 at 390304d6 (kSets 6). CARRIED.
+pair.lane.tune.sets 6
+# pair.lane.tune.rounds. The rounds taken in turns. Source: ds4_model.cu:8104 at 390304d6 (kRounds 5). CARRIED.
+pair.lane.tune.rounds 5
+# pair.lane.tune.calls. The timed calls of one round (even: the median of the 2 middle ones). Source: ds4_model.cu:8104 at 390304d6 (kCalls 8). CARRIED.
+pair.lane.tune.calls 8
+# pair.lane.tune.gain. The least gain of a set over the base (a fraction). Source: ds4_model.cu:8098 at 390304d6 (kLaneGain 0.05). CARRIED.
+pair.lane.tune.gain 0.05
+# pair.lane.tune.warm_ms. The busy time before the rounds. Source: ds4_model.cu:8147 at 390304d6 (busy(100)). CARRIED.
+pair.lane.tune.warm_ms 100
+# pair.lane.tune.busy_ms. The busy time before each timing. Source: ds4_model.cu:8154 at 390304d6 (busy(30)). CARRIED.
+pair.lane.tune.busy_ms 30
+# pair.lane.tune.rest_ms. The rest before each timing: the workers of the last set sleep (they spin 20 ms after their last job). Source: ds4_model.cu:8152 at 390304d6 (sleep_for 25 ms). CARRIED.
+pair.lane.tune.rest_ms 25
+# ---- U-ADAPT-CORE-2 (15 Dec 2026): the 7 remaining core policy rows (EXECUTION-PLAN.md:458). State CARRIED = the value of the old code, moved to a row with no new measurement.
+# pair.arena.os_reserve_*. The OS RAM reserve of arena_admit and arena_fit (clamped to [min_mib, max_mib] on ram_avail * frac). Source: one_place.hpp:1280,1301 (2 GiB, 4 GiB, ram_avail / 4; ink_runner.cuh:293-300). CARRIED.
+pair.arena.os_reserve_min_mib 2048
+pair.arena.os_reserve_max_mib 4096
+pair.arena.os_reserve_frac 0.25
+# pair.serve.top_k_default and pair.serve.last_n_default. Default top-K and penalty window of SampleOpts.
+# top_k_default. Source: one_sample.hpp:28 (ink_serve.h:67, top_k = 64). CARRIED.
+pair.serve.top_k_default 64
+# last_n_default. Source: one_sample.hpp:33 (ink_serve.h:72, last_n = 64). CARRIED.
+pair.serve.last_n_default 64
+# sample_order. The order of the cut of the sampler (core/one_sample.hpp cut_top_k), optional row, 1 or 2. 2 = the order of the old Inkling2 binary (7ac71f77 ink_serve.h:122-150): top-K, temperature, min-p, top-p; top_k <= 0 gives K = 1. CARRIED from the old binary; card leg: Ink sampled identity (g2-id1-kr, if it samples).
+pair.serve.sample_order 2
+# pair.heat.*. The heat decay half-life (decay = 2^(-1/half_life)), confidence horizon and reclaim swap cap of ExpertHeat and VmmPool. Source: one_vmm_pool.hpp:48-50,269 (32, 128, 32). CARRIED.
+pair.heat.half_life_tokens 32
+pair.heat.conf_tokens 128
+pair.heat.max_swaps_per_reclaim 32
+# ---- U-ADAPT-OPT (15 Dec 2026, ADAPT-AUDIT-r0.md): the policy constants of one/opt as pair rows. State CARRIED = the value of the old code, moved with no new measurement.
+# pair.pxc.*. Source: one_pxc.hpp:31-34,81,132 and one_pxc.cuh:23 (max_slots=1024, slots=128, vram_share=8, write_max_m=16, e2p_div=4, copy_blocks=64). CARRIED.
+pair.pxc.max_slots 1024
+pair.pxc.slots 128
+pair.pxc.vram_share 8
+pair.pxc.write_max_m 16
+pair.pxc.e2p_div 4
+pair.pxc.copy_blocks 64
+# pair.verify.*. Source: one_tree_cost.hpp:21-22 (STRATA_TC_REF_DEFAULT 8192, STRATA_TC_MIN_SHARE 0.5). CARRIED.
+# pair.verify.ctx_slope_us. The us a row a 1000 positions of the tree cost line (STRATA_ONE_TREE_COST=auto reads it). Source: one_tree_cost.hpp:5-7 (0.046 ms a 1000 positions, the R4 fit). CARRIED. Card leg: the B10 tree-cost lever leg.
+pair.verify.ctx_slope_us 46
+pair.verify.ctx_ref_pos 8192
+pair.verify.min_share 0.5
+# pair.prefetch.*. Source: one_prefetch.hpp:83-86,164-165 (7/8, 307, 256, 64). CARRIED.
+pair.prefetch.decay_num 7
+pair.prefetch.decay_den 8
+pair.prefetch.hyst_q8 307
+pair.prefetch.recency_boost 256
+pair.prefetch.cooc_boost 64
+# pair.async.*. Source: one_async.hpp:32-34 (STRATA_AS_LAYERS_DEFAULT 2, STRATA_AS_TAU_DEFAULT 500, STRATA_AS_MAX_PATH 32). CARRIED.
+pair.async.layers 2
+pair.async.tau_pm 500
+pair.async.max_path 32
+# pair.df2.*, pair.lookup.lkt_max. Source: one_df2.hpp:36,167,514 (ONE_DF2_MAX_BLOCK 16, window+16, lkt offer 64). CARRIED.
+pair.df2.max_block 16
+pair.df2.ring_margin 16
+pair.lookup.lkt_max 64
+# pair.draft.max_batch. Source: one_drafter_batch.hpp:25 (STRATA_DR_MAX_BATCH 16). CARRIED.
+pair.draft.max_batch 16
+# pair.defer.max. Source: one_defer.hpp:37 (kMax 4). CARRIED.
+pair.defer.max 4
+# pair.flat_verify.rows_per_block. Source: one_flat_verify.hpp:19 (STRATA_FV_ROWS 4). CARRIED.
+pair.flat_verify.rows_per_block 4
+# pair.tcms.rows. Source: one_tcms_idx.hpp:13 (kTcmsRows 16). CARRIED.
+pair.tcms.rows 16
+# pair.lowbit.*. Source: one_lowbit.hpp:38,64,124 (max_tok 2, max_cap 8, max_layers 4096, max_experts 1024). CARRIED.
+pair.lowbit.max_tok 2
+pair.lowbit.max_cap 8
+pair.lowbit.max_layers 4096
+pair.lowbit.max_experts 1024
+# ---- U-ADAPT-INK (15 Dec 2026, ADAPT-AUDIT-r0.md:253): Inkling2 family policy constants as pair data rows. CARRIED = exact value of today's code with source file:line; no new measurement.
+# Group 1: KV auto FP8, init KV window, ws_pad, WDDM safety floor, load & hybrid reserves. Source: ink_cuda_backend.cu:247-284,536,647; ink_runner.cuh:371-379,500-504,557-558,1608,1627,1720-1729,1764-1774,3413-3415; ink_one_params.h:23. CARRIED.
+pair.kv.fp8_auto_slots 16
+pair.kv.fp8_auto_small_vram_gib 13
+pair.kv.fp8_auto_mid_vram_gib 40
+pair.kv.fp8_auto_mid_sm_cc 89
+pair.kv.fp8_auto_mid_ctx 16384
+pair.kv.init_swa_pad 32
+pair.kv.init_chunk_min 64
+pair.kv.init_glob_min 256
+pair.kv.init_glob_small_ctx 2048
+pair.kv.init_glob_solo_ctx 8192
+pair.kv.init_glob_multi_ctx 4096
+pair.ws_pad.slots_hi 8
+pair.ws_pad.multi_mib 1280
+pair.ws_pad.hi_vram_gib 20
+pair.ws_pad.hi_mib 960
+pair.ws_pad.lo_vram_gib 13
+pair.ws_pad.lo_mib 512
+pair.ws_pad.mid_mib 640
+pair.wddm.win_lo_gib 6
+pair.wddm.win_lo_mib 640
+pair.wddm.win_mid_gib 10
+pair.wddm.win_mid_mib 896
+pair.wddm.win_hi_mib 1152
+pair.wddm.linux_lo_gib 10
+pair.wddm.linux_lo_mib 384
+pair.wddm.linux_hi_mib 512
+pair.reserve.load_hi_vram_gib 20
+pair.reserve.load_hi_mib 1600
+pair.reserve.load_lo_vram_gib 13
+pair.reserve.load_lo_mib 960
+pair.reserve.load_mid_mib 1280
+pair.reserve.load_wddm_base_mib 512
+pair.reserve.hyb_post_mib 1408
+pair.reserve.hyb_slack_mib 64
+pair.reserve.ep2_peer_mib 768
+pair.reserve.ep2_hyb_post_mib 1664
+pair.reserve.ls_stage0_mib 1280
+pair.reserve.ls_peer_stage_mib 1024
+pair.reserve.ls_peer_floor_mib 896
+pair.reserve.ls_peer_extra_mib 512
+pair.reserve.ls_layer_pad_mib 48
+pair.reserve.kv_dspark_mib 160
+pair.reserve.kv_msf2_e2zero_mib 72
+pair.reserve.vmm_evict_slack_mib 96
+pair.reserve.pfdet_df2_slack_mib 16
+pair.reserve.single_mib 32
+# Group 3: trace / planner / lever thresholds & timings. DF2 draft/verify us values are RTX 4090 defaults (ink_trace.h:1430-1433); calibration of U3 replaces them. Source: ink_trace.h:1238-1239,1430-1433,1818,2314-2381. CARRIED.
+pair.draft.mcap 8
+pair.draft.fixed_us 6000
+pair.verify.fixed_us 15310
+pair.verify.node_us 2368
+pair.pf_macro.w 2048
+pair.pf_macro.reserve_mib 290
+pair.t1r1.min_m 256
+pair.msf2.chunk 512
+pair.msf2.max_m 16
+pair.adl3.emit_lo 5.20
+pair.adl3.emit_hi 3.60
+pair.adl3.conf_lo 4.80
+pair.adl3.min_steps 16
+# Group 4: pool adapter floor and arming pad. Source: ink_pool_adapter.hpp:39,237. CARRIED.
+pair.pool.min_mib 1536
+pair.pool.arm_pad_mib 8
+pair.pool.slots_max 64
+# Group 5: host pin guard caps/ratios. Source: ink_hybrid.cuh:1349-1351. CARRIED.
+pair.pin.win_cap_gib 8
+pair.pin.win_avail_frac 0.35
+pair.pin.linux_avail_frac 0.45
+# Group 6: U9 prefill staging policy. Source: ink_hybrid.cuh:1405 (kPfPolicy). CARRIED.
+pair.stage.pf_min_mib 32
+pair.stage.pf_max_mib 64
+pair.stage.pf_bodies 16
+pair.stage.pf_retry_mib 16
+# Group 7: DF2, D2PF, E2, conv cache. Source: ink_df2.cuh:398,444,663; ink_e2.h:138-139,176,221,391,395; one_place.hpp:1178-1185; ink_one_conv.h:24. CARRIED.
+pair.df2.work_pad_mib 32
+pair.df2.init_headroom_mib 16
+pair.df2.shortlist_extra_tok 16384
+pair.d2pf.pool_mib 64
+pair.d2pf.max_step 8
+pair.e2.floor_mib 256
+pair.e2.floor_max_mib 4096
+pair.e2.read_quantum_default 8192
+pair.e2.promo_margin_mib 32
+pair.e2.msf2_promo_floor_mib 128
+pair.e2.slab_min_experts 48
+pair.e2.slab_max_experts 80
+pair.e2.test_floor_mib 64
+pair.conv.cap_default_mib 8192
+# ---- I-07 PARK-ROWS (17 Dec 2026, LEVER-MATRIX I-07, O-08.1): the 3 session park rows read by one_main.cpp:203-205,807-809. State CARRIED = defaults of the Inkling2 serve code with no new measurement.
+# pair.park.cap_mib. Disk conversation cache default cap in MiB. Source: ink_one_conv.h:24 (pair.conv.cap_default_mib 8192 MiB above; kept beside it for legacy ink_one_conv::cap_default_bytes). CARRIED.
+pair.park.cap_mib 8192
+# pair.park.ram_mib. Host RAM park list cap in MiB (0 = off by default without --slot-cache-mib). Source: ink_main.cpp:501 (slot_cache_bytes = 0); safe while one_main.cpp:818 uses family_park_port (image_b=0). CARRIED.
+pair.park.ram_mib 0
+# pair.park.min_tokens. Shortest conversation worth parking in tokens. Source: ink_main.cpp:502 (park_min_tokens = 512). CARRIED.
+pair.park.min_tokens 512
+# pair.park.oversize_keep. How many measured oversize prefixes the park store remembers (ParkConfig::oversize_keep, core/one_park.hpp). A bookkeeping bound of the oversize skip, not a speed value: the oldest prefix leaves first. 0 or no row = the store default 64. Source: the value of the old code default in one_park.hpp (DSPARK review minor 2, 19 Dec 2026), no new measurement. CARRIED.
+pair.park.oversize_keep 64

@@ -1,0 +1,19 @@
+{
+  "folder": "/data/apps/qwen4/kit-hs-sup-r0",
+  "item": "E7",
+  "type": "probe",
+  "card": "yes",
+  "step": "M.2",
+  "script": "/data/apps/qwen4/kit-hs-sup-r0/job-hs-sup.sh",
+  "measure": "read",
+  "name": "hs-sup-5-reh",
+  "pred": "/data/apps/qwen4/kit-hs-sup-r0/hs-sup-5.pred.jsonl#pred:hs-sup-5-reh:1",
+  "args": [
+    "hs-sup-5-reh",
+    "swap-sup.json",
+    "d9047eee6c4fabd0",
+    "rehearse"
+  ],
+  "timeout": 900,
+  "text": "HS-KIT-SUP Job 5 rehearsal form on Qwen4 and Inkling2 via terminal/serve/server.py; card min 3 to 4 [E]"
+}

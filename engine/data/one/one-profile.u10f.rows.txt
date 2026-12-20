@@ -1,0 +1,7 @@
+# one-profile.u10f.rows.txt - 3 SET rows of U10f (FABLE-PLAN-2040 19.12 U10f). Row form of one-profile-1: SET|<switch>|<value>|<condition>|<note>.
+# The integrator (step 11, U11b) adds these rows to engine/data/one/one-profile.txt. They sit after the row SET|STRATA_ONE_ROUTE|auto|family=loop-moe.
+# Each row reads a fact of the pair file. No fact = the row does not hold = no row (the parent path; one NO DATA note by the adapter). The rows act only with STRATA_ONE_ROUTE=auto.
+# The three names are existing switches (ink_e2.h:284, :310, :311): no new switch, no alias row. A DeepSeek pair file has no such fact: DeepSeek gets no row.
+SET|STRATA_ONE_PAIR_INPL|@pair.route.inpl_row|family=loop-moe|r_inpl,o_sync of the in-place read of a tier-1 expert (box inpl-probe-1, 1 Dec 2026)
+SET|STRATA_ONE_PAIR_PAR|@pair.route.par_row|family=loop-moe|o_sync,par_h of the PAR form (route_par_test.cpp:70); replaces o_sync of the INPL row
+SET|STRATA_ONE_ROUTE_TABLE|@pair.route.table_row|family=loop-moe|noise_frac and the context classes of the static route table (FABLE-PLAN-2040 16.12)

@@ -1,0 +1,17 @@
+{
+ "note": "Data of the job library (WP11b, 29 Nov 2026). Engine and queue names are DATA, not code (Mo: one library for every engine and PC). A code file reads a key with jl_conf (joblib.sh) or conf() (joblib.py) and has no default for it.",
+ "engine_proc": "strata-inkling",
+ "min_avail_kb": 25165824,
+ "min_avail_kb_note": "job floor of MemAvailable in kB (24 GiB): the INK_E2_PIN=1 exit jobs hold the expert pin in RAM (box copy ink_s789_conf.sh:61). It is an absolute floor. min_avail_frac 0.65 of calib_probes.json is a fraction of MemTotal for the free-box check (jl_box_free). The two values answer two questions. Read by jl_ram_ok (joblib.sh); no job script holds the value.",
+ "env_prefixes": [
+  "INK_"
+ ],
+ "dry_var": "INK_DRY",
+ "set_row_prefixes": [
+  "INK",
+  "STRATA_ONE"
+ ],
+ "replay_log": "ink-replay.jsonl",
+ "set_file_of_record": "/share/claude-env/projects/portable-ai-drive/kg/adopted-set.inkling2.env",
+ "library_revision": "p9b2 (N5b rebuilt, 30 Nov, architect section 106): the pair rows and branches (section 104), RULE 16 e (JOBLIB.SHA256 holds one line for each sub-manifest CONTENT-one / CONTENT-exit16 / CONTENT-exit17), RULE 16 f (stage_job.sh checks them against the record), chmod a-w at the end; the pair file is read under the job root IN (a desk fixture box: ONE_IN); N5c prep (section 115.2): no home path in the comments of the job scripts; N5c prep: the old-fork B side path is the key ADOPTED_SET_FILE of sets.ds.env; N6 (section 118): the trace switch of a leg: STRATA_ONE_TRACE=1 replaces the set row in the one-product legs, INK_TRACE=1 only in the old-binary legs; section 120: the seeded fault legs use a ONE name with no reader (STRATA_ONE_SEED_NO_READER) and pass only on the strict-rule line; decision E (section 122): the rehearsal record holds pin_sha, binary_sha, kinds; job_lint line 1 binds to the pin and the binary, not to the tar sha | p15-cand (30 Nov, desk): LANE MAPPER (ink_one_job.sh calib_pairlane, port of ds_one_job.sh:264-272; source lever-block/lane-mapper, sha16 3e846484ac8a7d4a before the SSD merge); CALIB-SSD (mode calib-ssd and the job one-calib-ssd-1 from joblib-p4: ink_one_job.sh ssd_run, one/ssd_probe.py, one/ssd_qd.json, one/pc_merge.py); STRICT PAIR GATE (one/gatekit/pfw_gate.sh pairlane check greps pair.lane.row, test_pairgate.sh); a revision key changes the pin when a one/ file changes (rule 16d)"
+}

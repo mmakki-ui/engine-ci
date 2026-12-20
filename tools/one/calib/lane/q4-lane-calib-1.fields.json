@@ -1,0 +1,17 @@
+{
+ "name": "q4-lane-calib-1",
+ "folder": "/data/apps/qwen4/lane-calib",
+ "item": "I11",
+ "q": "Q4",
+ "type": "probe",
+ "card": "no",
+ "step": "C3",
+ "script": "/data/apps/qwen4/lane-calib/job-q4-lane-calib.sh",
+ "args": [
+  "q4-lane-calib-1",
+  "pair",
+  "q4"
+ ],
+ "timeout": 900,
+ "text": "C3 Qwen4 CPU lane chunk calibration (unit E3 LANE-ROWS): builds and runs lane_rb_bench via lane_rb_cmd.sh on CPU only (card no, fans untouched), writes pair-<key>-q4.txt via one_calib.py pair q4 with MEASURED rows pair.lane.rb_gu and pair.lane.rb_dn under /data/apps/qwen4/lane-calib/results."
+}

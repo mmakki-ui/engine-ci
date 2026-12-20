@@ -1,0 +1,70 @@
+attn.d_rel 16
+attn.head_dim 128
+attn.heads 24
+attn.kv_heads 8
+attn.rel_extent 1024
+attn.res_block 6
+attn.swa_window 1024
+drafter.block 8
+drafter.df2.block 8
+drafter.df2.dyn 576
+drafter.df2.ff 6912
+drafter.df2.headdim 128
+drafter.df2.kvdim 1024
+drafter.df2.layers 5
+drafter.df2.mask_tok 200056
+drafter.df2.qdim 4096
+drafter.df2.rank 256
+drafter.df2.taps 4
+drafter.df2.topk 16
+drafter.df2.window 2048
+drafter.file /data/apps/inkling2-REDACTED/dflash2/Inkling-2-Mini-DFlash2-mix.safetensors
+drafter.inter 9216
+drafter.kind dflash2
+# U-B3a-4 (B0-59): CARRIED v16 value (ink_e2_plan.hpp kDspStep 8192): the drafter KV grows in steps of 8192 positions; read as m.drafter.kv_step_tokens. B4 CS2 may replace it.
+drafter.kv_step_tokens 8192
+drafter.layers 3
+drafter.markov_rank 256
+expert_profile /data/apps/inkling2/e2/expert-profile-ik2mini.bin
+hidden_size 2304
+intermediate_size 1152
+log_scale_alpha 0.1
+log_scale_floor 8192
+logit_softcap 30.0
+loop.count 3
+loop.end 18
+loop.gate_rank 64
+loop.start 6
+mlp_gate_softcap 4.0
+mlp_up_softcap 25.0
+n_routed_experts 128
+num_experts_per_tok 8
+num_hidden_layers 24
+qk_l2_clip 22.627416997969522
+rel_l2_clip 8.0
+rms_eps 1e-06
+route_scale 8.0
+vocab 201024
+vocab_unpadded 200058
+# U-B3a-4d (RULING-B3A-GATE3.md 3c, 8 Dec 2026): the 6 model rows of the dynamic card reserve (DYNRES-DESIGN.md:77-82; read as m.reserve.* by core/one_place.hpp).
+# CARRIED: t1_stage_mib 33 = ink_hybrid.cuh:1719-1722; m_solo 8 and m_forest_cap 32 = DYNRES-DESIGN.md:77-78 and dyn_reserve_test.cpp:218; drafter_slot_mib 0 and drafter_kv_step_mib 0 = fixed-window DF2 (DYNRES-DESIGN.md:81-82).
+# kv_move_visit_kb 3.0 = the FP16 value, the highest of the 3 formats (K8V8 0.75, FP8 1.5): the gate legs run kv_dtype=fp16 (box G3/A1/leg.log, kv_fmt 0) and KV above pair.kv_fmt_min_ctx 16385 may use a smaller format, so 3.0 is the safe side. B4 CS2 may replace the rows.
+reserve.t1_stage_mib 33
+reserve.kv_move_visit_kb 3.0
+reserve.drafter_slot_mib 0
+reserve.drafter_kv_step_mib 0
+# FIX-DSPARK-RES (ESC-g2hooks-q4-reader-RULING.md section 3 Option B, 17 Dec 2026): MEASURED/DERIVED from pulled T5 ev="dsp_grow" bytes=33554432 (fin-r18k-g2-hooks-20261217-190741/dsA/fresh.err:132, dsB/fresh.err:209).
+reserve.drafter_kv_step_mib.dspark 32
+reserve.m_solo 8
+reserve.m_forest_cap 32
+# HS-2 (15 Dec 2026): the thinking facts that INFO and SWAPOK tell the front. Inkling2: thinking is OFF by default; the front strips the thinking marks itself (terminal/serve/inkling_dialect.py), so there is no think token and no hold token: -1.
+default_thinking 0
+think_start_token_id -1
+think_end_token_id -1
+hold_token_id -1
+# HS-3 (15 Dec 2026): the first stop id of Inkling2: 200006 <|content_model_end_sampling|> (InkCfg default, ink_manifest.h:116). The core reads this row as m.eos_token_id (one_main.cpp table kRows). The seam appends the row of the model file after it (write_model_facts, loader_rows) and the later row wins (strata_oc_set), so a swap to a file with other ids tells the ids of that file.
+eos_token_id 200006
+# HS-3 (15 Dec 2026): the second stop id of Inkling2: 199999 <|endoftext|> (InkCfg default, ink_manifest.h:117). The core reads this row as m.eot_token_id (one_main.cpp table kRows); the same rule as the eos row above.
+eot_token_id 199999
+# HS-3 fix 2 (15 Dec 2026): the name of the family that INFO and SWAPOK tell the front (one_main.cpp:787-788 reads m.arch and writes family=? when the row is not there). Source: the HELLO line of the old loop, arch=inkling2_loop (ink_serve.h:797), and ARCH in terminal/serve/inkling_kind.py:10. The loaders write the same name in the manifest (ink_gguf_loader.h:358, ink_safetensors_loader.h:254).
+arch inkling2_loop

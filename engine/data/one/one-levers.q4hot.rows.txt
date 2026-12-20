@@ -1,0 +1,7 @@
+# Q4HOT candidates for T18 (FABLE-S2-D245-0905-RULING.md, D2 and D4).
+FORM|one-levers-1
+# D2. P12 compares four parked conversations with no count limit under the same RAM byte cap.
+LEVER|park_slots|D|C|core/one_park.hpp|-|-|one_park|LE|gap|exact|qwen4|CANDIDATE
+# D4. The fast path for all-card picks must preserve the STATE route tally for pinned picks.
+# Submit the pilot findings to Mo before a core change (O-07.6).
+LEVER|route_fast_path|S|C|core/one_tier.hpp|-|-|one_tier|LE|t1|exact|*|CANDIDATE
